@@ -10,10 +10,10 @@ before making changes.
 - It must **never** claim to guarantee accident prediction or prevention.
 - It must **never** replace certified safety systems, emergency shutdown
   systems, or qualified engineering judgment.
-- The current repository contains the **foundation (M0)** and the **first
-  slice of M1**: generic structural process-data models in `chemcore.data`.
-  File ingestion, preprocessing, and all capabilities from M2 onward remain
-  unimplemented.
+- The current repository contains the **foundation (M0)** and the **first two
+  slices of M1** in `chemcore.data`: generic structural process-data models and
+  CSV ingestion of source-reported process values. Preprocessing, other file
+  formats, and all capabilities from M2 onward remain unimplemented.
 
 ## Architecture
 
@@ -28,9 +28,12 @@ before making changes.
   they are validated.
 - Preserve the existing modular subpackage layout. New code belongs in its
   intended subpackage, not at package root.
-- `chemcore.data` currently contains structural validation only. It must not
-  read files, compute scientific results, apply engineering limits, or infer
-  safety conclusions. Source-reported quality labels are data, not alarms.
+- `chemcore.data` currently contains structural validation and CSV ingestion.
+  The reader performs structural parsing only: the caller supplies every
+  column name, timestamps are parsed with `datetime.fromisoformat`, and quality
+  labels must match an existing `QualityFlag`. It must not compute scientific
+  results, convert units, apply engineering limits, or infer safety
+  conclusions. Source-reported quality labels are data, not alarms.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -59,8 +62,8 @@ before making changes.
 
 ## Dependencies
 
-- Runtime dependencies are still empty. The M1 structural slice uses only the
-  Python standard library.
+- Runtime dependencies are still empty. The M1 slices use only the Python
+  standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 

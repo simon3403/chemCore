@@ -27,11 +27,12 @@ abnormal process behavior and potential safety risks before incidents occur.
 
 ## Current scope
 
-This repository contains the **M0 foundation** and the **first slice of M1**:
-generic structural models for timestamped process data. All other subpackages
-are empty, reserved placeholders. **No scientific calculations, models,
-detectors, predictions, risk estimates, safety thresholds, file readers,
-algorithms, or user interfaces are implemented.**
+This repository contains the **M0 foundation** and the **first two slices of
+M1**: generic structural models for timestamped process data and CSV ingestion
+of source-reported process values. All other subpackages are empty, reserved
+placeholders. **No scientific calculations, models, detectors, predictions,
+risk estimates, safety thresholds, preprocessing pipelines, other file
+readers, algorithms, or user interfaces are implemented.**
 
 Implemented:
 
@@ -43,12 +44,18 @@ Implemented:
 - `chemcore.data`: an immutable `ProcessValue` record and structural
   validation for timezone-aware timestamps, finite numeric values, non-empty
   tag identifiers, optional unit labels, and source-reported quality flags.
-- Tests for the foundation and for valid and invalid process data.
+- `chemcore.data`: CSV ingestion via `read_process_values_csv`, using only the
+  Python standard library. The caller names every column; timestamps use
+  `datetime.fromisoformat`, quality labels must match an existing `QualityFlag`,
+  and errors report the affected row and column. Nothing is inferred, coerced,
+  converted, or filtered.
+- Tests for the foundation, structural process data, and CSV ingestion.
 
 Planned (not implemented):
 
-- M1 (remaining): file ingestion, preprocessing pipelines, and dataset-level
-  validation. None of this exists yet; `chemcore.data` does not read files.
+- M1 (remaining): other file formats, preprocessing pipelines, and
+  dataset-level validation. None of this exists yet; CSV ingestion is the only
+  reader.
 - M2: Process monitoring and visualization.
 - M3: Anomaly detection.
 - M4: Historical incident intelligence.
@@ -82,7 +89,7 @@ The `-i https://pypi.org/simple` flag is needed because the machine's global
 Tsinghua mirror currently reports no available versions of the build and
 development dependencies.
 
-Runtime dependencies are intentionally empty; the M1 slice uses only the
+Runtime dependencies are intentionally empty; the M1 slices use only the
 Python standard library.
 
 ## Development
@@ -121,9 +128,10 @@ ChemCore/
 │       │   ├── __init__.py
 │       │   ├── config.py
 │       │   └── exceptions.py
-│       ├── data/            # M1 in progress: structural process-data models
+│       ├── data/            # M1 in progress: models and CSV ingestion
 │       │   ├── __init__.py
 │       │   ├── exceptions.py
+│       │   ├── ingestion.py
 │       │   └── models.py
 │       ├── monitoring/      # Reserved for M2
 │       ├── detection/       # Reserved for M3
@@ -149,8 +157,9 @@ Development proceeds in phases, one at a time and only with explicit approval
 before starting the next phase.
 
 - **M0 — Foundation (complete):** packaging, structure, tooling, minimal tests.
-- **M1 — Data ingestion (in progress):** structural process-data models are
-  implemented; file ingestion and preprocessing are not.
+- **M1 — Data ingestion (in progress):** structural process-data models and CSV
+  ingestion are implemented; preprocessing, other file formats, and
+  dataset-level validation are not.
 - **M2 — Monitoring (planned).**
 - **M3 — Anomaly detection (planned).**
 - **M4 — Incident intelligence (planned).**
