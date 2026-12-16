@@ -60,13 +60,25 @@ before making changes.
 
 ## Commands
 
-From the repository root, with the dev environment activated:
+From the repository root (`C:\Users\lenovo\ChemCore`). On this Windows machine
+the PowerShell execution policy is `Restricted`, so `Activate.ps1` cannot be
+used. Call the venv executables directly:
 
-```bash
-python -m pytest
-python -m ruff check .
-python -m ruff format --check .
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\ruff.exe check .
+.\.venv\Scripts\ruff.exe format --check .
 ```
+
+If the venv does not exist yet, create and populate it first:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]" -i https://pypi.org/simple
+```
+
+The `-i https://pypi.org/simple` flag is required: the machine's global Tsinghua
+mirror reports no available versions of the build and development dependencies.
 
 All tests and Ruff checks must pass before handing work back.
 
