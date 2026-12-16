@@ -27,10 +27,11 @@ abnormal process behavior and potential safety risks before incidents occur.
 
 ## Current scope
 
-This repository contains **only the project foundation (M0)**. The subpackages
-for future capabilities are empty, reserved placeholders. **No scientific
-calculations, models, detectors, predictions, risk estimates, safety
-thresholds, data loaders, algorithms, or user interfaces are implemented.**
+This repository contains the **M0 foundation** and the **first slice of M1**:
+generic structural models for timestamped process data. All other subpackages
+are empty, reserved placeholders. **No scientific calculations, models,
+detectors, predictions, risk estimates, safety thresholds, file readers,
+algorithms, or user interfaces are implemented.**
 
 Implemented:
 
@@ -39,11 +40,15 @@ Implemented:
 - Structural package metadata (`PACKAGE_NAME`, `__version__`).
 - A base exception type (`ChemCoreError`).
 - Packaging, testing, and linting configuration.
-- Tests that verify imports, version, metadata, and the base exception.
+- `chemcore.data`: an immutable `ProcessValue` record and structural
+  validation for timezone-aware timestamps, finite numeric values, non-empty
+  tag identifiers, optional unit labels, and source-reported quality flags.
+- Tests for the foundation and for valid and invalid process data.
 
 Planned (not implemented):
 
-- M1: Industrial data ingestion, validation, and preprocessing.
+- M1 (remaining): file ingestion, preprocessing pipelines, and dataset-level
+  validation. None of this exists yet; `chemcore.data` does not read files.
 - M2: Process monitoring and visualization.
 - M3: Anomaly detection.
 - M4: Historical incident intelligence.
@@ -64,31 +69,35 @@ for operational decisions without qualified engineering review.
 ChemCore targets **Python 3.13** on **Windows 11** (and should also work on
 other modern platforms).
 
-Create and activate a virtual environment, then install the package in
-editable mode with development tools:
+On Windows with PowerShell, the execution policy may block `Activate.ps1`.
+Calling the executables in the virtual environment directly avoids this:
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]" -i https://pypi.org/simple
 ```
 
-Runtime dependencies are intentionally empty at this stage.
+The `-i https://pypi.org/simple` flag is needed because the machine's global
+Tsinghua mirror currently reports no available versions of the build and
+development dependencies.
+
+Runtime dependencies are intentionally empty; the M1 slice uses only the
+Python standard library.
 
 ## Development
 
 Run the test suite:
 
-```bash
-python -m pytest
+```powershell
+.\.venv\Scripts\python.exe -m pytest
 ```
 
 Run static checks with Ruff:
 
-```bash
-python -m ruff check .
-python -m ruff format --check .
+```powershell
+.\.venv\Scripts\ruff.exe check .
+.\.venv\Scripts\ruff.exe format --check .
 ```
 
 The project uses:
@@ -112,7 +121,10 @@ ChemCore/
 │       │   ├── __init__.py
 │       │   ├── config.py
 │       │   └── exceptions.py
-│       ├── data/            # Reserved for M1
+│       ├── data/            # M1 in progress: structural process-data models
+│       │   ├── __init__.py
+│       │   ├── exceptions.py
+│       │   └── models.py
 │       ├── monitoring/      # Reserved for M2
 │       ├── detection/       # Reserved for M3
 │       ├── history/         # Reserved for M4
@@ -137,7 +149,8 @@ Development proceeds in phases, one at a time and only with explicit approval
 before starting the next phase.
 
 - **M0 — Foundation (complete):** packaging, structure, tooling, minimal tests.
-- **M1 — Data ingestion (planned).**
+- **M1 — Data ingestion (in progress):** structural process-data models are
+  implemented; file ingestion and preprocessing are not.
 - **M2 — Monitoring (planned).**
 - **M3 — Anomaly detection (planned).**
 - **M4 — Incident intelligence (planned).**
@@ -148,7 +161,7 @@ before starting the next phase.
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
 
-No phase beyond M0 is authorized yet.
+No phase beyond M1 is authorized yet.
 
 ## License
 

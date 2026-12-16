@@ -10,8 +10,10 @@ before making changes.
 - It must **never** claim to guarantee accident prediction or prevention.
 - It must **never** replace certified safety systems, emergency shutdown
   systems, or qualified engineering judgment.
-- The current repository contains **only the foundation (M0)**. All other
-  capabilities are planned, not implemented.
+- The current repository contains the **foundation (M0)** and the **first
+  slice of M1**: generic structural process-data models in `chemcore.data`.
+  File ingestion, preprocessing, and all capabilities from M2 onward remain
+  unimplemented.
 
 ## Architecture
 
@@ -26,6 +28,9 @@ before making changes.
   they are validated.
 - Preserve the existing modular subpackage layout. New code belongs in its
   intended subpackage, not at package root.
+- `chemcore.data` currently contains structural validation only. It must not
+  read files, compute scientific results, apply engineering limits, or infer
+  safety conclusions. Source-reported quality labels are data, not alarms.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -54,7 +59,8 @@ before making changes.
 
 ## Dependencies
 
-- Keep runtime dependencies minimal; the foundation has none.
+- Runtime dependencies are still empty. The M1 structural slice uses only the
+  Python standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 

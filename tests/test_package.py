@@ -8,7 +8,6 @@ import chemcore
 from chemcore.core import ChemCoreError
 
 RESERVED_SUBPACKAGES = (
-    "data",
     "monitoring",
     "detection",
     "history",
