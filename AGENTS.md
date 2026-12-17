@@ -14,11 +14,13 @@ before making changes.
   **completed M1 data layer** in `chemcore.data`: structural models, CSV and
   JSON Lines ingestion, immutable dataset operations, dataset-level validation
   and reporting, and safe structural filtering using caller-supplied criteria.
-  The first two M2 slices add read-only monitoring in `chemcore.monitoring`:
-  per-tag series, the latest record per tag, and caller-defined fixed time
-  windows. Value-changing preprocessing, other file formats (for example Excel
-  and Parquet), detection, alarms, thresholds, visualization, and all
-  capabilities from M3 onward remain unimplemented.
+  The first three M2 slices add read-only monitoring in `chemcore.monitoring`:
+  per-tag series, the latest record per tag, caller-defined fixed time windows,
+  and headless view data with a plain-text renderer. Graphical rendering
+  belongs to a future interface outside the core package. Value-changing
+  preprocessing, other file formats (for example Excel and Parquet), detection,
+  alarms, thresholds, graphical visualization, and all capabilities from M3
+  onward remain unimplemented.
 - An end-to-end example using clearly labeled synthetic data is in
   `examples/m1_data_pipeline.py`. It reports structural facts only.
 
@@ -54,12 +56,14 @@ before making changes.
 - `chemcore.monitoring` currently provides read-only `tag_series`,
   `latest_values`, a frozen `MonitorState` with `build_monitor_state`, and
   `TimeWindow` with `window_by_fixed_interval` for caller-defined fixed
-  windows. It reports structural state only: no thresholds, operating limits,
-  alarm/abnormal/normal status labels, anomaly scores, detection, prediction,
-  statistics, resampling, or GUI/web code belongs in the core package.
-  Windows are half-open and anchored at a required caller-supplied origin;
-  conflicting latest values are reported as validation errors rather than
-  silently resolved. Quality flags remain source-reported data, never alarms.
+  windows, plus frozen `SeriesView` and `OverviewView` and the deterministic
+  `render_text_table`. It reports structural state only: no thresholds,
+  operating limits, alarm/abnormal/normal status labels, anomaly scores,
+  detection, prediction, statistics, resampling, or GUI/web code belongs in the
+  core package. Windows are half-open and anchored at a required caller-supplied
+  origin; conflicting latest values are reported as validation errors rather
+  than silently resolved. Quality flags remain source-reported data, never
+  alarms. Graphical rendering belongs to a future interface outside the core.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -88,7 +92,7 @@ before making changes.
 
 ## Dependencies
 
-- Runtime dependencies are still empty. M0, M1, and both implemented M2
+- Runtime dependencies are still empty. M0, M1, and all three implemented M2
   slices use only the Python standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
@@ -120,7 +124,7 @@ All tests and Ruff checks must pass before handing work back.
 ## Phase discipline
 
 - Do **not** move to the next development phase without explicit approval from
-  the project owner. M1 and M2 slices 1-2 are complete; no further slice or
+  the project owner. M1 and M2 slices 1-3 are complete; no further slice or
   phase is authorized.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized.

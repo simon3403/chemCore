@@ -28,8 +28,9 @@ abnormal process behavior and potential safety risks before incidents occur.
 ## Current scope
 
 This repository contains the **completed M0 foundation**, the **completed M1
-data layer**, and the **first two slices of M2** (read-only monitoring state and
-caller-defined fixed time windows). The `chemcore.data` package provides exactly:
+data layer**, and the **first three slices of M2** (read-only monitoring state,
+caller-defined fixed time windows, and headless views with a text renderer).
+The `chemcore.data` package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -53,13 +54,18 @@ The `chemcore.monitoring` package currently provides read-only structural state:
 - `MonitorState` and `build_monitor_state`: a frozen structural summary.
 - `TimeWindow` and `window_by_fixed_interval`: immutable half-open windows
   anchored at a required caller-supplied origin; gaps yield no windows.
+- `SeriesView` and `OverviewView` with their `build_*` functions: frozen,
+  render-agnostic view data.
+- `render_text_table`: a deterministic fixed-width plain-text table. Graphical
+  rendering belongs to a future interface outside the core package.
 
 All other subpackages are empty, reserved placeholders. **No scientific
 calculations, models, detectors, predictions, risk estimates, safety
 thresholds, operating limits, alarm states, anomaly scores, abnormal/normal
 status labels, statistics, trends, interpolation, gap filling, resampling,
 smoothing, unit conversion, deduplication, Excel/Parquet or other file readers,
-machine learning, visualization, or user interfaces are implemented.**
+machine learning, graphical visualization, or user interfaces are
+implemented.**
 
 An end-to-end example with clearly labeled synthetic data is in
 `examples/m1_data_pipeline.py`.
@@ -72,17 +78,18 @@ Implemented:
 - A base exception type (`ChemCoreError`).
 - Packaging, testing, and linting configuration.
 - The five `chemcore.data` capabilities listed above.
-- The read-only `chemcore.monitoring` state and fixed windows described above
-  (M2 slices 1-2).
+- The read-only `chemcore.monitoring` state, fixed windows, and headless views
+  described above (M2 slices 1-3).
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
-  state, and fixed windows.
+  state, fixed windows, and headless views.
 
 Planned (not implemented):
 
-- M2 (remaining): visualization, detection, alarms, thresholds, anomaly scores,
-  and all value-changing or alerting behavior. Only read-only monitoring state
-  and caller-defined fixed windows exist so far.
+- M2 (remaining): graphical visualization, detection, alarms, thresholds,
+  anomaly scores, and all value-changing or alerting behavior. Only read-only
+  monitoring state, fixed windows, headless views, and a text renderer exist so
+  far.
 - M3: Anomaly detection.
 - M4: Historical incident intelligence.
 - M5: Predictive machine learning.
@@ -163,9 +170,10 @@ ChemCore/
 │       │   ├── models.py
 │       │   ├── preprocessing.py
 │       │   └── validation.py
-│       ├── monitoring/      # M2: read-only state and fixed windows
+│       ├── monitoring/      # M2: read-only state, windows, headless views
 │       │   ├── __init__.py
 │       │   ├── state.py
+│       │   ├── views.py
 │       │   └── windows.py
 │       ├── detection/       # Reserved for M3
 │       ├── history/         # Reserved for M4
@@ -197,10 +205,11 @@ before starting the next phase.
   resampling, smoothing, statistics, trends, unit conversion, deduplication,
   Excel/Parquet and other file formats, and value-changing preprocessing are
   not.
-- **M2 — Monitoring (in progress, first two slices):** read-only per-tag
-  series, latest values, `MonitorState`, and caller-defined fixed time windows
-  are implemented; visualization, detection, alarms, thresholds, anomaly
-  scores, and statistics are not.
+- **M2 — Monitoring (in progress, first three slices):** read-only per-tag
+  series, latest values, `MonitorState`, caller-defined fixed time windows,
+  headless view data, and a plain-text renderer are implemented; graphical
+  visualization, detection, alarms, thresholds, anomaly scores, and statistics
+  are not.
 - **M3 — Anomaly detection (planned).**
 - **M4 — Incident intelligence (planned).**
 - **M5 — Predictive ML (planned).**
@@ -210,7 +219,7 @@ before starting the next phase.
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
 
-No work beyond M2 slice 2 is authorized yet.
+No work beyond M2 slice 3 is authorized yet.
 
 ## License
 
