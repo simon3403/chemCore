@@ -1,11 +1,12 @@
 """Structural process-data models for ChemCore.
 
-This subpackage provides generic data structures, structural validation, and
-CSV ingestion of source-reported process values. It does not compute
-scientific results, apply engineering thresholds, or make safety judgments.
-Preprocessing and dataset-level validation remain future work within M1.
+This subpackage provides generic data structures, structural validation, CSV
+ingestion, and immutable dataset-level operations for source-reported process
+values. It does not compute scientific results, apply engineering thresholds,
+or make safety judgments. It never invents, fills, or interpolates values.
 """
 
+from chemcore.data.dataset import ProcessDataset
 from chemcore.data.exceptions import DataIngestionError, DataValidationError
 from chemcore.data.ingestion import read_process_values_csv
 from chemcore.data.models import (
@@ -17,6 +18,7 @@ from chemcore.data.models import (
 __all__ = [
     "DataIngestionError",
     "DataValidationError",
+    "ProcessDataset",
     "ProcessValue",
     "QualityFlag",
     "read_process_values_csv",
