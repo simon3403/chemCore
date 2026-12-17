@@ -10,19 +10,19 @@ before making changes.
 - It must **never** claim to guarantee accident prediction or prevention.
 - It must **never** replace certified safety systems, emergency shutdown
   systems, or qualified engineering judgment.
-- The current repository contains the **completed foundation (M0)** and the
-  **completed M1 data layer** in `chemcore.data`: structural models, CSV and
+- The current repository contains the **completed foundation (M0)**, the
+  **completed M1 data layer** in `chemcore.data` (structural models, CSV and
   JSON Lines ingestion, immutable dataset operations, dataset-level validation
-  and reporting, and safe structural filtering using caller-supplied criteria.
-  The first three M2 slices add read-only monitoring in `chemcore.monitoring`:
-  per-tag series, the latest record per tag, caller-defined fixed time windows,
-  and headless view data with a plain-text renderer. Graphical rendering
-  belongs to a future interface outside the core package. Value-changing
-  preprocessing, other file formats (for example Excel and Parquet), detection,
-  alarms, thresholds, graphical visualization, and all capabilities from M3
-  onward remain unimplemented.
-- An end-to-end example using clearly labeled synthetic data is in
-  `examples/m1_data_pipeline.py`. It reports structural facts only.
+  and reporting, and safe structural filtering using caller-supplied criteria),
+  and the **completed M2 monitoring layer** in `chemcore.monitoring` (latest-value
+  state, caller-defined fixed time windows, headless series and overview views,
+  and a plain-text renderer). Graphical rendering belongs to a future interface
+  outside the core package. Value-changing preprocessing, other file formats
+  (for example Excel and Parquet), detection, alarms, thresholds, graphical
+  visualization, and all capabilities from M3 onward remain unimplemented.
+- End-to-end examples using clearly labeled synthetic data are in
+  `examples/m1_data_pipeline.py` and `examples/m2_monitoring_pipeline.py`. They
+  report structural facts only.
 
 ## Architecture
 
@@ -92,8 +92,8 @@ before making changes.
 
 ## Dependencies
 
-- Runtime dependencies are still empty. M0, M1, and all three implemented M2
-  slices use only the Python standard library.
+- Runtime dependencies are still empty. M0, M1, and M2 use only the Python
+  standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 
@@ -124,8 +124,7 @@ All tests and Ruff checks must pass before handing work back.
 ## Phase discipline
 
 - Do **not** move to the next development phase without explicit approval from
-  the project owner. M1 and M2 slices 1-3 are complete; no further slice or
-  phase is authorized.
+  the project owner. M1 and M2 are complete; M3 is not authorized.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized.
 - Report clearly what remains unimplemented.

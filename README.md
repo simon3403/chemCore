@@ -28,9 +28,8 @@ abnormal process behavior and potential safety risks before incidents occur.
 ## Current scope
 
 This repository contains the **completed M0 foundation**, the **completed M1
-data layer**, and the **first three slices of M2** (read-only monitoring state,
-caller-defined fixed time windows, and headless views with a text renderer).
-The `chemcore.data` package provides exactly:
+data layer**, and the **completed M2 monitoring layer**. The `chemcore.data`
+package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -46,16 +45,16 @@ The `chemcore.data` package provides exactly:
   keep or drop whole records using caller-supplied criteria and never change
   values.
 
-The `chemcore.monitoring` package currently provides read-only structural state:
+The `chemcore.monitoring` package provides exactly:
 
-- `tag_series`: records for one exact tag, sorted by timestamp.
-- `latest_values`: an immutable mapping of the latest record per tag. Conflicting
-  latest values raise `DataValidationError` instead of being silently resolved.
-- `MonitorState` and `build_monitor_state`: a frozen structural summary.
-- `TimeWindow` and `window_by_fixed_interval`: immutable half-open windows
-  anchored at a required caller-supplied origin; gaps yield no windows.
-- `SeriesView` and `OverviewView` with their `build_*` functions: frozen,
-  render-agnostic view data.
+- Latest-value state: `tag_series`, `latest_values`, and the frozen
+  `MonitorState` with `build_monitor_state`. Conflicting latest values raise
+  `DataValidationError` instead of being silently resolved.
+- Caller-defined fixed windows: `TimeWindow` and `window_by_fixed_interval`,
+  immutable half-open windows anchored at a required caller-supplied origin;
+  gaps yield no windows.
+- Headless series and overview views: `SeriesView`, `OverviewView`, and their
+  `build_*` functions; frozen, render-agnostic view data.
 - `render_text_table`: a deterministic fixed-width plain-text table. Graphical
   rendering belongs to a future interface outside the core package.
 
@@ -67,8 +66,8 @@ smoothing, unit conversion, deduplication, Excel/Parquet or other file readers,
 machine learning, graphical visualization, or user interfaces are
 implemented.**
 
-An end-to-end example with clearly labeled synthetic data is in
-`examples/m1_data_pipeline.py`.
+End-to-end examples with clearly labeled synthetic data are in
+`examples/m1_data_pipeline.py` and `examples/m2_monitoring_pipeline.py`.
 
 Implemented:
 
@@ -79,17 +78,13 @@ Implemented:
 - Packaging, testing, and linting configuration.
 - The five `chemcore.data` capabilities listed above.
 - The read-only `chemcore.monitoring` state, fixed windows, and headless views
-  described above (M2 slices 1-3).
+  described above (M2 complete).
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, and headless views.
 
 Planned (not implemented):
 
-- M2 (remaining): graphical visualization, detection, alarms, thresholds,
-  anomaly scores, and all value-changing or alerting behavior. Only read-only
-  monitoring state, fixed windows, headless views, and a text renderer exist so
-  far.
 - M3: Anomaly detection.
 - M4: Historical incident intelligence.
 - M5: Predictive machine learning.
@@ -122,8 +117,8 @@ The `-i https://pypi.org/simple` flag is needed because the machine's global
 Tsinghua mirror currently reports no available versions of the build and
 development dependencies.
 
-Runtime dependencies are intentionally empty; the M1 slices use only the
-Python standard library.
+Runtime dependencies are intentionally empty; the M1 and M2 slices use only
+the Python standard library.
 
 ## Development
 
@@ -184,8 +179,9 @@ ChemCore/
 │       └── api/             # Reserved for M7
 ├── tests/                   # Foundation, M1, and M2 tests
 ├── docs/                    # Documentation (planned)
-├── examples/                # M1 example pipeline
-│   └── m1_data_pipeline.py
+├── examples/                # M1 and M2 example pipelines
+│   ├── m1_data_pipeline.py
+│   └── m2_monitoring_pipeline.py
 ├── pyproject.toml
 ├── README.md
 ├── LICENSE
@@ -205,11 +201,10 @@ before starting the next phase.
   resampling, smoothing, statistics, trends, unit conversion, deduplication,
   Excel/Parquet and other file formats, and value-changing preprocessing are
   not.
-- **M2 — Monitoring (in progress, first three slices):** read-only per-tag
-  series, latest values, `MonitorState`, caller-defined fixed time windows,
-  headless view data, and a plain-text renderer are implemented; graphical
-  visualization, detection, alarms, thresholds, anomaly scores, and statistics
-  are not.
+- **M2 — Monitoring (complete):** read-only per-tag series, latest values,
+  `MonitorState`, caller-defined fixed time windows, headless view data, and a
+  plain-text renderer are implemented; graphical visualization, detection,
+  alarms, thresholds, anomaly scores, and statistics are not.
 - **M3 — Anomaly detection (planned).**
 - **M4 — Incident intelligence (planned).**
 - **M5 — Predictive ML (planned).**
@@ -219,7 +214,7 @@ before starting the next phase.
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
 
-No work beyond M2 slice 3 is authorized yet.
+No work beyond M2 is authorized yet.
 
 ## License
 
