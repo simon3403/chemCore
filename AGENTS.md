@@ -17,14 +17,17 @@ before making changes.
   and the **completed M2 monitoring layer** in `chemcore.monitoring` (latest-value
   state, caller-defined fixed time windows, headless series and overview views,
   and a plain-text renderer). Graphical rendering belongs to a future interface
-  outside the core package. M3 slice 1 adds detection contracts in
+  outside the core package. M3 slices 1-2 add detection contracts in
   `chemcore.detection`: status labels, an immutable result, a caller-supplied
-  detector protocol, and dataset evaluation. Detection here is the outcome of a
-  caller-defined criterion and is **not** accident prediction, alarm state, or
-  a safety conclusion. No detector rule, score, threshold, or model is
-  implemented. Value-changing preprocessing, other file formats (for example
-  Excel and Parquet), alarms, thresholds, graphical visualization, and all
-  other capabilities from M3 onward remain unimplemented.
+  detector protocol, dataset evaluation, and one deterministic inclusive range
+  criterion built from caller-supplied rules. Detection here is the outcome of
+  a caller-defined criterion and is **not** accident prediction, alarm state,
+  or a safety conclusion. Ranges are data-screening criteria, not validated
+  industrial safety or operating limits; ChemCore provides no default numbers.
+  No score, severity, model, alarm, or prediction is implemented. Value-changing
+  preprocessing, other file formats (for example Excel and Parquet), alarms,
+  thresholds, graphical visualization, and all other capabilities from M3
+  onward remain unimplemented.
 - End-to-end examples using clearly labeled synthetic data are in
   `examples/m1_data_pipeline.py` and `examples/m2_monitoring_pipeline.py`. They
   report structural facts only.
@@ -69,9 +72,12 @@ before making changes.
   origin; conflicting latest values are reported as validation errors rather
   than silently resolved. Quality flags remain source-reported data, never
   alarms. Graphical rendering belongs to a future interface outside the core.
-- `chemcore.detection` provides only `DetectionStatus`, `DetectionResult`, the
-  `Detector` protocol, and `evaluate_dataset`. It supplies no criterion,
-  threshold, numeric score, severity, alarm, abnormal/safe label, model, or
+- `chemcore.detection` provides `DetectionStatus`, `DetectionResult`, the
+  `Detector` protocol, `evaluate_dataset`, and `ValueRangeRule` with
+  `range_detector`. Ranges are caller-supplied inclusive screening criteria:
+  exact tag matching, unmatched tags are `NOT_EVALUATED`, and duplicate rules
+  for a tag are rejected. It supplies no validated safety or operating limit,
+  default number, score, severity, alarm, abnormal/safe label, model, or
   prediction. Detection outcomes describe a caller-supplied criterion and are
   explicitly not accident predictions or safety judgments.
 - Target **Python 3.13** and support **Windows 11**.
@@ -102,7 +108,7 @@ before making changes.
 
 ## Dependencies
 
-- Runtime dependencies are still empty. M0, M1, M2, and M3 slice 1 use only
+- Runtime dependencies are still empty. M0, M1, M2, and M3 slices 1-2 use only
   the Python standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
@@ -134,8 +140,8 @@ All tests and Ruff checks must pass before handing work back.
 ## Phase discipline
 
 - Do **not** move to the next development phase without explicit approval from
-  the project owner. M1 and M2 are complete; M3 slice 1 (contracts only) is
-  complete; no further slice or phase is authorized.
+  the project owner. M1 and M2 are complete; M3 slices 1-2 are complete; no
+  further slice or phase is authorized.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized.
 - Report clearly what remains unimplemented.

@@ -28,8 +28,9 @@ abnormal process behavior and potential safety risks before incidents occur.
 ## Current scope
 
 This repository contains the **completed M0 foundation**, the **completed M1
-data layer**, the **completed M2 monitoring layer**, and the **first slice of
-M3** (detection contracts only). The `chemcore.data` package provides exactly:
+data layer**, the **completed M2 monitoring layer**, and the **first two slices
+of M3** (detection contracts and a caller-supplied range criterion). The
+`chemcore.data` package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -58,23 +59,29 @@ The `chemcore.monitoring` package provides exactly:
 - `render_text_table`: a deterministic fixed-width plain-text table. Graphical
   rendering belongs to a future interface outside the core package.
 
-The `chemcore.detection` package provides only detection contracts (M3 slice 1):
+The `chemcore.detection` package provides detection contracts and one range
+criterion (M3 slices 1-2):
 
 - `DetectionStatus`: `WITHIN_CRITERION`, `OUTSIDE_CRITERION`, and
   `NOT_EVALUATED` — outcomes of a caller-supplied criterion, not alarm states.
 - `DetectionResult`: an immutable result holding a record, rule id, status, and
   caller-supplied detail. It has no numeric score and no severity field.
-- `Detector`: a protocol the caller implements; ChemCore supplies no detector.
+- `Detector`: a protocol the caller implements.
 - `evaluate_dataset`: one result per record in source order, with no filtering.
+- `ValueRangeRule` and `range_detector`: inclusive caller-supplied screening
+  ranges with exact tag matching; unmatched tags are `NOT_EVALUATED` and
+  duplicate rules for a tag are rejected.
 
-**Detection here is not accident prediction** and makes no safety judgment.
+Ranges are caller-supplied data-screening criteria, **not** validated industrial
+safety or operating limits; ChemCore provides no default numbers. **Detection
+here is not accident prediction** and makes no safety judgment.
 
 All other subpackages are empty, reserved placeholders. **No scientific
-calculations, models, detection algorithms, predictions, risk estimates,
-safety thresholds, operating limits, alarm states, anomaly scores,
-abnormal/normal status labels, statistics, trends, interpolation, gap filling,
-resampling, smoothing, unit conversion, deduplication, Excel/Parquet or other
-file readers, machine learning, graphical visualization, or user interfaces are
+calculations, learned detector models, predictions, risk estimates, safety
+thresholds, operating limits, alarm states, anomaly scores, abnormal/normal
+status labels, statistics, trends, interpolation, gap filling, resampling,
+smoothing, unit conversion, deduplication, Excel/Parquet or other file readers,
+machine learning, graphical visualization, or user interfaces are
 implemented.**
 
 End-to-end examples with clearly labeled synthetic data are in
@@ -90,16 +97,17 @@ Implemented:
 - The five `chemcore.data` capabilities listed above.
 - The read-only `chemcore.monitoring` state, fixed windows, and headless views
   described above (M2 complete).
-- The `chemcore.detection` contracts described above (M3 slice 1).
+- The `chemcore.detection` contracts and range criterion described above
+  (M3 slices 1-2).
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
-  state, fixed windows, headless views, and detection contracts.
+  state, fixed windows, headless views, detection contracts, and range rules.
 
 Planned (not implemented):
 
-- M3 (remaining): anomaly detection algorithms, scores, thresholds, alarms,
-  models, and predictions. Only detection contracts exist so far; detection is
-  not accident prediction.
+- M3 (remaining): learned anomaly detection models, scores, thresholds, alarms,
+  and predictions. Only contracts and caller-supplied range screening exist so
+  far; detection is not accident prediction.
 - M4: Historical incident intelligence.
 - M5: Predictive machine learning.
 - M6: Risk assessment and explainability.
@@ -184,16 +192,17 @@ ChemCore/
 │       │   ├── state.py
 │       │   ├── views.py
 │       │   └── windows.py
-│       ├── detection/       # M3 slice 1: contracts only
+│       ├── detection/       # M3: contracts and caller range criterion
 │       │   ├── __init__.py
-│       │   └── contracts.py
+│       │   ├── contracts.py
+│       │   └── range_rule.py
 │       ├── history/         # Reserved for M4
 │       ├── prediction/      # Reserved for M5
 │       ├── risk/            # Reserved for M6
 │       ├── explainability/  # Reserved for M6
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Reserved for M7
-├── tests/                   # Foundation, M1, M2, and M3 slice 1 tests
+├── tests/                   # Foundation, M1, M2, and M3 tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1 and M2 example pipelines
 │   ├── m1_data_pipeline.py
@@ -221,10 +230,10 @@ before starting the next phase.
   `MonitorState`, caller-defined fixed time windows, headless view data, and a
   plain-text renderer are implemented; graphical visualization, detection,
   alarms, thresholds, anomaly scores, and statistics are not.
-- **M3 — Anomaly detection (in progress, first slice):** detection contracts
-  (status labels, immutable result, caller detector protocol, and dataset
-  evaluation) are implemented; detection is not accident prediction. Algorithms,
-  scores, thresholds, alarms, models, and predictions are not.
+- **M3 — Anomaly detection (in progress, first two slices):** detection
+  contracts and one deterministic caller-supplied inclusive range criterion are
+  implemented; detection is not accident prediction and ranges are not safety
+  limits. Models, scores, thresholds, alarms, and predictions are not.
 - **M4 — Incident intelligence (planned).**
 - **M5 — Predictive ML (planned).**
 - **M6 — Risk and explainability (planned).**
@@ -233,7 +242,7 @@ before starting the next phase.
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
 
-No work beyond M3 slice 1 is authorized yet.
+No work beyond M3 slice 2 is authorized yet.
 
 ## License
 
