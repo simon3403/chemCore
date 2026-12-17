@@ -27,8 +27,9 @@ abnormal process behavior and potential safety risks before incidents occur.
 
 ## Current scope
 
-This repository contains the **completed M0 foundation** and the **completed
-M1 data layer**. The `chemcore.data` package provides exactly:
+This repository contains the **completed M0 foundation**, the **completed M1
+data layer**, and the **first slice of M2** (read-only monitoring state). The
+`chemcore.data` package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -44,11 +45,19 @@ M1 data layer**. The `chemcore.data` package provides exactly:
   keep or drop whole records using caller-supplied criteria and never change
   values.
 
+The `chemcore.monitoring` package currently provides read-only structural state:
+
+- `tag_series`: records for one exact tag, sorted by timestamp.
+- `latest_values`: an immutable mapping of the latest record per tag. Conflicting
+  latest values raise `DataValidationError` instead of being silently resolved.
+- `MonitorState` and `build_monitor_state`: a frozen structural summary.
+
 All other subpackages are empty, reserved placeholders. **No scientific
 calculations, models, detectors, predictions, risk estimates, safety
-thresholds, alarm states, statistics, trends, interpolation, gap filling,
-resampling, smoothing, unit conversion, deduplication, Excel/Parquet or other
-file readers, machine learning, or user interfaces are implemented.**
+thresholds, operating limits, alarm states, anomaly scores, abnormal/normal
+status labels, statistics, trends, interpolation, gap filling, resampling,
+smoothing, unit conversion, deduplication, Excel/Parquet or other file readers,
+machine learning, visualization, or user interfaces are implemented.**
 
 An end-to-end example with clearly labeled synthetic data is in
 `examples/m1_data_pipeline.py`.
@@ -61,12 +70,16 @@ Implemented:
 - A base exception type (`ChemCoreError`).
 - Packaging, testing, and linting configuration.
 - The five `chemcore.data` capabilities listed above.
+- The read-only `chemcore.monitoring` state described above (M2 slice 1).
 - Tests for the foundation, structural process data, CSV and JSON Lines
-  ingestion, dataset operations, dataset validation, and preprocessing.
+  ingestion, dataset operations, dataset validation, preprocessing, and
+  monitoring state.
 
 Planned (not implemented):
 
-- M2: Process monitoring and visualization.
+- M2 (remaining): visualization, detection, alarms, thresholds, anomaly scores,
+  and all value-changing or alerting behavior. Only read-only monitoring state
+  exists so far.
 - M3: Anomaly detection.
 - M4: Historical incident intelligence.
 - M5: Predictive machine learning.
@@ -147,7 +160,9 @@ ChemCore/
 │       │   ├── models.py
 │       │   ├── preprocessing.py
 │       │   └── validation.py
-│       ├── monitoring/      # Reserved for M2
+│       ├── monitoring/      # M2 slice 1: read-only state
+│       │   ├── __init__.py
+│       │   └── state.py
 │       ├── detection/       # Reserved for M3
 │       ├── history/         # Reserved for M4
 │       ├── prediction/      # Reserved for M5
@@ -155,7 +170,7 @@ ChemCore/
 │       ├── explainability/  # Reserved for M6
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Reserved for M7
-├── tests/                   # Foundation and M1 tests
+├── tests/                   # Foundation, M1, and M2 slice 1 tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1 example pipeline
 │   └── m1_data_pipeline.py
@@ -178,7 +193,9 @@ before starting the next phase.
   resampling, smoothing, statistics, trends, unit conversion, deduplication,
   Excel/Parquet and other file formats, and value-changing preprocessing are
   not.
-- **M2 — Monitoring (planned).**
+- **M2 — Monitoring (in progress, first slice):** read-only per-tag series,
+  latest values, and `MonitorState` are implemented; visualization, detection,
+  alarms, thresholds, anomaly scores, and statistics are not.
 - **M3 — Anomaly detection (planned).**
 - **M4 — Incident intelligence (planned).**
 - **M5 — Predictive ML (planned).**
@@ -188,7 +205,7 @@ before starting the next phase.
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
 
-No phase beyond M1 is authorized yet.
+No work beyond M2 slice 1 is authorized yet.
 
 ## License
 

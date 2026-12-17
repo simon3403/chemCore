@@ -1,5 +1,20 @@
-"""Reserved for process monitoring and visualization (M2).
+"""Read-only monitoring state for ChemCore (M2, first slice).
 
-This subpackage is an empty placeholder in the foundation phase. No sampling
-loop, state container, or visualization is implemented yet.
+Only structural per-tag series and latest-value state are implemented.
+Detection, alarms, thresholds, visualization, and any GUI or web code remain
+unimplemented.
 """
+
+from chemcore.monitoring.state import (
+    MonitorState,
+    build_monitor_state,
+    latest_values,
+    tag_series,
+)
+
+__all__ = [
+    "MonitorState",
+    "build_monitor_state",
+    "latest_values",
+    "tag_series",
+]
