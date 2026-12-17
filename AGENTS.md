@@ -10,11 +10,12 @@ before making changes.
 - It must **never** claim to guarantee accident prediction or prevention.
 - It must **never** replace certified safety systems, emergency shutdown
   systems, or qualified engineering judgment.
-- The current repository contains the **foundation (M0)** and the **first four
+- The current repository contains the **foundation (M0)** and the **first five
   slices of M1** in `chemcore.data`: generic structural process-data models,
-  CSV ingestion, immutable structural dataset operations, and dataset-level
-  structural validation and reporting. Value-changing preprocessing, other file
-  formats, and all capabilities from M2 onward remain unimplemented.
+  CSV ingestion, immutable structural dataset operations, dataset-level
+  structural validation and reporting, and JSON Lines ingestion. Value-changing
+  preprocessing, other file formats (for example Excel and Parquet), and all
+  capabilities from M2 onward remain unimplemented.
 
 ## Architecture
 
@@ -29,17 +30,19 @@ before making changes.
   they are validated.
 - Preserve the existing modular subpackage layout. New code belongs in its
   intended subpackage, not at package root.
-- `chemcore.data` currently contains structural validation, CSV ingestion, an
-  immutable `ProcessDataset`, and read-only dataset summaries and checks. The
-  reader performs structural parsing only: the caller supplies every column
-  name, timestamps are parsed with `datetime.fromisoformat`, and quality labels
-  must match an existing `QualityFlag`. Dataset operations sort and select
-  without changing values. Validation reports structural facts (record and tag
-  counts, timestamp range, duplicate-key count, and caller-supplied missing
-  tags) and rejects duplicate keys without deduplicating anything. It must not
-  compute scientific results, convert units, apply engineering limits,
-  interpolate, fill, resample, deduplicate, or infer safety conclusions.
-  Source-reported quality labels are data, not alarms.
+- `chemcore.data` currently contains structural validation, CSV and JSON Lines
+  ingestion, an immutable `ProcessDataset`, and read-only dataset summaries and
+  checks. The readers perform structural parsing only: the caller supplies
+  every column or field name, timestamps are parsed with
+  `datetime.fromisoformat`, and quality labels must match an existing
+  `QualityFlag`. JSON Lines requires each non-blank line to be a JSON object.
+  Dataset operations sort and select without changing values. Validation
+  reports structural facts (record and tag counts, timestamp range, duplicate
+  key count, and caller-supplied missing tags) and rejects duplicate keys
+  without deduplicating anything. It must not compute scientific results,
+  convert units, apply engineering limits, interpolate, fill, resample,
+  deduplicate, or infer safety conclusions. Source-reported quality labels are
+  data, not alarms.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
