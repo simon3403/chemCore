@@ -28,9 +28,10 @@ abnormal process behavior and potential safety risks before incidents occur.
 ## Current scope
 
 This repository contains the **completed M0 foundation**, the **completed M1
-data layer**, the **completed M2 monitoring layer**, and the **first two slices
-of M3** (detection contracts and a caller-supplied range criterion). The
-`chemcore.data` package provides exactly:
+data layer**, the **completed M2 monitoring layer**, and the **first three
+slices of M3** (detection contracts, a caller-supplied range criterion, and
+causal evaluation with a structural report). The `chemcore.data` package
+provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -59,8 +60,8 @@ The `chemcore.monitoring` package provides exactly:
 - `render_text_table`: a deterministic fixed-width plain-text table. Graphical
   rendering belongs to a future interface outside the core package.
 
-The `chemcore.detection` package provides detection contracts and one range
-criterion (M3 slices 1-2):
+The `chemcore.detection` package provides detection contracts, one range
+criterion, and causal evaluation with reporting (M3 slices 1-3):
 
 - `DetectionStatus`: `WITHIN_CRITERION`, `OUTSIDE_CRITERION`, and
   `NOT_EVALUATED` — outcomes of a caller-supplied criterion, not alarm states.
@@ -71,10 +72,15 @@ criterion (M3 slices 1-2):
 - `ValueRangeRule` and `range_detector`: inclusive caller-supplied screening
   ranges with exact tag matching; unmatched tags are `NOT_EVALUATED` and
   duplicate rules for a tag are rejected.
+- `evaluate_until`: causal evaluation that inspects only records at or before a
+  caller-supplied timezone-aware instant; future records are never seen.
+- `DetectionReport` and `build_detection_report`: immutable status counts,
+  outside-by-tag grouping, and the earliest outside timestamp.
 
 Ranges are caller-supplied data-screening criteria, **not** validated industrial
-safety or operating limits; ChemCore provides no default numbers. **Detection
-here is not accident prediction** and makes no safety judgment.
+safety or operating limits; ChemCore provides no default numbers. Evaluation is
+causal, and `OUTSIDE_CRITERION` only means outside a caller's criterion.
+**Detection here is not accident prediction** and makes no safety judgment.
 
 All other subpackages are empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
@@ -97,17 +103,19 @@ Implemented:
 - The five `chemcore.data` capabilities listed above.
 - The read-only `chemcore.monitoring` state, fixed windows, and headless views
   described above (M2 complete).
-- The `chemcore.detection` contracts and range criterion described above
-  (M3 slices 1-2).
+- The `chemcore.detection` contracts, range criterion, and causal report
+  described above (M3 slices 1-3).
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
-  state, fixed windows, headless views, detection contracts, and range rules.
+  state, fixed windows, headless views, detection contracts, range rules, and
+  detection reports.
 
 Planned (not implemented):
 
 - M3 (remaining): learned anomaly detection models, scores, thresholds, alarms,
-  and predictions. Only contracts and caller-supplied range screening exist so
-  far; detection is not accident prediction.
+  and predictions. Only contracts, caller-supplied range screening, causal
+  evaluation, and structural reports exist so far; detection is not accident
+  prediction.
 - M4: Historical incident intelligence.
 - M5: Predictive machine learning.
 - M6: Risk assessment and explainability.
@@ -192,10 +200,11 @@ ChemCore/
 │       │   ├── state.py
 │       │   ├── views.py
 │       │   └── windows.py
-│       ├── detection/       # M3: contracts and caller range criterion
+│       ├── detection/       # M3: contracts, range criterion, causal report
 │       │   ├── __init__.py
 │       │   ├── contracts.py
-│       │   └── range_rule.py
+│       │   ├── range_rule.py
+│       │   └── report.py
 │       ├── history/         # Reserved for M4
 │       ├── prediction/      # Reserved for M5
 │       ├── risk/            # Reserved for M6
@@ -230,10 +239,11 @@ before starting the next phase.
   `MonitorState`, caller-defined fixed time windows, headless view data, and a
   plain-text renderer are implemented; graphical visualization, detection,
   alarms, thresholds, anomaly scores, and statistics are not.
-- **M3 — Anomaly detection (in progress, first two slices):** detection
-  contracts and one deterministic caller-supplied inclusive range criterion are
-  implemented; detection is not accident prediction and ranges are not safety
-  limits. Models, scores, thresholds, alarms, and predictions are not.
+- **M3 — Anomaly detection (in progress, first three slices):** detection
+  contracts, one caller-supplied inclusive range criterion, causal cutoff
+  evaluation, and a structural report are implemented. Evaluation is causal,
+  detection is not accident prediction, and ranges are not safety limits.
+  Models, scores, thresholds, alarms, and predictions are not.
 - **M4 — Incident intelligence (planned).**
 - **M5 — Predictive ML (planned).**
 - **M6 — Risk and explainability (planned).**
@@ -242,7 +252,7 @@ before starting the next phase.
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
 
-No work beyond M3 slice 2 is authorized yet.
+No work beyond M3 slice 3 is authorized yet.
 
 ## License
 
