@@ -27,15 +27,31 @@ abnormal process behavior and potential safety risks before incidents occur.
 
 ## Current scope
 
-This repository contains the **M0 foundation** and the **first six slices of
-M1**: generic structural models, CSV ingestion, immutable dataset-level
-operations, dataset-level structural validation and reporting, JSON Lines
-ingestion, and safe structural preprocessing for source-reported process data.
+This repository contains the **completed M0 foundation** and the **completed
+M1 data layer**. The `chemcore.data` package provides exactly:
+
+- Models: immutable `ProcessValue` and `QualityFlag`, with structural field
+  validation (timezone-aware timestamps, finite values, non-empty tag ids,
+  optional unit labels, and source-reported quality flags).
+- Ingestion: `read_process_values_csv` and `read_process_values_jsonl`, using
+  only the Python standard library. The caller names every column or field;
+  nothing is guessed, coerced, or filled in.
+- Dataset operations: immutable `ProcessDataset` with sorting, exact tag and
+  half-open time-range selection, and duplicate-key reporting.
+- Dataset validation: `DatasetSummary`, `summarize_dataset`, `missing_tags`,
+  and `require_unique_keys`. Duplicate keys are reported, never removed.
+- Safe structural filtering: `select_qualities` and `filter_records`, which
+  keep or drop whole records using caller-supplied criteria and never change
+  values.
+
 All other subpackages are empty, reserved placeholders. **No scientific
 calculations, models, detectors, predictions, risk estimates, safety
 thresholds, alarm states, statistics, trends, interpolation, gap filling,
 resampling, smoothing, unit conversion, deduplication, Excel/Parquet or other
 file readers, machine learning, or user interfaces are implemented.**
+
+An end-to-end example with clearly labeled synthetic data is in
+`examples/m1_data_pipeline.py`.
 
 Implemented:
 
@@ -44,40 +60,12 @@ Implemented:
 - Structural package metadata (`PACKAGE_NAME`, `__version__`).
 - A base exception type (`ChemCoreError`).
 - Packaging, testing, and linting configuration.
-- `chemcore.data`: an immutable `ProcessValue` record and structural
-  validation for timezone-aware timestamps, finite numeric values, non-empty
-  tag identifiers, optional unit labels, and source-reported quality flags.
-- `chemcore.data`: CSV ingestion via `read_process_values_csv`, using only the
-  Python standard library. The caller names every column; timestamps use
-  `datetime.fromisoformat`, quality labels must match an existing `QualityFlag`,
-  and errors report the affected row and column. Nothing is inferred, coerced,
-  converted, or filtered.
-- `chemcore.data`: `ProcessDataset`, an immutable record collection with
-  explicit sorting, exact tag selection, half-open time-range selection, and
-  duplicate-key reporting. It never fills, interpolates, resamples, or removes
-  records.
-- `chemcore.data`: read-only dataset validation and reporting via
-  `DatasetSummary`, `summarize_dataset`, `missing_tags`, and
-  `require_unique_keys`. Required tags are supplied by the caller; duplicate
-  keys are reported, never removed. Nothing is inferred, changed, or filtered.
-- `chemcore.data`: JSON Lines ingestion via `read_process_values_jsonl`, using
-  only the Python standard library. The caller names every field; each non-blank
-  line must be a JSON object, timestamps use `datetime.fromisoformat` and must
-  be timezone-aware, and quality labels must match an existing `QualityFlag`.
-  Errors report the line and field. Nothing is guessed, coerced, or filled in.
-- `chemcore.data`: safe structural preprocessing via `select_qualities` and
-  `filter_records`. Both keep or drop whole records using criteria supplied by
-  the caller (a set of `QualityFlag` values or a predicate), return a new
-  `ProcessDataset`, and never change values. ChemCore supplies no filtering
-  rules and makes no judgment.
+- The five `chemcore.data` capabilities listed above.
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, and preprocessing.
 
 Planned (not implemented):
 
-- M1 (remaining): other file formats (for example Excel and Parquet) and
-  value-changing preprocessing. Structural record selection and dataset
-  validation/reporting exist; they never change or create values.
 - M2: Process monitoring and visualization.
 - M3: Anomaly detection.
 - M4: Historical incident intelligence.
@@ -150,7 +138,7 @@ ChemCore/
 │       │   ├── __init__.py
 │       │   ├── config.py
 │       │   └── exceptions.py
-│       ├── data/            # M1: models, CSV/JSONL, dataset ops, preprocessing
+│       ├── data/            # M1: models, CSV/JSONL, dataset ops, validation
 │       │   ├── __init__.py
 │       │   ├── dataset.py
 │       │   ├── exceptions.py
@@ -167,9 +155,10 @@ ChemCore/
 │       ├── explainability/  # Reserved for M6
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Reserved for M7
-├── tests/                   # Foundation tests
+├── tests/                   # Foundation and M1 tests
 ├── docs/                    # Documentation (planned)
-├── examples/                # Examples (planned)
+├── examples/                # M1 example pipeline
+│   └── m1_data_pipeline.py
 ├── pyproject.toml
 ├── README.md
 ├── LICENSE
@@ -183,12 +172,12 @@ Development proceeds in phases, one at a time and only with explicit approval
 before starting the next phase.
 
 - **M0 — Foundation (complete):** packaging, structure, tooling, minimal tests.
-- **M1 — Data ingestion (in progress):** structural process-data models, CSV
-  and JSON Lines ingestion, immutable structural dataset operations, safe
-  structural preprocessing via caller-supplied criteria, and dataset-level
-  validation/reporting are implemented; interpolation, gap filling, resampling,
-  smoothing, statistics, trends, unit conversion, deduplication, Excel/Parquet
-  and other file formats, and value-changing preprocessing are not.
+- **M1 — Data ingestion (complete):** structural models, CSV and JSON Lines
+  ingestion, immutable dataset operations, dataset validation and reporting,
+  and safe structural filtering are implemented; interpolation, gap filling,
+  resampling, smoothing, statistics, trends, unit conversion, deduplication,
+  Excel/Parquet and other file formats, and value-changing preprocessing are
+  not.
 - **M2 — Monitoring (planned).**
 - **M3 — Anomaly detection (planned).**
 - **M4 — Incident intelligence (planned).**

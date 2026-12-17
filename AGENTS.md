@@ -10,13 +10,14 @@ before making changes.
 - It must **never** claim to guarantee accident prediction or prevention.
 - It must **never** replace certified safety systems, emergency shutdown
   systems, or qualified engineering judgment.
-- The current repository contains the **foundation (M0)** and the **first six
-  slices of M1** in `chemcore.data`: generic structural process-data models,
-  CSV ingestion, immutable structural dataset operations, dataset-level
-  structural validation and reporting, JSON Lines ingestion, and safe structural
-  preprocessing that selects whole records using caller-supplied criteria.
+- The current repository contains the **completed foundation (M0)** and the
+  **completed M1 data layer** in `chemcore.data`: structural models, CSV and
+  JSON Lines ingestion, immutable dataset operations, dataset-level validation
+  and reporting, and safe structural filtering using caller-supplied criteria.
   Value-changing preprocessing, other file formats (for example Excel and
   Parquet), and all capabilities from M2 onward remain unimplemented.
+- An end-to-end example using clearly labeled synthetic data is in
+  `examples/m1_data_pipeline.py`. It reports structural facts only.
 
 ## Architecture
 
@@ -31,9 +32,9 @@ before making changes.
   they are validated.
 - Preserve the existing modular subpackage layout. New code belongs in its
   intended subpackage, not at package root.
-- `chemcore.data` currently contains structural validation, CSV and JSON Lines
-  ingestion, an immutable `ProcessDataset`, safe structural preprocessing, and
-  read-only dataset summaries and checks. The readers perform structural
+- `chemcore.data` provides structural validation, CSV and JSON Lines ingestion,
+  an immutable `ProcessDataset`, safe structural filtering, and read-only
+  dataset summaries and checks. The readers perform structural
   parsing only: the caller supplies every column or field name, timestamps are
   parsed with `datetime.fromisoformat`, and quality labels must match an
   existing `QualityFlag`. JSON Lines requires each non-blank line to be a JSON
@@ -107,7 +108,7 @@ All tests and Ruff checks must pass before handing work back.
 ## Phase discipline
 
 - Do **not** move to the next development phase without explicit approval from
-  the project owner.
+  the project owner. M1 is complete; M2 is not authorized.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized.
 - Report clearly what remains unimplemented.
