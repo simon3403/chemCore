@@ -27,12 +27,14 @@ abnormal process behavior and potential safety risks before incidents occur.
 
 ## Current scope
 
-This repository contains the **M0 foundation** and the **first three slices of
-M1**: generic structural models, CSV ingestion, and immutable dataset-level
-operations for source-reported process data. All other subpackages are empty,
+This repository contains the **M0 foundation** and the **first four slices of
+M1**: generic structural models, CSV ingestion, immutable dataset-level
+operations, and dataset-level structural validation and reporting for
+source-reported process data. All other subpackages are empty,
 reserved placeholders. **No scientific calculations, models, detectors,
 predictions, risk estimates, safety thresholds, interpolation, resampling,
-other file readers, algorithms, or user interfaces are implemented.**
+deduplication, other file readers, algorithms, or user interfaces are
+implemented.**
 
 Implemented:
 
@@ -53,13 +55,18 @@ Implemented:
   explicit sorting, exact tag selection, half-open time-range selection, and
   duplicate-key reporting. It never fills, interpolates, resamples, or removes
   records.
-- Tests for the foundation, structural process data, CSV ingestion, and
-  dataset operations.
+- `chemcore.data`: read-only dataset validation and reporting via
+  `DatasetSummary`, `summarize_dataset`, `missing_tags`, and
+  `require_unique_keys`. Required tags are supplied by the caller; duplicate
+  keys are reported, never removed. Nothing is inferred, changed, or filtered.
+- Tests for the foundation, structural process data, CSV ingestion, dataset
+  operations, and dataset validation.
 
 Planned (not implemented):
 
-- M1 (remaining): other file formats and dataset-level validation. Dataset
-  operations are structural only; no preprocessing changes or creates values.
+- M1 (remaining): other file formats and value-changing preprocessing.
+  Structural dataset validation and reporting exist; they never change or
+  create values.
 - M2: Process monitoring and visualization.
 - M3: Anomaly detection.
 - M4: Historical incident intelligence.
@@ -132,12 +139,13 @@ ChemCore/
 │       │   ├── __init__.py
 │       │   ├── config.py
 │       │   └── exceptions.py
-│       ├── data/            # M1 in progress: models, CSV, dataset operations
+│       ├── data/            # M1: models, CSV, dataset ops, validation
 │       │   ├── __init__.py
 │       │   ├── dataset.py
 │       │   ├── exceptions.py
 │       │   ├── ingestion.py
-│       │   └── models.py
+│       │   ├── models.py
+│       │   └── validation.py
 │       ├── monitoring/      # Reserved for M2
 │       ├── detection/       # Reserved for M3
 │       ├── history/         # Reserved for M4
@@ -163,9 +171,9 @@ before starting the next phase.
 
 - **M0 — Foundation (complete):** packaging, structure, tooling, minimal tests.
 - **M1 — Data ingestion (in progress):** structural process-data models, CSV
-  ingestion, and immutable structural dataset operations are implemented;
-  interpolation, resampling, other file formats, and dataset-level validation
-  are not.
+  ingestion, immutable structural dataset operations, and dataset-level
+  structural validation/reporting are implemented; interpolation, resampling,
+  deduplication, other file formats, and value-changing preprocessing are not.
 - **M2 — Monitoring (planned).**
 - **M3 — Anomaly detection (planned).**
 - **M4 — Incident intelligence (planned).**
