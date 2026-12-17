@@ -27,14 +27,15 @@ abnormal process behavior and potential safety risks before incidents occur.
 
 ## Current scope
 
-This repository contains the **M0 foundation** and the **first five slices of
+This repository contains the **M0 foundation** and the **first six slices of
 M1**: generic structural models, CSV ingestion, immutable dataset-level
-operations, dataset-level structural validation and reporting, and JSON Lines
-ingestion for source-reported process data. All other subpackages are empty,
-reserved placeholders. **No scientific calculations, models, detectors,
-predictions, risk estimates, safety thresholds, interpolation, resampling,
-deduplication, Excel/Parquet or other file readers, algorithms, or user
-interfaces are implemented.**
+operations, dataset-level structural validation and reporting, JSON Lines
+ingestion, and safe structural preprocessing for source-reported process data.
+All other subpackages are empty, reserved placeholders. **No scientific
+calculations, models, detectors, predictions, risk estimates, safety
+thresholds, alarm states, statistics, trends, interpolation, gap filling,
+resampling, smoothing, unit conversion, deduplication, Excel/Parquet or other
+file readers, machine learning, or user interfaces are implemented.**
 
 Implemented:
 
@@ -64,14 +65,19 @@ Implemented:
   line must be a JSON object, timestamps use `datetime.fromisoformat` and must
   be timezone-aware, and quality labels must match an existing `QualityFlag`.
   Errors report the line and field. Nothing is guessed, coerced, or filled in.
+- `chemcore.data`: safe structural preprocessing via `select_qualities` and
+  `filter_records`. Both keep or drop whole records using criteria supplied by
+  the caller (a set of `QualityFlag` values or a predicate), return a new
+  `ProcessDataset`, and never change values. ChemCore supplies no filtering
+  rules and makes no judgment.
 - Tests for the foundation, structural process data, CSV and JSON Lines
-  ingestion, dataset operations, and dataset validation.
+  ingestion, dataset operations, dataset validation, and preprocessing.
 
 Planned (not implemented):
 
 - M1 (remaining): other file formats (for example Excel and Parquet) and
-  value-changing preprocessing. Structural dataset validation and reporting
-  exist; they never change or create values.
+  value-changing preprocessing. Structural record selection and dataset
+  validation/reporting exist; they never change or create values.
 - M2: Process monitoring and visualization.
 - M3: Anomaly detection.
 - M4: Historical incident intelligence.
@@ -144,13 +150,14 @@ ChemCore/
 │       │   ├── __init__.py
 │       │   ├── config.py
 │       │   └── exceptions.py
-│       ├── data/            # M1: models, CSV/JSONL, dataset ops, validation
+│       ├── data/            # M1: models, CSV/JSONL, dataset ops, preprocessing
 │       │   ├── __init__.py
 │       │   ├── dataset.py
 │       │   ├── exceptions.py
 │       │   ├── ingestion.py
 │       │   ├── ingestion_jsonl.py
 │       │   ├── models.py
+│       │   ├── preprocessing.py
 │       │   └── validation.py
 │       ├── monitoring/      # Reserved for M2
 │       ├── detection/       # Reserved for M3
@@ -177,10 +184,11 @@ before starting the next phase.
 
 - **M0 — Foundation (complete):** packaging, structure, tooling, minimal tests.
 - **M1 — Data ingestion (in progress):** structural process-data models, CSV
-  and JSON Lines ingestion, immutable structural dataset operations, and
-  dataset-level structural validation/reporting are implemented; interpolation,
-  resampling, deduplication, Excel/Parquet and other file formats, and
-  value-changing preprocessing are not.
+  and JSON Lines ingestion, immutable structural dataset operations, safe
+  structural preprocessing via caller-supplied criteria, and dataset-level
+  validation/reporting are implemented; interpolation, gap filling, resampling,
+  smoothing, statistics, trends, unit conversion, deduplication, Excel/Parquet
+  and other file formats, and value-changing preprocessing are not.
 - **M2 — Monitoring (planned).**
 - **M3 — Anomaly detection (planned).**
 - **M4 — Incident intelligence (planned).**
