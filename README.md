@@ -28,8 +28,8 @@ abnormal process behavior and potential safety risks before incidents occur.
 ## Current scope
 
 This repository contains the **completed M0 foundation**, the **completed M1
-data layer**, and the **completed M2 monitoring layer**. The `chemcore.data`
-package provides exactly:
+data layer**, the **completed M2 monitoring layer**, and the **first slice of
+M3** (detection contracts only). The `chemcore.data` package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -58,12 +58,23 @@ The `chemcore.monitoring` package provides exactly:
 - `render_text_table`: a deterministic fixed-width plain-text table. Graphical
   rendering belongs to a future interface outside the core package.
 
+The `chemcore.detection` package provides only detection contracts (M3 slice 1):
+
+- `DetectionStatus`: `WITHIN_CRITERION`, `OUTSIDE_CRITERION`, and
+  `NOT_EVALUATED` — outcomes of a caller-supplied criterion, not alarm states.
+- `DetectionResult`: an immutable result holding a record, rule id, status, and
+  caller-supplied detail. It has no numeric score and no severity field.
+- `Detector`: a protocol the caller implements; ChemCore supplies no detector.
+- `evaluate_dataset`: one result per record in source order, with no filtering.
+
+**Detection here is not accident prediction** and makes no safety judgment.
+
 All other subpackages are empty, reserved placeholders. **No scientific
-calculations, models, detectors, predictions, risk estimates, safety
-thresholds, operating limits, alarm states, anomaly scores, abnormal/normal
-status labels, statistics, trends, interpolation, gap filling, resampling,
-smoothing, unit conversion, deduplication, Excel/Parquet or other file readers,
-machine learning, graphical visualization, or user interfaces are
+calculations, models, detection algorithms, predictions, risk estimates,
+safety thresholds, operating limits, alarm states, anomaly scores,
+abnormal/normal status labels, statistics, trends, interpolation, gap filling,
+resampling, smoothing, unit conversion, deduplication, Excel/Parquet or other
+file readers, machine learning, graphical visualization, or user interfaces are
 implemented.**
 
 End-to-end examples with clearly labeled synthetic data are in
@@ -79,13 +90,16 @@ Implemented:
 - The five `chemcore.data` capabilities listed above.
 - The read-only `chemcore.monitoring` state, fixed windows, and headless views
   described above (M2 complete).
+- The `chemcore.detection` contracts described above (M3 slice 1).
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
-  state, fixed windows, and headless views.
+  state, fixed windows, headless views, and detection contracts.
 
 Planned (not implemented):
 
-- M3: Anomaly detection.
+- M3 (remaining): anomaly detection algorithms, scores, thresholds, alarms,
+  models, and predictions. Only detection contracts exist so far; detection is
+  not accident prediction.
 - M4: Historical incident intelligence.
 - M5: Predictive machine learning.
 - M6: Risk assessment and explainability.
@@ -117,8 +131,8 @@ The `-i https://pypi.org/simple` flag is needed because the machine's global
 Tsinghua mirror currently reports no available versions of the build and
 development dependencies.
 
-Runtime dependencies are intentionally empty; the M1 and M2 slices use only
-the Python standard library.
+Runtime dependencies are intentionally empty; the implemented M1, M2, and M3
+slices use only the Python standard library.
 
 ## Development
 
@@ -170,14 +184,16 @@ ChemCore/
 │       │   ├── state.py
 │       │   ├── views.py
 │       │   └── windows.py
-│       ├── detection/       # Reserved for M3
+│       ├── detection/       # M3 slice 1: contracts only
+│       │   ├── __init__.py
+│       │   └── contracts.py
 │       ├── history/         # Reserved for M4
 │       ├── prediction/      # Reserved for M5
 │       ├── risk/            # Reserved for M6
 │       ├── explainability/  # Reserved for M6
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Reserved for M7
-├── tests/                   # Foundation, M1, and M2 tests
+├── tests/                   # Foundation, M1, M2, and M3 slice 1 tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1 and M2 example pipelines
 │   ├── m1_data_pipeline.py
@@ -205,7 +221,10 @@ before starting the next phase.
   `MonitorState`, caller-defined fixed time windows, headless view data, and a
   plain-text renderer are implemented; graphical visualization, detection,
   alarms, thresholds, anomaly scores, and statistics are not.
-- **M3 — Anomaly detection (planned).**
+- **M3 — Anomaly detection (in progress, first slice):** detection contracts
+  (status labels, immutable result, caller detector protocol, and dataset
+  evaluation) are implemented; detection is not accident prediction. Algorithms,
+  scores, thresholds, alarms, models, and predictions are not.
 - **M4 — Incident intelligence (planned).**
 - **M5 — Predictive ML (planned).**
 - **M6 — Risk and explainability (planned).**
@@ -214,7 +233,7 @@ before starting the next phase.
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
 
-No work beyond M2 is authorized yet.
+No work beyond M3 slice 1 is authorized yet.
 
 ## License
 

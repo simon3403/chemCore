@@ -1,5 +1,21 @@
-"""Reserved for anomaly detection (M3).
+"""Detection contracts for ChemCore (M3, first slice).
 
-This subpackage is an empty placeholder in the foundation phase. No detector,
-model, score, or threshold is implemented yet.
+Only status labels, an immutable result record, a detector protocol, and a
+dataset evaluation helper are defined. No rule, threshold, score, model, alarm,
+prediction, or safety conclusion is implemented. Detection outcomes are not
+accident predictions.
 """
+
+from chemcore.detection.contracts import (
+    DetectionResult,
+    DetectionStatus,
+    Detector,
+    evaluate_dataset,
+)
+
+__all__ = [
+    "DetectionResult",
+    "DetectionStatus",
+    "Detector",
+    "evaluate_dataset",
+]
