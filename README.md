@@ -28,8 +28,8 @@ abnormal process behavior and potential safety risks before incidents occur.
 ## Current scope
 
 This repository contains the **completed M0 foundation**, the **completed M1
-data layer**, and the **first slice of M2** (read-only monitoring state). The
-`chemcore.data` package provides exactly:
+data layer**, and the **first two slices of M2** (read-only monitoring state and
+caller-defined fixed time windows). The `chemcore.data` package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -51,6 +51,8 @@ The `chemcore.monitoring` package currently provides read-only structural state:
 - `latest_values`: an immutable mapping of the latest record per tag. Conflicting
   latest values raise `DataValidationError` instead of being silently resolved.
 - `MonitorState` and `build_monitor_state`: a frozen structural summary.
+- `TimeWindow` and `window_by_fixed_interval`: immutable half-open windows
+  anchored at a required caller-supplied origin; gaps yield no windows.
 
 All other subpackages are empty, reserved placeholders. **No scientific
 calculations, models, detectors, predictions, risk estimates, safety
@@ -70,16 +72,17 @@ Implemented:
 - A base exception type (`ChemCoreError`).
 - Packaging, testing, and linting configuration.
 - The five `chemcore.data` capabilities listed above.
-- The read-only `chemcore.monitoring` state described above (M2 slice 1).
+- The read-only `chemcore.monitoring` state and fixed windows described above
+  (M2 slices 1-2).
 - Tests for the foundation, structural process data, CSV and JSON Lines
-  ingestion, dataset operations, dataset validation, preprocessing, and
-  monitoring state.
+  ingestion, dataset operations, dataset validation, preprocessing, monitoring
+  state, and fixed windows.
 
 Planned (not implemented):
 
 - M2 (remaining): visualization, detection, alarms, thresholds, anomaly scores,
   and all value-changing or alerting behavior. Only read-only monitoring state
-  exists so far.
+  and caller-defined fixed windows exist so far.
 - M3: Anomaly detection.
 - M4: Historical incident intelligence.
 - M5: Predictive machine learning.
@@ -160,9 +163,10 @@ ChemCore/
 │       │   ├── models.py
 │       │   ├── preprocessing.py
 │       │   └── validation.py
-│       ├── monitoring/      # M2 slice 1: read-only state
+│       ├── monitoring/      # M2: read-only state and fixed windows
 │       │   ├── __init__.py
-│       │   └── state.py
+│       │   ├── state.py
+│       │   └── windows.py
 │       ├── detection/       # Reserved for M3
 │       ├── history/         # Reserved for M4
 │       ├── prediction/      # Reserved for M5
@@ -170,7 +174,7 @@ ChemCore/
 │       ├── explainability/  # Reserved for M6
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Reserved for M7
-├── tests/                   # Foundation, M1, and M2 slice 1 tests
+├── tests/                   # Foundation, M1, and M2 tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1 example pipeline
 │   └── m1_data_pipeline.py
@@ -193,9 +197,10 @@ before starting the next phase.
   resampling, smoothing, statistics, trends, unit conversion, deduplication,
   Excel/Parquet and other file formats, and value-changing preprocessing are
   not.
-- **M2 — Monitoring (in progress, first slice):** read-only per-tag series,
-  latest values, and `MonitorState` are implemented; visualization, detection,
-  alarms, thresholds, anomaly scores, and statistics are not.
+- **M2 — Monitoring (in progress, first two slices):** read-only per-tag
+  series, latest values, `MonitorState`, and caller-defined fixed time windows
+  are implemented; visualization, detection, alarms, thresholds, anomaly
+  scores, and statistics are not.
 - **M3 — Anomaly detection (planned).**
 - **M4 — Incident intelligence (planned).**
 - **M5 — Predictive ML (planned).**
@@ -205,7 +210,7 @@ before starting the next phase.
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
 
-No work beyond M2 slice 1 is authorized yet.
+No work beyond M2 slice 2 is authorized yet.
 
 ## License
 
