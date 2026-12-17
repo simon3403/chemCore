@@ -28,10 +28,8 @@ abnormal process behavior and potential safety risks before incidents occur.
 ## Current scope
 
 This repository contains the **completed M0 foundation**, the **completed M1
-data layer**, the **completed M2 monitoring layer**, and the **first three
-slices of M3** (detection contracts, a caller-supplied range criterion, and
-causal evaluation with a structural report). The `chemcore.data` package
-provides exactly:
+data layer**, the **completed M2 monitoring layer**, and the **completed M3
+detection layer**. The `chemcore.data` package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -60,8 +58,7 @@ The `chemcore.monitoring` package provides exactly:
 - `render_text_table`: a deterministic fixed-width plain-text table. Graphical
   rendering belongs to a future interface outside the core package.
 
-The `chemcore.detection` package provides detection contracts, one range
-criterion, and causal evaluation with reporting (M3 slices 1-3):
+The `chemcore.detection` package provides exactly (M3 complete):
 
 - `DetectionStatus`: `WITHIN_CRITERION`, `OUTSIDE_CRITERION`, and
   `NOT_EVALUATED` — outcomes of a caller-supplied criterion, not alarm states.
@@ -77,10 +74,14 @@ criterion, and causal evaluation with reporting (M3 slices 1-3):
 - `DetectionReport` and `build_detection_report`: immutable status counts,
   outside-by-tag grouping, and the earliest outside timestamp.
 
+> **Anomaly detection is not accident prediction. ChemCore defines no
+> prediction target and no time horizon in M3.**
+
 Ranges are caller-supplied data-screening criteria, **not** validated industrial
 safety or operating limits; ChemCore provides no default numbers. Evaluation is
 causal, and `OUTSIDE_CRITERION` only means outside a caller's criterion.
-**Detection here is not accident prediction** and makes no safety judgment.
+ChemCore invents no limits, scores, severity, alarms, statistics, or safety
+conclusions.
 
 All other subpackages are empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
@@ -91,7 +92,8 @@ machine learning, graphical visualization, or user interfaces are
 implemented.**
 
 End-to-end examples with clearly labeled synthetic data are in
-`examples/m1_data_pipeline.py` and `examples/m2_monitoring_pipeline.py`.
+`examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`, and
+`examples/m3_detection_pipeline.py`.
 
 Implemented:
 
@@ -103,8 +105,8 @@ Implemented:
 - The five `chemcore.data` capabilities listed above.
 - The read-only `chemcore.monitoring` state, fixed windows, and headless views
   described above (M2 complete).
-- The `chemcore.detection` contracts, range criterion, and causal report
-  described above (M3 slices 1-3).
+- The `chemcore.detection` contracts, range criterion, causal evaluation, and
+  structural report described above (M3 complete).
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, headless views, detection contracts, range rules, and
@@ -112,10 +114,6 @@ Implemented:
 
 Planned (not implemented):
 
-- M3 (remaining): learned anomaly detection models, scores, thresholds, alarms,
-  and predictions. Only contracts, caller-supplied range screening, causal
-  evaluation, and structural reports exist so far; detection is not accident
-  prediction.
 - M4: Historical incident intelligence.
 - M5: Predictive machine learning.
 - M6: Risk assessment and explainability.
@@ -200,7 +198,7 @@ ChemCore/
 │       │   ├── state.py
 │       │   ├── views.py
 │       │   └── windows.py
-│       ├── detection/       # M3: contracts, range criterion, causal report
+│       ├── detection/       # M3 complete: contracts, ranges, causal report
 │       │   ├── __init__.py
 │       │   ├── contracts.py
 │       │   ├── range_rule.py
@@ -213,9 +211,10 @@ ChemCore/
 │       └── api/             # Reserved for M7
 ├── tests/                   # Foundation, M1, M2, and M3 tests
 ├── docs/                    # Documentation (planned)
-├── examples/                # M1 and M2 example pipelines
+├── examples/                # M1, M2, and M3 example pipelines
 │   ├── m1_data_pipeline.py
-│   └── m2_monitoring_pipeline.py
+│   ├── m2_monitoring_pipeline.py
+│   └── m3_detection_pipeline.py
 ├── pyproject.toml
 ├── README.md
 ├── LICENSE
@@ -239,11 +238,11 @@ before starting the next phase.
   `MonitorState`, caller-defined fixed time windows, headless view data, and a
   plain-text renderer are implemented; graphical visualization, detection,
   alarms, thresholds, anomaly scores, and statistics are not.
-- **M3 — Anomaly detection (in progress, first three slices):** detection
-  contracts, one caller-supplied inclusive range criterion, causal cutoff
-  evaluation, and a structural report are implemented. Evaluation is causal,
-  detection is not accident prediction, and ranges are not safety limits.
-  Models, scores, thresholds, alarms, and predictions are not.
+- **M3 — Anomaly detection (complete):** detection contracts, one caller-supplied
+  inclusive range criterion, causal cutoff evaluation, and a structural report
+  are implemented. Anomaly detection is not accident prediction; ChemCore
+  defines no prediction target and no time horizon in M3. Models, scores,
+  thresholds, alarms, and predictions are not.
 - **M4 — Incident intelligence (planned).**
 - **M5 — Predictive ML (planned).**
 - **M6 — Risk and explainability (planned).**
@@ -252,7 +251,7 @@ before starting the next phase.
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
 
-No work beyond M3 slice 3 is authorized yet.
+No work beyond M3 is authorized yet.
 
 ## License
 

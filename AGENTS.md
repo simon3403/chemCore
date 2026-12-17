@@ -17,22 +17,23 @@ before making changes.
   and the **completed M2 monitoring layer** in `chemcore.monitoring` (latest-value
   state, caller-defined fixed time windows, headless series and overview views,
   and a plain-text renderer). Graphical rendering belongs to a future interface
-  outside the core package. M3 slices 1-3 add detection contracts in
-  `chemcore.detection`: status labels, an immutable result, a caller-supplied
-  detector protocol, dataset evaluation, one deterministic inclusive range
-  criterion built from caller-supplied rules, causal cutoff evaluation, and a
-  structural report. Evaluation is causal: only records at or before a
-  caller-supplied instant are inspected, so future information cannot affect a
-  result. Detection here is the outcome of a caller-defined criterion and is
-  **not** accident prediction, alarm state, or a safety conclusion. Ranges are
-  data-screening criteria, not validated industrial safety or operating limits;
-  ChemCore provides no default numbers. No score, severity, model, alarm, or
-  prediction is implemented. Value-changing preprocessing, other file formats
-  (for example Excel and Parquet), alarms, thresholds, graphical visualization,
-  and all other capabilities from M3 onward remain unimplemented.
+  outside the core package. M3 is complete: `chemcore.detection` provides
+  status labels, an immutable result, a caller-supplied detector protocol,
+  dataset evaluation, one deterministic inclusive range criterion built from
+  caller-supplied rules, causal cutoff evaluation, and a structural report.
+  Evaluation is causal: only records at or before a caller-supplied instant are
+  inspected, so future information cannot affect a result. **Anomaly detection
+  is not accident prediction. ChemCore defines no prediction target and no time
+  horizon in M3.** Detection here is the outcome of a caller-defined criterion
+  and is not an alarm state or safety conclusion. Ranges are data-screening
+  criteria, not validated industrial safety or operating limits; ChemCore
+  provides no default numbers. No score, severity, model, alarm, or prediction
+  is implemented. Value-changing preprocessing, other file formats (for example
+  Excel and Parquet), alarms, thresholds, graphical visualization, and all
+  capabilities from M4 onward remain unimplemented.
 - End-to-end examples using clearly labeled synthetic data are in
-  `examples/m1_data_pipeline.py` and `examples/m2_monitoring_pipeline.py`. They
-  report structural facts only.
+  `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`, and
+  `examples/m3_detection_pipeline.py`. They report structural facts only.
 
 ## Architecture
 
@@ -85,7 +86,8 @@ before making changes.
   safety or operating limit, default number, score, severity, alarm,
   abnormal/safe label, model, prediction target, horizon, or GUI. Detection
   outcomes describe a caller-supplied criterion and are explicitly not accident
-  predictions or safety judgments.
+  predictions or safety judgments. In M3 ChemCore defines no prediction target
+  and no time horizon.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -114,8 +116,8 @@ before making changes.
 
 ## Dependencies
 
-- Runtime dependencies are still empty. M0, M1, M2, and M3 slices 1-3 use only
-  the Python standard library.
+- Runtime dependencies are still empty. M0, M1, M2, and M3 use only the Python
+  standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 
@@ -146,8 +148,7 @@ All tests and Ruff checks must pass before handing work back.
 ## Phase discipline
 
 - Do **not** move to the next development phase without explicit approval from
-  the project owner. M1 and M2 are complete; M3 slices 1-3 are complete; no
-  further slice or phase is authorized.
+  the project owner. M1, M2, and M3 are complete; M4 is not authorized.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized.
 - Report clearly what remains unimplemented.
