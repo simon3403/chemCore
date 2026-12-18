@@ -161,7 +161,11 @@ Implemented:
 Planned (not implemented):
 
 - M4 — Causal Incident Evidence Alignment (complete: M4-A, M4-B, and M4-C implemented). No risk scores, root-cause claims, predictions, advice, default thresholds, or LLM answers.
-- M5: Predictive machine learning.
+- M5 — Evidence Pattern Structures (planned): deterministic, caller-supplied
+  grouping and structural counting of M4 evidence links. No model training,
+  prediction target, time horizon, accident prediction, probability, risk
+  score, threshold, alarm, severity, root-cause claim, advice, or scientific
+  conclusion. No ML, NLP, LLM, RAG, parsing, or new dependencies.
 - M6: Risk assessment and explainability.
 - M7: Web application and API.
 - M8: AI engineering assistant.
@@ -255,7 +259,7 @@ ChemCore/
 │       │   ├── linking.py
 │       │   ├── models.py
 │       │   └── report.py
-│       ├── prediction/      # Reserved for M5
+│       ├── prediction/      # Reserved for M5 evidence patterns
 │       ├── risk/            # Reserved for M6
 │       ├── explainability/  # Reserved for M6
 │       ├── assistant/       # Reserved for M8
@@ -290,6 +294,9 @@ chemical process safety:
 - **DataCentricSE/XRL_in_chemical_process_safety** — explainable reinforcement
   learning for mitigation decisions.
 
+Many prior projects train ML models for fault detection or prediction; ChemCore
+M5 deliberately does not train a model to predict accidents.
+
 ChemCore is not the first, novel, or unique project here. Its distinction is a
 **transparent, caller-controlled, causal evidence-mapping core**: it maps
 caller-supplied incident claims to recorded evidence without adding risk
@@ -322,7 +329,11 @@ before starting the next phase.
   deterministic text renderer, and a labeled synthetic example are implemented.
   No risk scores, root-cause claims, predictions, advice, default thresholds,
   or LLM answers.
-- **M5 — Predictive ML (planned).**
+- **M5 — Evidence Pattern Structures (planned):** deterministic, caller-supplied
+  grouping and structural counting of M4 evidence links. No model training,
+  prediction target, time horizon, accident prediction, probability, risk
+  score, threshold, alarm, severity, root-cause claim, advice, or scientific
+  conclusion. No ML, NLP, LLM, RAG, parsing, or new dependencies.
 - **M6 — Risk and explainability (planned).**
 - **M7 — Web application (planned).**
 - **M8 — AI assistant (planned).**
@@ -335,6 +346,14 @@ Every M4 output must identify the claim source, record ids, time window,
 criterion id, as_of instant, evidence status, and limitations. Allowed statuses
 are `OBSERVED_WITHIN_WINDOW`, `NOT_OBSERVED_WITHIN_WINDOW`, `INSUFFICIENT_DATA`,
 and `NOT_EVALUATED`. No scientific conclusion may be added.
+
+### M5 design boundary
+
+A pattern may only use stored M4 fields — claim source id, document ref,
+locator, excerpt, window, tag ids, criterion id, as_of, evidence status,
+matching record references, and limitations. Grouping keys and any counts are
+caller-supplied or purely structural. A pattern is not a finding, a
+prediction, or a safety conclusion.
 
 M4 is complete; all later work remains unimplemented and unauthorized.
 

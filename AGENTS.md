@@ -34,9 +34,11 @@ before making changes.
   `evaluate_until`, producing structural `EvidenceLink` results only.
   M4-C adds an immutable evidence map of caller-supplied claim/link pairs, a
   deterministic text renderer, and a clearly labeled synthetic example. M4 is
-  complete. Value-changing preprocessing, other file formats (for example Excel
-  and Parquet), alarms, thresholds, graphical visualization, and all
-  capabilities from M5 onward remain unimplemented.
+  complete. M5 is planned as Evidence Pattern Structures: deterministic,
+  caller-supplied grouping and structural counting of stored M4 evidence
+  fields, not predictive ML. Value-changing preprocessing, other file formats
+  (for example Excel and Parquet), alarms, thresholds, graphical visualization,
+  and all capabilities from M5 onward remain unimplemented.
 - End-to-end examples using clearly labeled synthetic data are in
   `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
   `examples/m3_detection_pipeline.py`, and `examples/m4_evidence_alignment.py`.
@@ -129,6 +131,9 @@ before making changes.
 - Do not describe ChemCore as novel, first, or unique without qualification.
   Describe it as distinct because it is transparent, caller-controlled, causal,
   and evidence-focused.
+- Do not describe M5 as predictive ML, accident prediction, risk scoring, or a
+  safety conclusion. M5 is deterministic structural evidence patterning using
+  caller-supplied grouping only.
 
 ## Code quality
 
@@ -178,8 +183,10 @@ All tests and Ruff checks must pass before handing work back.
   (evidence map and renderer) slices implemented. M5 through M10 still require
   explicit approval and are not authorized.
 - Documentation changes that define or refine the scope of future work are
-  authorized. They do **not** authorize code: writing code for M5 or any later
-  milestone still requires explicit user approval.
+  authorized, including M5 scope-definition documentation. They do **not**
+  authorize code: writing M5 code or any later milestone code still requires
+  explicit user approval. M5 is not predictive ML; it is deterministic
+  structural evidence patterning using caller-supplied grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the completed M4 is
   allowed.
