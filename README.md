@@ -29,9 +29,10 @@ abnormal process behavior and potential safety risks before incidents occur.
 
 This repository contains the **completed M0 foundation**, the **completed M1
 data layer**, the **completed M2 monitoring layer**, the **completed M3
-detection layer**, and the **complete M4 Causal Incident Evidence Alignment**
-(M4-A claim models, M4-B causal linking, and M4-C evidence maps). The
-`chemcore.data` package provides exactly:
+detection layer**, the **complete M4 Causal Incident Evidence Alignment**
+(M4-A claim models, M4-B causal linking, and M4-C evidence maps), and the
+**implemented M5-A evidence pattern models**. The `chemcore.data` package
+provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -121,6 +122,22 @@ Causal linking uses only M3 `evaluate_until` and caller-supplied scope; the
 evidence map only assembles caller-supplied links. Neither infers evidence or
 cause, parses documents, or makes safety conclusions.
 
+The `chemcore.patterns` package provides exactly (M5-A implemented):
+
+- `PatternField`: `SOURCE_ID`, `DOCUMENT_REF`, `LOCATOR`, `TAG_ID`,
+  `CRITERION_ID`, `EVIDENCE_STATUS`, and `AS_OF` — caller-supplied grouping
+  fields drawn from stored M4 evidence, with no inference or new measurement.
+- `GroupKey`: an immutable grouping field and its non-empty value.
+- `PatternCount`: an immutable structural tally for one key and one
+  `EvidenceStatus`. The tally is not a score, probability, risk, severity, or
+  prediction.
+- `EvidencePattern`: an immutable caller-supplied record holding a pattern id,
+  group keys, structural counts, and limitations. Empty keys mean an unscoped
+  pattern and carry no conclusion.
+
+These are structural records only. No grouping, building, evaluation,
+rendering, or reporting of patterns is implemented.
+
 All other subpackages remain empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
 thresholds, operating limits, alarm states, anomaly scores, abnormal/normal
@@ -152,20 +169,24 @@ Implemented:
 - The `chemcore.history` immutable evidence map, provenance-preserving entries,
   deterministic text renderer, and labeled synthetic example (M4-C implemented;
   M4 is complete).
+- The `chemcore.patterns` immutable pattern field, group key, pattern count,
+  and evidence pattern records described above (M5-A implemented).
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, headless views, detection contracts, range rules,
-  detection reports, M4-A claim models, M4-B causal linking, and M4-C evidence
-  maps.
+  detection reports, M4-A claim models, M4-B causal linking, M4-C evidence
+  maps, and M5-A pattern models.
 
 Planned (not implemented):
 
 - M4 — Causal Incident Evidence Alignment (complete: M4-A, M4-B, and M4-C implemented). No risk scores, root-cause claims, predictions, advice, default thresholds, or LLM answers.
-- M5 — Evidence Pattern Structures (planned): deterministic, caller-supplied
-  grouping and structural counting of M4 evidence links. No model training,
-  prediction target, time horizon, accident prediction, probability, risk
-  score, threshold, alarm, severity, root-cause claim, advice, or scientific
-  conclusion. No ML, NLP, LLM, RAG, parsing, or new dependencies.
+- M5 — Evidence Pattern Structures: M5-A immutable pattern records are
+  implemented; grouping and rendering remain planned. Deterministic,
+  caller-supplied grouping and structural counting of M4 evidence links. No
+  model training, prediction target, time horizon, accident prediction,
+  probability, risk score, threshold, alarm, severity, root-cause claim,
+  advice, or scientific conclusion. No ML, NLP, LLM, RAG, parsing, or new
+  dependencies.
 - M6: Risk assessment and explainability.
 - M7: Web application and API.
 - M8: AI engineering assistant.
@@ -195,8 +216,8 @@ The `-i https://pypi.org/simple` flag is needed because the machine's global
 Tsinghua mirror currently reports no available versions of the build and
 development dependencies.
 
-Runtime dependencies are intentionally empty; the implemented M1, M2, M3, and
-all M4 slices use only the Python standard library.
+Runtime dependencies are intentionally empty; the implemented M1, M2, M3, all
+M4 slices, and M5-A use only the Python standard library.
 
 ## Development
 
@@ -259,12 +280,16 @@ ChemCore/
 │       │   ├── linking.py
 │       │   ├── models.py
 │       │   └── report.py
+│       ├── patterns/        # M5 evidence pattern models
+│       │   ├── __init__.py
+│       │   ├── exceptions.py
+│       │   └── models.py
 │       ├── prediction/      # Reserved for M5 evidence patterns
 │       ├── risk/            # Reserved for M6
 │       ├── explainability/  # Reserved for M6
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Reserved for M7
-├── tests/                   # Foundation, M1, M2, M3, and M4 tests
+├── tests/                   # Foundation, M1, M2, M3, M4, and M5-A tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1, M2, M3, and M4 example pipelines
 │   ├── m1_data_pipeline.py
@@ -329,11 +354,13 @@ before starting the next phase.
   deterministic text renderer, and a labeled synthetic example are implemented.
   No risk scores, root-cause claims, predictions, advice, default thresholds,
   or LLM answers.
-- **M5 — Evidence Pattern Structures (planned):** deterministic, caller-supplied
-  grouping and structural counting of M4 evidence links. No model training,
-  prediction target, time horizon, accident prediction, probability, risk
-  score, threshold, alarm, severity, root-cause claim, advice, or scientific
-  conclusion. No ML, NLP, LLM, RAG, parsing, or new dependencies.
+- **M5 — Evidence Pattern Structures (M5-A implemented):** immutable pattern
+  records are implemented; grouping and rendering remain planned.
+  Deterministic, caller-supplied grouping and structural counting of M4
+  evidence links. No model training, prediction target, time horizon, accident
+  prediction, probability, risk score, threshold, alarm, severity, root-cause
+  claim, advice, or scientific conclusion. No ML, NLP, LLM, RAG, parsing, or
+  new dependencies.
 - **M6 — Risk and explainability (planned).**
 - **M7 — Web application (planned).**
 - **M8 — AI assistant (planned).**
@@ -355,7 +382,8 @@ matching record references, and limitations. Grouping keys and any counts are
 caller-supplied or purely structural. A pattern is not a finding, a
 prediction, or a safety conclusion.
 
-M4 is complete; all later work remains unimplemented and unauthorized.
+M4 is complete and M5-A is implemented; all later work remains unimplemented
+and unauthorized.
 
 ## License
 

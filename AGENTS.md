@@ -34,11 +34,13 @@ before making changes.
   `evaluate_until`, producing structural `EvidenceLink` results only.
   M4-C adds an immutable evidence map of caller-supplied claim/link pairs, a
   deterministic text renderer, and a clearly labeled synthetic example. M4 is
-  complete. M5 is planned as Evidence Pattern Structures: deterministic,
-  caller-supplied grouping and structural counting of stored M4 evidence
-  fields, not predictive ML. Value-changing preprocessing, other file formats
-  (for example Excel and Parquet), alarms, thresholds, graphical visualization,
-  and all capabilities from M5 onward remain unimplemented.
+  complete. M5 is Evidence Pattern Structures: deterministic, caller-supplied
+  grouping and structural counting of stored M4 evidence fields, not predictive
+  ML. M5-A provides immutable pattern field, group key, pattern count, and
+  evidence pattern records with structural validation only. Value-changing
+  preprocessing, other file formats (for example Excel and Parquet), alarms,
+  thresholds, graphical visualization, and all capabilities from M5-B onward
+  remain unimplemented.
 - End-to-end examples using clearly labeled synthetic data are in
   `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
   `examples/m3_detection_pipeline.py`, and `examples/m4_evidence_alignment.py`.
@@ -112,6 +114,11 @@ before making changes.
 - `chemcore.history.report` may only assemble caller-supplied links into an
   immutable evidence map and render stored fields. It must not infer evidence,
   cause, severity, prediction, advice, or safety conclusions.
+- `chemcore.patterns` (M5-A) may only hold structural records built from
+  stored M4 fields: `PatternField`, `GroupKey`, `PatternCount`, and
+  `EvidencePattern`. It must not add model training, prediction, score,
+  threshold, alarm, severity, advice, or safety conclusion. No grouping,
+  building, evaluation, or rendering of patterns is implemented.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -146,8 +153,8 @@ before making changes.
 
 ## Dependencies
 
-- Runtime dependencies are still empty. M0, M1, M2, M3, and all M4 slices use
-  only the Python standard library.
+- Runtime dependencies are still empty. M0, M1, M2, M3, all M4 slices, and
+  M5-A use only the Python standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 
@@ -180,14 +187,16 @@ All tests and Ruff checks must pass before handing work back.
 - Do **not** move to the next development phase without explicit approval from
   the project owner. M1, M2, and M3 are complete; M4 is complete with the M4-A
   (immutable claim models), M4-B (causal single-claim linking), and M4-C
-  (evidence map and renderer) slices implemented. M5 through M10 still require
-  explicit approval and are not authorized.
+  (evidence map and renderer) slices implemented. M5-A (immutable evidence
+  pattern models) is authorized and implemented. M5-B, M5-C, and all later
+  milestones (M6 through M10) still require explicit approval and are not
+  authorized.
 - Documentation changes that define or refine the scope of future work are
   authorized, including M5 scope-definition documentation. They do **not**
-  authorize code: writing M5 code or any later milestone code still requires
-  explicit user approval. M5 is not predictive ML; it is deterministic
+  authorize code: writing code for M5-B, M5-C, or any later milestone still
+  requires explicit user approval. M5 is not predictive ML; it is deterministic
   structural evidence patterning using caller-supplied grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
-  empty until their phase is authorized. No code beyond the completed M4 is
-  allowed.
+  empty until their phase is authorized. No code beyond the authorized M4 and
+  M5-A slices is allowed.
 - Report clearly what remains unimplemented.
