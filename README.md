@@ -28,8 +28,9 @@ abnormal process behavior and potential safety risks before incidents occur.
 ## Current scope
 
 This repository contains the **completed M0 foundation**, the **completed M1
-data layer**, the **completed M2 monitoring layer**, and the **completed M3
-detection layer**. The `chemcore.data` package provides exactly:
+data layer**, the **completed M2 monitoring layer**, the **completed M3
+detection layer**, and the **implemented M4-A incident claim models**. The
+`chemcore.data` package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -83,7 +84,26 @@ causal, and `OUTSIDE_CRITERION` only means outside a caller's criterion.
 ChemCore invents no limits, scores, severity, alarms, statistics, or safety
 conclusions.
 
-All other subpackages are empty, reserved placeholders. **No scientific
+The `chemcore.history` package provides exactly (M4-A implemented):
+
+- `EvidenceStatus`: `OBSERVED_WITHIN_WINDOW`, `NOT_OBSERVED_WITHIN_WINDOW`,
+  `INSUFFICIENT_DATA`, and `NOT_EVALUATED` — structural evidence statuses for
+  a future caller-supplied criterion, not accident, risk, severity, or alarm
+  labels.
+- `ClaimWindow`: an immutable half-open `[start, end)` window with two
+  timezone-aware bounds and `end` strictly after `start`.
+- `ClaimSource`: an immutable caller-supplied source with a required
+  `source_id` and `excerpt`, and optional `document_ref` and `locator`. The
+  excerpt is never parsed or summarized.
+- `IncidentClaim`: an immutable caller-supplied claim with a required
+  `claim_id`, `source`, and `text`, plus optional `window`, `tag_ids`, and
+  `criterion_id`. ChemCore makes no judgment about whether a claim is true.
+
+`chemcore.history` performs structural validation only. It does not link
+claims to evidence, evaluate criteria, build evidence maps, parse documents,
+or make safety conclusions.
+
+All other subpackages remain empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
 thresholds, operating limits, alarm states, anomaly scores, abnormal/normal
 status labels, statistics, trends, interpolation, gap filling, resampling,
@@ -107,14 +127,16 @@ Implemented:
   described above (M2 complete).
 - The `chemcore.detection` contracts, range criterion, causal evaluation, and
   structural report described above (M3 complete).
+- The `chemcore.history` immutable claim source, claim window, incident claim,
+  and evidence status models described above (M4-A implemented).
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
-  state, fixed windows, headless views, detection contracts, range rules, and
-  detection reports.
+  state, fixed windows, headless views, detection contracts, range rules,
+  detection reports, and M4-A claim models.
 
 Planned (not implemented):
 
-- M4 — Causal Incident Evidence Alignment (planned): immutable incident-claim records, caller-supplied tag/window/criterion links, causal as_of evaluation using M2/M3, and a traceable evidence map. No risk scores, root-cause claims, predictions, advice, default thresholds, or LLM answers.
+- M4 — Causal Incident Evidence Alignment: M4-A claim models (immutable incident-claim records) are implemented; causal linking and evidence map remain planned. No risk scores, root-cause claims, predictions, advice, default thresholds, or LLM answers.
 - M5: Predictive machine learning.
 - M6: Risk assessment and explainability.
 - M7: Web application and API.
@@ -145,8 +167,8 @@ The `-i https://pypi.org/simple` flag is needed because the machine's global
 Tsinghua mirror currently reports no available versions of the build and
 development dependencies.
 
-Runtime dependencies are intentionally empty; the implemented M1, M2, and M3
-slices use only the Python standard library.
+Runtime dependencies are intentionally empty; the implemented M1, M2, M3, and
+M4-A slices use only the Python standard library.
 
 ## Development
 
@@ -203,13 +225,16 @@ ChemCore/
 │       │   ├── contracts.py
 │       │   ├── range_rule.py
 │       │   └── report.py
-│       ├── history/         # Reserved for M4
+│       ├── history/         # M4-A: immutable claim record models
+│       │   ├── __init__.py
+│       │   ├── exceptions.py
+│       │   └── models.py
 │       ├── prediction/      # Reserved for M5
 │       ├── risk/            # Reserved for M6
 │       ├── explainability/  # Reserved for M6
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Reserved for M7
-├── tests/                   # Foundation, M1, M2, and M3 tests
+├── tests/                   # Foundation, M1, M2, M3, and M4-A tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1, M2, and M3 example pipelines
 │   ├── m1_data_pipeline.py
@@ -265,7 +290,10 @@ before starting the next phase.
   are implemented. Anomaly detection is not accident prediction; ChemCore
   defines no prediction target and no time horizon in M3. Models, scores,
   thresholds, alarms, and predictions are not.
-- M4 — Causal Incident Evidence Alignment (planned): immutable incident-claim records, caller-supplied tag/window/criterion links, causal as_of evaluation using M2/M3, and a traceable evidence map. No risk scores, root-cause claims, predictions, advice, default thresholds, or LLM answers.
+- **M4 — Causal Incident Evidence Alignment (M4-A implemented):** immutable
+  claim source, claim window, incident claim, and evidence status models are
+  implemented; causal linking and evidence map remain planned. No risk scores,
+  root-cause claims, predictions, advice, default thresholds, or LLM answers.
 - **M5 — Predictive ML (planned).**
 - **M6 — Risk and explainability (planned).**
 - **M7 — Web application (planned).**
@@ -280,7 +308,8 @@ criterion id, as_of instant, evidence status, and limitations. Allowed statuses
 are `OBSERVED_WITHIN_WINDOW`, `NOT_OBSERVED_WITHIN_WINDOW`, `INSUFFICIENT_DATA`,
 and `NOT_EVALUATED`. No scientific conclusion may be added.
 
-No work beyond M3 is authorized yet.
+Only the currently authorized M4 slice is implemented; all later work remains
+unimplemented and unauthorized.
 
 ## License
 
