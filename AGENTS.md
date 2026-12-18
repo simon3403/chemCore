@@ -104,6 +104,9 @@ before making changes.
 - Do not add detectors, models, predictors, estimators, explainers, assistants,
   thresholds, alarm logic, or safety conclusions until their phase is explicitly
   approved.
+- Do not describe ChemCore as novel, first, or unique without qualification.
+  Describe it as distinct because it is transparent, caller-controlled, causal,
+  and evidence-focused.
 
 ## Code quality
 
@@ -148,7 +151,11 @@ All tests and Ruff checks must pass before handing work back.
 ## Phase discipline
 
 - Do **not** move to the next development phase without explicit approval from
-  the project owner. M1, M2, and M3 are complete; M4 is not authorized.
+  the project owner. M1, M2, and M3 are complete; M4 implementation is not
+  authorized.
+- Documentation changes that define or refine the scope of M4 (for example,
+  roadmap and design-boundary text) are authorized. They do **not** authorize
+  M4 implementation: writing M4 code still requires explicit user approval.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized.
 - Report clearly what remains unimplemented.

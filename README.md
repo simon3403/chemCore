@@ -114,7 +114,7 @@ Implemented:
 
 Planned (not implemented):
 
-- M4: Historical incident intelligence.
+- M4 — Causal Incident Evidence Alignment (planned): immutable incident-claim records, caller-supplied tag/window/criterion links, causal as_of evaluation using M2/M3, and a traceable evidence map. No risk scores, root-cause claims, predictions, advice, default thresholds, or LLM answers.
 - M5: Predictive machine learning.
 - M6: Risk assessment and explainability.
 - M7: Web application and API.
@@ -222,6 +222,28 @@ ChemCore/
 └── AGENTS.md
 ```
 
+## Related Work
+
+ChemCore is **not** claimed to be the first project in this area, and no
+novelty or priority claim is made. Other open-source work also targets
+chemical process safety:
+
+- **vezzes/industrial-process-advisor** — config-driven industrial decision
+  support with detection and diagnosis, guardrails, audit trails, and the
+  Tennessee Eastman benchmark.
+- **Hc1012/SafePlant-Agent** — CSTR simulation, fault detection and diagnosis,
+  LLM action proposals behind a safety gate, and sealed evaluation.
+- **MaxYichenWang/chemical-process-safety-agent** — LLM/RAG over CSB and OSHA
+  incident evidence.
+- **DataCentricSE/XRL_in_chemical_process_safety** — explainable reinforcement
+  learning for mitigation decisions.
+
+ChemCore is not the first, novel, or unique project here. Its distinction is a
+**transparent, caller-controlled, causal evidence-mapping core**: it maps
+caller-supplied incident claims to recorded evidence without adding risk
+scores, root-cause claims, predictions, advice, default thresholds, or LLM
+answers.
+
 ## Roadmap
 
 Development proceeds in phases, one at a time and only with explicit approval
@@ -243,13 +265,20 @@ before starting the next phase.
   are implemented. Anomaly detection is not accident prediction; ChemCore
   defines no prediction target and no time horizon in M3. Models, scores,
   thresholds, alarms, and predictions are not.
-- **M4 — Incident intelligence (planned).**
+- M4 — Causal Incident Evidence Alignment (planned): immutable incident-claim records, caller-supplied tag/window/criterion links, causal as_of evaluation using M2/M3, and a traceable evidence map. No risk scores, root-cause claims, predictions, advice, default thresholds, or LLM answers.
 - **M5 — Predictive ML (planned).**
 - **M6 — Risk and explainability (planned).**
 - **M7 — Web application (planned).**
 - **M8 — AI assistant (planned).**
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
+
+### M4 design boundary
+
+Every M4 output must identify the claim source, record ids, time window,
+criterion id, as_of instant, evidence status, and limitations. Allowed statuses
+are `OBSERVED_WITHIN_WINDOW`, `NOT_OBSERVED_WITHIN_WINDOW`, `INSUFFICIENT_DATA`,
+and `NOT_EVALUATED`. No scientific conclusion may be added.
 
 No work beyond M3 is authorized yet.
 
