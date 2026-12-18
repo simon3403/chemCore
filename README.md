@@ -29,8 +29,9 @@ abnormal process behavior and potential safety risks before incidents occur.
 
 This repository contains the **completed M0 foundation**, the **completed M1
 data layer**, the **completed M2 monitoring layer**, the **completed M3
-detection layer**, and the **implemented M4-A incident claim models and M4-B
-causal linking**. The `chemcore.data` package provides exactly:
+detection layer**, and the **complete M4 Causal Incident Evidence Alignment**
+(M4-A claim models, M4-B causal linking, and M4-C evidence maps). The
+`chemcore.data` package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -84,7 +85,7 @@ causal, and `OUTSIDE_CRITERION` only means outside a caller's criterion.
 ChemCore invents no limits, scores, severity, alarms, statistics, or safety
 conclusions.
 
-The `chemcore.history` package provides exactly (M4-A and M4-B implemented):
+The `chemcore.history` package provides exactly (M4 complete):
 
 - `EvidenceStatus`: `OBSERVED_WITHIN_WINDOW`, `NOT_OBSERVED_WITHIN_WINDOW`,
   `INSUFFICIENT_DATA`, and `NOT_EVALUATED` — structural evidence statuses for
@@ -108,10 +109,17 @@ The `chemcore.history` package provides exactly (M4-A and M4-B implemented):
   `evaluate_until`. Only records at or before the caller-supplied `as_of` are
   evaluated, and only the claim's window, tag ids, and criterion id are
   applied. A claim without a window or tag ids is `NOT_EVALUATED`.
+- `EvidenceEntry`: an immutable caller-supplied claim/link pair that preserves
+  provenance without duplicating fields.
+- `IncidentEvidenceMap` and `build_incident_evidence_map`: an immutable map of
+  entries in caller order, with duplicate claim ids and mismatched pairs
+  rejected structurally.
+- `render_evidence_map_text`: a deterministic plain-text rendering of the
+  stored map fields, with no added interpretation.
 
-Causal linking uses only M3 `evaluate_until` and caller-supplied scope. It does
-not build evidence maps, parse documents, infer evidence or cause, or make
-safety conclusions.
+Causal linking uses only M3 `evaluate_until` and caller-supplied scope; the
+evidence map only assembles caller-supplied links. Neither infers evidence or
+cause, parses documents, or makes safety conclusions.
 
 All other subpackages remain empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
@@ -122,8 +130,8 @@ machine learning, graphical visualization, or user interfaces are
 implemented.**
 
 End-to-end examples with clearly labeled synthetic data are in
-`examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`, and
-`examples/m3_detection_pipeline.py`.
+`examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
+`examples/m3_detection_pipeline.py`, and `examples/m4_evidence_alignment.py`.
 
 Implemented:
 
@@ -141,14 +149,18 @@ Implemented:
   and evidence status models described above (M4-A implemented).
 - The `chemcore.history` causal single-claim linking using M3 `evaluate_until`,
   with structural `EvidenceLink` results only (M4-B implemented).
+- The `chemcore.history` immutable evidence map, provenance-preserving entries,
+  deterministic text renderer, and labeled synthetic example (M4-C implemented;
+  M4 is complete).
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, headless views, detection contracts, range rules,
-  detection reports, M4-A claim models, and M4-B causal linking.
+  detection reports, M4-A claim models, M4-B causal linking, and M4-C evidence
+  maps.
 
 Planned (not implemented):
 
-- M4 — Causal Incident Evidence Alignment: M4-A claim models and M4-B causal linking are implemented; the M4-C evidence map remains planned. No risk scores, root-cause claims, predictions, advice, default thresholds, or LLM answers.
+- M4 — Causal Incident Evidence Alignment (complete: M4-A, M4-B, and M4-C implemented). No risk scores, root-cause claims, predictions, advice, default thresholds, or LLM answers.
 - M5: Predictive machine learning.
 - M6: Risk assessment and explainability.
 - M7: Web application and API.
@@ -179,8 +191,8 @@ The `-i https://pypi.org/simple` flag is needed because the machine's global
 Tsinghua mirror currently reports no available versions of the build and
 development dependencies.
 
-Runtime dependencies are intentionally empty; the implemented M1, M2, M3,
-M4-A, and M4-B slices use only the Python standard library.
+Runtime dependencies are intentionally empty; the implemented M1, M2, M3, and
+all M4 slices use only the Python standard library.
 
 ## Development
 
@@ -237,22 +249,24 @@ ChemCore/
 │       │   ├── contracts.py
 │       │   ├── range_rule.py
 │       │   └── report.py
-│       ├── history/         # M4-A/B: claim models and causal linking
+│       ├── history/         # M4 complete: claims, linking, evidence map
 │       │   ├── __init__.py
 │       │   ├── exceptions.py
 │       │   ├── linking.py
-│       │   └── models.py
+│       │   ├── models.py
+│       │   └── report.py
 │       ├── prediction/      # Reserved for M5
 │       ├── risk/            # Reserved for M6
 │       ├── explainability/  # Reserved for M6
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Reserved for M7
-├── tests/                   # Foundation, M1, M2, M3, M4-A, and M4-B tests
+├── tests/                   # Foundation, M1, M2, M3, and M4 tests
 ├── docs/                    # Documentation (planned)
-├── examples/                # M1, M2, and M3 example pipelines
+├── examples/                # M1, M2, M3, and M4 example pipelines
 │   ├── m1_data_pipeline.py
 │   ├── m2_monitoring_pipeline.py
-│   └── m3_detection_pipeline.py
+│   ├── m3_detection_pipeline.py
+│   └── m4_evidence_alignment.py
 ├── pyproject.toml
 ├── README.md
 ├── LICENSE
@@ -303,10 +317,11 @@ before starting the next phase.
   are implemented. Anomaly detection is not accident prediction; ChemCore
   defines no prediction target and no time horizon in M3. Models, scores,
   thresholds, alarms, and predictions are not.
-- **M4 — Causal Incident Evidence Alignment (M4-A/B implemented):** immutable
-  claim models and causal single-claim linking are implemented; the evidence
-  map remains planned. No risk scores, root-cause claims, predictions, advice,
-  default thresholds, or LLM answers.
+- **M4 — Causal Incident Evidence Alignment (complete):** immutable claim
+  models, causal single-claim linking, provenance-preserving evidence maps, a
+  deterministic text renderer, and a labeled synthetic example are implemented.
+  No risk scores, root-cause claims, predictions, advice, default thresholds,
+  or LLM answers.
 - **M5 — Predictive ML (planned).**
 - **M6 — Risk and explainability (planned).**
 - **M7 — Web application (planned).**
@@ -321,8 +336,7 @@ criterion id, as_of instant, evidence status, and limitations. Allowed statuses
 are `OBSERVED_WITHIN_WINDOW`, `NOT_OBSERVED_WITHIN_WINDOW`, `INSUFFICIENT_DATA`,
 and `NOT_EVALUATED`. No scientific conclusion may be added.
 
-Only the currently authorized M4 slices are implemented; all later work remains
-unimplemented and unauthorized.
+M4 is complete; all later work remains unimplemented and unauthorized.
 
 ## License
 

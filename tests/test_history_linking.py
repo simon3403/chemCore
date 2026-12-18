@@ -265,16 +265,20 @@ def test_inputs_are_unchanged_after_linking() -> None:
 
 
 def test_public_exports_include_m4_a_and_m4_b() -> None:
-    """The package still exports M4-A names alongside the M4-B names."""
+    """The package still exports M4-A/B names alongside the M4-C names."""
     assert set(history.__all__) == {
         "ClaimSource",
         "ClaimWindow",
+        "EvidenceEntry",
         "EvidenceLink",
         "EvidenceStatus",
         "HistoryValidationError",
         "IncidentClaim",
+        "IncidentEvidenceMap",
         "RecordReference",
+        "build_incident_evidence_map",
         "link_claim_to_dataset",
+        "render_evidence_map_text",
     }
     for name in history.__all__:
         assert hasattr(history, name)
