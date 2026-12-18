@@ -1,12 +1,19 @@
-"""Immutable incident claim records for ChemCore (M4-A).
+"""Immutable incident claim records and causal linking for ChemCore.
 
 This subpackage provides caller-supplied claim sources, claim windows,
-incident claims, and structural evidence statuses. It performs structural
-validation only: it does not link claims to evidence, evaluate criteria, build
-evidence maps, parse documents, or make any safety or incident conclusion.
+incident claims, structural evidence statuses, and causal single-claim linking
+to process records. Linking uses only the existing causal detector evaluation
+and caller-supplied scope. It performs structural validation only: it does not
+infer evidence or cause, build evidence maps, evaluate criteria beyond that
+scope, parse documents, or make any safety or incident conclusion.
 """
 
 from chemcore.history.exceptions import HistoryValidationError
+from chemcore.history.linking import (
+    EvidenceLink,
+    RecordReference,
+    link_claim_to_dataset,
+)
 from chemcore.history.models import (
     ClaimSource,
     ClaimWindow,
@@ -17,7 +24,10 @@ from chemcore.history.models import (
 __all__ = [
     "ClaimSource",
     "ClaimWindow",
+    "EvidenceLink",
     "EvidenceStatus",
     "HistoryValidationError",
     "IncidentClaim",
+    "RecordReference",
+    "link_claim_to_dataset",
 ]

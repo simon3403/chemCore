@@ -230,13 +230,16 @@ def test_validation_error_is_a_chemcore_error() -> None:
 
 
 def test_public_exports() -> None:
-    """The history package exports exactly the M4-A public names."""
+    """The history package exports the M4-A and M4-B public names."""
     assert set(history.__all__) == {
         "ClaimSource",
         "ClaimWindow",
+        "EvidenceLink",
         "EvidenceStatus",
         "HistoryValidationError",
         "IncidentClaim",
+        "RecordReference",
+        "link_claim_to_dataset",
     }
     for name in history.__all__:
         assert hasattr(history, name)

@@ -30,9 +30,11 @@ before making changes.
   provides no default numbers. No score, severity, model, alarm, or prediction
   is implemented. M4-A in `chemcore.history` provides immutable caller-supplied
   claim source, claim window, incident claim, and evidence status models with
-  structural validation only. Value-changing preprocessing, other file formats
-  (for example Excel and Parquet), alarms, thresholds, graphical visualization,
-  and all capabilities from M4-B onward remain unimplemented.
+  structural validation only. M4-B adds causal single-claim linking through M3
+  `evaluate_until`, producing structural `EvidenceLink` results only.
+  Value-changing preprocessing, other file formats (for example Excel and
+  Parquet), alarms, thresholds, graphical visualization, and all capabilities
+  from M4-C onward remain unimplemented.
 - End-to-end examples using clearly labeled synthetic data are in
   `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`, and
   `examples/m3_detection_pipeline.py`. They report structural facts only.
@@ -90,12 +92,17 @@ before making changes.
   outcomes describe a caller-supplied criterion and are explicitly not accident
   predictions or safety judgments. In M3 ChemCore defines no prediction target
   and no time horizon.
-- `chemcore.history` (M4-A) provides `ClaimSource`, `ClaimWindow`,
-  `IncidentClaim`, and `EvidenceStatus` as frozen, slotted, validated records.
-  It performs structural validation only: a claim is a caller-supplied
-  statement and ChemCore makes no judgment about whether it is true. It does
-  not link claims to evidence, evaluate criteria, build evidence maps, parse
-  documents, or carry any score, severity, alarm, or safety meaning.
+- `chemcore.history` (M4-A/B) provides `ClaimSource`, `ClaimWindow`,
+  `IncidentClaim`, and `EvidenceStatus` as frozen, slotted, validated records,
+  plus `RecordReference`, `EvidenceLink`, and `link_claim_to_dataset`. It
+  performs structural validation only: a claim is a caller-supplied statement
+  and ChemCore makes no judgment about whether it is true. It does not build
+  evidence maps, parse documents, or carry any score, severity, alarm, or
+  safety meaning.
+- `chemcore.history.linking` may use only causal evaluation
+  (`detection.report.evaluate_until`) and caller-supplied scope (the claim's
+  window, tag ids, and criterion id). It must not infer evidence, cause,
+  severity, prediction, or advice.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -127,8 +134,8 @@ before making changes.
 
 ## Dependencies
 
-- Runtime dependencies are still empty. M0, M1, M2, M3, and M4-A use only the
-  Python standard library.
+- Runtime dependencies are still empty. M0, M1, M2, M3, M4-A, and M4-B use
+  only the Python standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 
@@ -160,12 +167,13 @@ All tests and Ruff checks must pass before handing work back.
 
 - Do **not** move to the next development phase without explicit approval from
   the project owner. M1, M2, and M3 are complete; the M4-A slice (immutable
-  incident claim models) is authorized and implemented. M4-B, M4-C, and all
-  later milestones still require explicit approval and are not authorized.
+  incident claim models) and the M4-B slice (causal single-claim linking) are
+  authorized and implemented. M4-C and all later milestones still require
+  explicit approval and are not authorized.
 - Documentation changes that define or refine the scope of M4 are authorized.
-  They do **not** authorize M4 code: writing code for M4-B, M4-C, or any later
-  slice still requires explicit user approval.
+  They do **not** authorize M4 code: writing code for M4-C or any later slice
+  still requires explicit user approval.
 - Implement only the phase currently requested; leave reserved subpackages
-  empty until their phase is authorized. No M4 code beyond the authorized M4-A
-  slice is allowed.
+  empty until their phase is authorized. No M4 code beyond the authorized
+  M4-A and M4-B slices is allowed.
 - Report clearly what remains unimplemented.
