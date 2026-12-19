@@ -36,8 +36,10 @@ M5-B deterministic grouping, and M5-C pattern text rendering plus a clearly
 labeled synthetic example), and the **complete M6 Provenance Explanations**
 (M6-A immutable provenance field, reference, and explanation records; M6-B
 deterministic citation-style builders over stored M4/M5 fields; and M6-C
-deterministic plain-text rendering plus a clearly labeled synthetic example).
-The `chemcore.data` package provides exactly:
+deterministic plain-text rendering plus a clearly labeled synthetic example),
+and the **implemented M7-A read-only query and result records** (immutable
+`EvidenceQuery` and `AccessResult` records only). The `chemcore.data` package
+provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -185,6 +187,19 @@ The `chemcore.provenance` package provides exactly (M6 complete):
 No reports, interpretation, or safety conclusions are implemented; the
 renderers only display stored values.
 
+The `chemcore.access` package provides exactly (M7-A implemented):
+
+- `AccessTarget`: `EVIDENCE_MAP`, `EVIDENCE_PATTERN`, and
+  `PROVENANCE_EXPLANATION` — names of stored M4/M5/M6 artifact types a caller
+  may select, with no inference, new measurement, or safety label.
+- `EvidenceQuery`: an immutable caller-supplied, read-only selection of one
+  stored artifact by identifier; it performs no lookup or computation.
+- `AccessResult`: an immutable structural lookup outcome. `found` records only
+  whether a stored artifact was located and is not a finding, score, severity,
+  alarm, prediction, advice, or safety conclusion.
+
+No access functions, serialization, examples, or reports are implemented.
+
 All other subpackages remain empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
 thresholds, operating limits, alarm states, anomaly scores, abnormal/normal
@@ -235,19 +250,24 @@ Implemented:
 - The `chemcore.provenance` deterministic plain-text renderer and the clearly
   labeled synthetic M6 example (M6-C implemented; M6 is complete). The
   renderer displays stored fields only and the example uses no detector.
+- The `chemcore.access` immutable read-only access target, query, and result
+  records described above (M7-A implemented); no access functions or
+  serialization.
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, headless views, detection contracts, range rules,
   detection reports, M4-A claim models, M4-B causal linking, M4-C evidence
   maps, M5-A pattern models, M5-B pattern grouping, M5-C pattern rendering,
-  M6-A provenance models, M6-B provenance builders, and M6-C provenance
-  rendering.
+  M6-A provenance models, M6-B provenance builders, M6-C provenance rendering,
+  and M7-A access models.
 
 Planned (not implemented):
 
-- M7 — Headless Read-only Evidence Access (planned): deterministic,
-  caller-supplied selection and structural serialization of stored
-  M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
+- M7 — Headless Read-only Evidence Access (M7-A implemented; M7-B and M7-C
+  planned): M7-A immutable read-only query and result records are
+  implemented; headless access functions and serialization remain planned.
+  Deterministic, caller-supplied selection and structural serialization of
+  stored M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
   authentication, write endpoints, control actions, or new computation.
   No inference, score, threshold, alarm, severity, prediction, advice,
   root cause, or safety conclusion. No ML, NLP, LLM, RAG, or parsing.
@@ -279,7 +299,7 @@ Tsinghua mirror currently reports no available versions of the build and
 development dependencies.
 
 Runtime dependencies are intentionally empty; the implemented M1, M2, M3, all
-M4 slices, all M5 slices, and all M6 slices use only the Python standard
+M4 slices, all M5 slices, all M6 slices, and M7-A use only the Python standard
 library.
 
 ## Development
@@ -355,12 +375,13 @@ ChemCore/
 │       │   ├── exceptions.py
 │       │   ├── models.py
 │       │   └── render.py
+│       ├── access/          # M7-A query and result models
 │       ├── prediction/      # Legacy placeholder; M5 is implemented in patterns/
 │       ├── risk/            # Legacy placeholder; M6 is in provenance/
 │       ├── explainability/  # Legacy placeholder; M6 is in provenance/
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Reserved for M7
-├── tests/                   # Foundation, M1-M6 tests
+├── tests/                   # Foundation, M1-M6, M7-A tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1, M2, M3, M4, M5, and M6 example pipelines
 │   ├── m1_data_pipeline.py
@@ -448,9 +469,11 @@ before starting the next phase.
   No SHAP, feature importance, model interpretation, risk score, severity,
   alarm, prediction, root-cause claim, advice, or safety conclusion. No ML,
   NLP, LLM, RAG, parsing, or new dependencies.
-- **M7 — Headless Read-only Evidence Access (planned):** deterministic,
-  caller-supplied selection and structural serialization of stored
-  M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
+- **M7 — Headless Read-only Evidence Access (M7-A implemented; M7-B and M7-C
+  planned):** M7-A immutable read-only query and result records are
+  implemented; headless access functions and serialization remain planned.
+  Deterministic, caller-supplied selection and structural serialization of
+  stored M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
   authentication, write endpoints, control actions, or new computation.
   No inference, score, threshold, alarm, severity, prediction, advice,
   root cause, or safety conclusion. No ML, NLP, LLM, RAG, or parsing.
@@ -497,8 +520,9 @@ such as FastAPI may only be introduced in an explicitly approved M7 slice
 that actually needs it, with an architecture review first, and must be
 declared with the same integrity rules as the core.
 
-M4, M5, and M6 are complete; all later work (M7 through M10) remains
-unimplemented and unauthorized.
+M4, M5, and M6 are complete and M7-A query/result models are implemented;
+M7-B, M7-C, and all later work (M8 through M10) remain unimplemented and
+unauthorized.
 
 ## License
 

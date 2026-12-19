@@ -44,7 +44,7 @@ before making changes.
   example that uses only stored M4 fields and calls no detector. M5 is
   complete. Value-changing preprocessing, other file formats (for example
   Excel and Parquet), alarms, thresholds, graphical visualization, and all
-  capabilities from M7 onward remain unimplemented. M6 is Provenance
+  capabilities from M7-B onward remain unimplemented. M6 is Provenance
   Explanations: deterministic, citation-style explanations of why a stored
   M4/M5 structural status occurred, built only from stored fields, not risk
   assessment or SHAP-style explainability. M6-A provides immutable provenance
@@ -52,7 +52,9 @@ before making changes.
   M6-B adds deterministic, citation-style builders that restate stored M4/M5
   fields in a fixed order, with no detector calls or re-evaluation. M6-C adds a
   deterministic plain-text renderer and a clearly labeled synthetic example
-  that uses only stored fields and calls no detector. M6 is complete.
+  that uses only stored fields and calls no detector. M6 is complete. M7-A
+  provides immutable, caller-supplied read-only query and result records in
+  `chemcore.access` with structural validation only; it performs no lookup.
 - End-to-end examples using clearly labeled synthetic data are in
   `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
   `examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`,
@@ -168,6 +170,12 @@ before making changes.
   infer missing values, or add SHAP, feature importance, model interpretation,
   risk score, severity, alarm, prediction, advice, root cause, or conclusion.
   Structural notes describe absent optional fields only.
+- `chemcore.access` (M7-A) may only hold caller-supplied read-only query and
+  result records: `AccessTarget`, `EvidenceQuery`, and `AccessResult`. It must
+  not add an HTTP adapter, UI, database, authentication, write endpoint,
+  dependency, access function, serialization, inference, score, threshold,
+  alarm, severity, prediction, advice, or safety conclusion. A query performs
+  no lookup and a result records only whether a stored artifact was located.
 - Any HTTP/API adapter must live outside the independent Python core. No new
   runtime dependency may be installed without explicit approval of the slice
   that needs it, and any such dependency must follow the same integrity rules
@@ -213,7 +221,7 @@ before making changes.
 ## Dependencies
 
 - Runtime dependencies are still empty. M0, M1, M2, M3, all M4 slices, all
-  M5 slices, and all M6 slices use only the Python standard library.
+  M5 slices, all M6 slices, and M7-A use only the Python standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 
@@ -253,15 +261,15 @@ All tests and Ruff checks must pass before handing work back.
   M6 is complete with the M6-A (immutable provenance explanation models),
   M6-B (deterministic, citation-style provenance builders), and M6-C
   (provenance text renderer and labeled synthetic example) slices implemented.
-  M7 scope-definition documentation is authorized, but M7 code and all later
-  milestones (M8 through M10) still require explicit approval and are not
-  authorized.
+  M7-A (immutable read-only evidence query and result models) is authorized
+  and implemented. M7-B, M7-C, and all later milestones (M8 through M10)
+  still require explicit approval and are not authorized.
 - Documentation changes that define or refine the scope of future work are
   authorized, including M7 scope-definition documentation. They do **not**
-  authorize code: writing code for M7 or any later milestone still requires
-  explicit user approval. M5 is not predictive ML; it is deterministic
+  authorize code: writing code for M7-B, M7-C, or any later milestone still
+  requires explicit user approval. M5 is not predictive ML; it is deterministic
   structural evidence patterning using caller-supplied grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the authorized M4,
-  M5, and M6 slices is allowed.
+  M5, M6, and M7-A slices is allowed.
 - Report clearly what remains unimplemented.
