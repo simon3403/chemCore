@@ -1,11 +1,11 @@
-"""Immutable evidence-pattern records and structural grouping for ChemCore.
+"""Immutable evidence-pattern records, grouping, and rendering for ChemCore.
 
 This subpackage provides caller-supplied grouping fields, group keys,
-structural pattern counts, evidence patterns, and deterministic grouping of
-stored M4 evidence fields (M5-A and M5-B). It holds structural records and
-tallies only: it does not evaluate, render, or report patterns, and it adds no
-inference, finding, score, probability, risk, severity, prediction, advice, or
-safety conclusion.
+structural pattern counts, evidence patterns, deterministic grouping of
+stored M4 evidence fields, and a deterministic plain-text renderer (M5
+complete). It holds structural records, tallies, and stored-field display
+only: it adds no inference, finding, score, probability, risk, severity,
+prediction, advice, or safety conclusion.
 """
 
 from chemcore.patterns.exceptions import PatternValidationError
@@ -16,6 +16,7 @@ from chemcore.patterns.models import (
     PatternCount,
     PatternField,
 )
+from chemcore.patterns.render import render_evidence_pattern_text
 
 __all__ = [
     "EvidencePattern",
@@ -24,4 +25,5 @@ __all__ = [
     "PatternField",
     "PatternValidationError",
     "build_status_pattern",
+    "render_evidence_pattern_text",
 ]

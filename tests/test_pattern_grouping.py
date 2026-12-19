@@ -378,7 +378,7 @@ def test_source_map_and_entries_are_unchanged() -> None:
 
 
 def test_public_exports_from_chemcore_patterns() -> None:
-    """The package exports M5-B grouping alongside all M5-A names."""
+    """The package exports M5-B and M5-C names alongside all M5-A names."""
     assert set(patterns.__all__) == {
         "EvidencePattern",
         "GroupKey",
@@ -386,6 +386,7 @@ def test_public_exports_from_chemcore_patterns() -> None:
         "PatternField",
         "PatternValidationError",
         "build_status_pattern",
+        "render_evidence_pattern_text",
     }
     for name in patterns.__all__:
         assert hasattr(patterns, name)

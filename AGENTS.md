@@ -37,16 +37,18 @@ before making changes.
   complete. M5 is Evidence Pattern Structures: deterministic, caller-supplied
   grouping and structural counting of stored M4 evidence fields, not predictive
   ML. M5-A provides immutable pattern field, group key, pattern count, and
-  evidence pattern records with structural validation only. M5-B adds
+  evidence pattern records with structural validation only.   M5-B adds
   deterministic grouping and structural status tallies over stored M4
-  evidence fields only, with no detector calls or re-evaluation. Value-changing
-  preprocessing, other file formats (for example Excel and Parquet), alarms,
-  thresholds, graphical visualization, and all capabilities from M5-C onward
-  remain unimplemented.
+  evidence fields only, with no detector calls or re-evaluation. M5-C adds a
+  deterministic plain-text pattern renderer and a clearly labeled synthetic
+  example that uses only stored M4 fields and calls no detector. M5 is
+  complete. Value-changing preprocessing, other file formats (for example
+  Excel and Parquet), alarms, thresholds, graphical visualization, and all
+  capabilities from M6 onward remain unimplemented.
 - End-to-end examples using clearly labeled synthetic data are in
   `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
-  `examples/m3_detection_pipeline.py`, and `examples/m4_evidence_alignment.py`.
-  They report structural facts only.
+  `examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`, and
+  `examples/m5_evidence_patterns.py`. They report structural facts only.
 
 ## Architecture
 
@@ -119,8 +121,9 @@ before making changes.
 - `chemcore.patterns.models` (M5-A) may only hold structural records built from
   stored M4 fields: `PatternField`, `GroupKey`, `PatternCount`, and
   `EvidencePattern`. It must not add model training, prediction, score,
-  threshold, alarm, severity, advice, or safety conclusion. Rendering and
-  reporting of patterns are not implemented.
+  threshold, alarm, severity, advice, or safety conclusion. Evaluation and
+  reporting of patterns are not implemented; display of stored fields is
+  provided by `chemcore.patterns.render`.
 - `chemcore.patterns.grouping` (M5-B) may only read stored M4 fields from a
   caller-supplied `IncidentEvidenceMap` and produce deterministic groups and
   structural tallies of the `EvidenceStatus` values that actually occur. It must
@@ -129,6 +132,13 @@ before making changes.
   values, or add cause, severity, score, probability, risk, prediction,
   threshold, alarm, advice, finding, or conclusion. A pattern is not a
   finding, a prediction, or a safety conclusion.
+- `chemcore.patterns.render` (M5-C) may only display stored pattern fields in
+  deterministic plain text: the pattern id, group keys, structural counts, and
+  limitations, with `none` markers for empty sections. It must not add
+  interpretation, score, probability, risk, severity, alarm, prediction,
+  root cause, advice, or safety conclusion, and must not sort, aggregate
+  further, invent zeros, or change stored data. Newline flattening is display
+  only.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -163,8 +173,8 @@ before making changes.
 
 ## Dependencies
 
-- Runtime dependencies are still empty. M0, M1, M2, M3, all M4 slices, M5-A,
-  and M5-B use only the Python standard library.
+- Runtime dependencies are still empty. M0, M1, M2, M3, all M4 slices, and
+  all M5 slices use only the Python standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 
@@ -197,17 +207,18 @@ All tests and Ruff checks must pass before handing work back.
 - Do **not** move to the next development phase without explicit approval from
   the project owner. M1, M2, and M3 are complete; M4 is complete with the M4-A
   (immutable claim models), M4-B (causal single-claim linking), and M4-C
-  (evidence map and renderer) slices implemented. M5-A (immutable evidence
-  pattern models) and M5-B (deterministic grouping and structural status
-  tallies over stored M4 evidence fields) are authorized and implemented.
-  M5-C and all later milestones (M6 through M10) still require explicit
+  (evidence map and renderer) slices implemented. M5 is complete with the
+  M5-A (immutable evidence pattern models), M5-B (deterministic grouping and
+  structural status tallies over stored M4 evidence fields), and M5-C
+  (pattern text renderer and labeled synthetic example) slices implemented.
+  M6 and all later milestones (M7 through M10) still require explicit
   approval and are not authorized.
 - Documentation changes that define or refine the scope of future work are
-  authorized, including M5 scope-definition documentation. They do **not**
-  authorize code: writing code for M5-C or any later milestone still
-  requires explicit user approval. M5 is not predictive ML; it is deterministic
-  structural evidence patterning using caller-supplied grouping only.
+  authorized. They do **not** authorize code: writing code for M6 or any later
+  milestone still requires explicit user approval. M5 is not predictive ML;
+  it is deterministic structural evidence patterning using caller-supplied
+  grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
-  empty until their phase is authorized. No code beyond the authorized M4,
-  M5-A, and M5-B slices is allowed.
+  empty until their phase is authorized. No code beyond the authorized M4 and
+  M5 slices is allowed.
 - Report clearly what remains unimplemented.
