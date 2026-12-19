@@ -183,13 +183,15 @@ def test_validation_error_is_a_chemcore_error() -> None:
 
 
 def test_public_exports() -> None:
-    """The citation package exports exactly the M8-A public names."""
+    """The citation package exports the M8-A and M8-B public names."""
     assert set(citation.__all__) == {
         "CitationRequest",
         "CitationResponse",
         "CitationStatus",
         "CitationTarget",
         "CitationValidationError",
+        "compose_citation",
+        "refuse_out_of_scope",
     }
     for name in citation.__all__:
         assert hasattr(citation, name)
