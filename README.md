@@ -38,8 +38,10 @@ labeled synthetic example), and the **complete M6 Provenance Explanations**
 deterministic citation-style builders over stored M4/M5 fields; and M6-C
 deterministic plain-text rendering plus a clearly labeled synthetic example),
 and the **implemented M7-A read-only query and result records** (immutable
-`EvidenceQuery` and `AccessResult` records only). The `chemcore.data` package
-provides exactly:
+`EvidenceQuery` and `AccessResult` records) and the **implemented M7-B
+deterministic headless read-only lookup, structural serialization, plain-text
+rendering, and clearly labeled synthetic example**. The `chemcore.data`
+package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -187,7 +189,7 @@ The `chemcore.provenance` package provides exactly (M6 complete):
 No reports, interpretation, or safety conclusions are implemented; the
 renderers only display stored values.
 
-The `chemcore.access` package provides exactly (M7-A implemented):
+The `chemcore.access` package provides exactly (M7-A and M7-B implemented):
 
 - `AccessTarget`: `EVIDENCE_MAP`, `EVIDENCE_PATTERN`, and
   `PROVENANCE_EXPLANATION` — names of stored M4/M5/M6 artifact types a caller
@@ -197,8 +199,19 @@ The `chemcore.access` package provides exactly (M7-A implemented):
 - `AccessResult`: an immutable structural lookup outcome. `found` records only
   whether a stored artifact was located and is not a finding, score, severity,
   alarm, prediction, advice, or safety conclusion.
+- `resolve_query`: a deterministic, headless, read-only lookup using exact
+  string equality on the stored identifier of only the tuple selected by the
+  query's target; other artifact tuples are ignored, duplicates are rejected
+  structurally, and no artifact is mutated.
+- `serialize_access_result`: immutable structural field/value pairs in a fixed
+  order, with `found` as the literal `true` or `false`. No external format or
+  invented values.
+- `render_access_result_text`: a deterministic plain-text display of the
+  stored query id, target, subject id, found state, and limitations, with a
+  `none` marker for empty limitations. It displays stored values only.
 
-No access functions, serialization, examples, or reports are implemented.
+No HTTP adapter, API adapter, UI, database, authentication, write endpoints,
+or reports are implemented; the M7 example uses only stored fields.
 
 All other subpackages remain empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
@@ -211,9 +224,11 @@ implemented.**
 End-to-end examples with clearly labeled synthetic data are in
 `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
 `examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`,
-`examples/m5_evidence_patterns.py`, and
-`examples/m6_provenance_explanations.py`. The M5 and M6 examples use only
-stored M4/M5 fields and call no detector.
+`examples/m5_evidence_patterns.py`,
+`examples/m6_provenance_explanations.py`, and
+`examples/m7_evidence_access.py`. The M5 and M6 examples use only stored
+M4/M5 fields and call no detector; the M7 example resolves read-only queries
+over stored artifacts only.
 
 Implemented:
 
@@ -251,21 +266,25 @@ Implemented:
   labeled synthetic M6 example (M6-C implemented; M6 is complete). The
   renderer displays stored fields only and the example uses no detector.
 - The `chemcore.access` immutable read-only access target, query, and result
-  records described above (M7-A implemented); no access functions or
-  serialization.
+  records described above (M7-A implemented).
+- The `chemcore.access` deterministic headless read-only lookup, structural
+  serialization, plain-text rendering, and the clearly labeled synthetic M7
+  example (M7-B implemented); no HTTP adapter, API adapter, UI, database,
+  authentication, or write endpoints.
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, headless views, detection contracts, range rules,
   detection reports, M4-A claim models, M4-B causal linking, M4-C evidence
   maps, M5-A pattern models, M5-B pattern grouping, M5-C pattern rendering,
   M6-A provenance models, M6-B provenance builders, M6-C provenance rendering,
-  and M7-A access models.
+  M7-A access models, and M7-B access service.
 
 Planned (not implemented):
 
-- M7 — Headless Read-only Evidence Access (M7-A implemented; M7-B and M7-C
-  planned): M7-A immutable read-only query and result records are
-  implemented; headless access functions and serialization remain planned.
+- M7 — Headless Read-only Evidence Access (M7-A and M7-B implemented; M7-C
+  planned): M7-A immutable read-only query and result records and M7-B
+  deterministic headless access functions and structural serialization are
+  implemented; M7-C (optional HTTP adapter) remains planned.
   Deterministic, caller-supplied selection and structural serialization of
   stored M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
   authentication, write endpoints, control actions, or new computation.
@@ -299,8 +318,8 @@ Tsinghua mirror currently reports no available versions of the build and
 development dependencies.
 
 Runtime dependencies are intentionally empty; the implemented M1, M2, M3, all
-M4 slices, all M5 slices, all M6 slices, and M7-A use only the Python standard
-library.
+M4 slices, all M5 slices, all M6 slices, M7-A, and M7-B use only the Python
+standard library.
 
 ## Development
 
@@ -375,21 +394,26 @@ ChemCore/
 │       │   ├── exceptions.py
 │       │   ├── models.py
 │       │   └── render.py
-│       ├── access/          # M7-A query and result models
+│       ├── access/          # M7-A models, M7-B service
+│       │   ├── __init__.py
+│       │   ├── exceptions.py
+│       │   ├── models.py
+│       │   └── service.py
 │       ├── prediction/      # Legacy placeholder; M5 is implemented in patterns/
 │       ├── risk/            # Legacy placeholder; M6 is in provenance/
 │       ├── explainability/  # Legacy placeholder; M6 is in provenance/
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Reserved for M7
-├── tests/                   # Foundation, M1-M6, M7-A tests
+├── tests/                   # Foundation, M1-M6, M7-A, M7-B tests
 ├── docs/                    # Documentation (planned)
-├── examples/                # M1, M2, M3, M4, M5, and M6 example pipelines
+├── examples/                # M1, M2, M3, M4, M5, M6, and M7 example pipelines
 │   ├── m1_data_pipeline.py
 │   ├── m2_monitoring_pipeline.py
 │   ├── m3_detection_pipeline.py
 │   ├── m4_evidence_alignment.py
 │   ├── m5_evidence_patterns.py
-│   └── m6_provenance_explanations.py
+│   ├── m6_provenance_explanations.py
+│   └── m7_evidence_access.py
 ├── pyproject.toml
 ├── README.md
 ├── LICENSE
@@ -469,9 +493,10 @@ before starting the next phase.
   No SHAP, feature importance, model interpretation, risk score, severity,
   alarm, prediction, root-cause claim, advice, or safety conclusion. No ML,
   NLP, LLM, RAG, parsing, or new dependencies.
-- **M7 — Headless Read-only Evidence Access (M7-A implemented; M7-B and M7-C
-  planned):** M7-A immutable read-only query and result records are
-  implemented; headless access functions and serialization remain planned.
+- **M7 — Headless Read-only Evidence Access (M7-A and M7-B implemented; M7-C
+  planned):** M7-A immutable read-only query and result records and M7-B
+  deterministic headless access functions and structural serialization are
+  implemented; M7-C (optional HTTP adapter) remains planned.
   Deterministic, caller-supplied selection and structural serialization of
   stored M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
   authentication, write endpoints, control actions, or new computation.
@@ -520,9 +545,8 @@ such as FastAPI may only be introduced in an explicitly approved M7 slice
 that actually needs it, with an architecture review first, and must be
 declared with the same integrity rules as the core.
 
-M4, M5, and M6 are complete and M7-A query/result models are implemented;
-M7-B, M7-C, and all later work (M8 through M10) remain unimplemented and
-unauthorized.
+M4, M5, and M6 are complete and M7-A and M7-B are implemented; M7-C and all
+later work (M8 through M10) remain unimplemented and unauthorized.
 
 ## License
 

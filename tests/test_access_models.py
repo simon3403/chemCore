@@ -151,12 +151,15 @@ def test_validation_error_is_a_chemcore_error() -> None:
 
 
 def test_public_exports() -> None:
-    """The access package exports exactly the M7-A public names."""
+    """The access package exports the M7-A and M7-B public names."""
     assert set(access.__all__) == {
         "AccessResult",
         "AccessTarget",
         "AccessValidationError",
         "EvidenceQuery",
+        "render_access_result_text",
+        "resolve_query",
+        "serialize_access_result",
     }
     for name in access.__all__:
         assert hasattr(access, name)
