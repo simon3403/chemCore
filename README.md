@@ -290,7 +290,13 @@ Implemented:
 
 Planned (not implemented):
 
-- M8: AI engineering assistant.
+- M8 — Bounded Evidence Citation Responses (planned): immutable,
+  caller-supplied citation requests and deterministic responses that point
+  only to stored M4/M5/M6/M7 artifacts by exact identifier, with an explicit
+  structural refusal when no stored evidence matches. No generated prose,
+  document corpus, LLM, NLP, RAG, embeddings, vector store, operating
+  advice, root-cause claim, risk score, severity, alarm, prediction, or
+  safety conclusion. No new dependency.
 - M9: Desktop application.
 - M10: Industrial integrations and validation.
 
@@ -403,7 +409,7 @@ ChemCore/
 │       ├── prediction/      # Legacy placeholder; M5 is implemented in patterns/
 │       ├── risk/            # Legacy placeholder; M6 is in provenance/
 │       ├── explainability/  # Legacy placeholder; M6 is in provenance/
-│       ├── assistant/       # Reserved for M8
+│       ├── assistant/       # Legacy placeholder; M8 uses bounded citation responses
 │       └── api/             # Legacy placeholder; M7-C adapter is in chemcore_api/
 │   └── chemcore_api/        # M7-C adapter (outside core)
         ├── __init__.py
@@ -445,6 +451,13 @@ A GitHub search for a headless read-only evidence-access layer in chemical
 process safety did not reveal an exact counterpart; ChemCore does not claim to
 be first, and the closest architectural references remain the projects
 already listed.
+
+LLM/RAG assistants over chemical process safety documents with cited answers
+are already an active area, for example Ahmed-Abudeeb/process-safety-rag,
+gamp92/process-safety-rag, isabelacaborges/process-safety-chatbot,
+MaxYichenWang/chemical-process-safety-agent, and
+nrvmos/operator-rag-assistant. ChemCore M8 is deliberately narrower:
+citation-only responses over its own stored artifacts, not a chatbot.
 
 Many prior projects train ML models for fault detection or prediction; ChemCore
 M5 deliberately does not train a model to predict accidents.
@@ -503,11 +516,17 @@ before starting the next phase.
   GET-only read-only HTTP adapter are implemented; M7 is complete. M8 through
   M10 remain planned.
   Deterministic, caller-supplied selection and structural serialization of
-  stored M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
+  stored M4/M5/M6 outputs only. No UI, dashboard, database,
   authentication, write endpoints, control actions, or new computation.
   No inference, score, threshold, alarm, severity, prediction, advice,
   root cause, or safety conclusion. No ML, NLP, LLM, RAG, or parsing.
-- **M8 — AI assistant (planned).**
+- **M8 — Bounded Evidence Citation Responses (planned):** immutable,
+  caller-supplied citation requests and deterministic responses that point
+  only to stored M4/M5/M6/M7 artifacts by exact identifier, with an explicit
+  structural refusal when no stored evidence matches. No generated prose,
+  document corpus, LLM, NLP, RAG, embeddings, vector store, operating
+  advice, root-cause claim, risk score, severity, alarm, prediction, or
+  safety conclusion. No new dependency.
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
 
@@ -570,6 +589,13 @@ Explicitly out of scope: persistence, PostgreSQL, authentication,
 React/TypeScript UI, dashboards, write endpoints, control actions, ML, LLM,
 inference, scores, thresholds, alarms, severity, predictions, advice, root
 cause, and safety conclusions. No new computation.
+
+### M8 design boundary
+
+A citation response may only restate stored artifact identifiers and
+structural fields; it never answers an engineering question, interprets
+evidence, or suggests an action. Caller-supplied requests are read-only and
+add no computation.
 
 M4, M5, M6, and M7 are complete; all later work (M8 through M10) remains
 unimplemented and unauthorized.

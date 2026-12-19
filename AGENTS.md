@@ -229,6 +229,9 @@ before making changes.
 - Do not describe M7 as a web application, dashboard, or UI-first phase. M7 is
   deterministic, headless, read-only evidence access to stored M4/M5/M6
   outputs, selected by caller-supplied identifiers.
+- Do not describe M8 as an LLM assistant, chatbot, RAG system, or
+  operating-advice tool. M8 is deterministic citation-only responses over
+  stored artifacts.
 
 ## Code quality
 
@@ -252,6 +255,9 @@ before making changes.
   approved and reviewed. Adapter tests require the `api` extra and are skipped
   when it is absent. M7-C is now implemented with the approved `api` extra;
   core dependencies remain empty.
+- No LLM, NLP, RAG, embedding, vector store, or document corpus may be
+  introduced without explicit approval of the slice that needs it. The core
+  `dependencies = []` must remain empty.
 
 ## Commands
 
@@ -292,12 +298,13 @@ All tests and Ruff checks must pass before handing work back.
   M7-A (immutable read-only evidence query and result models) and M7-B
   (deterministic headless access functions and structural serialization) are
   authorized and implemented. M7-C (optional GET-only read-only HTTP adapter)
-  is authorized and implemented; M4, M5, M6, and M7 are complete. All later
-  milestones (M8 through M10) still require explicit approval and are not
+  is authorized and implemented; M4, M5, M6, and M7 are complete. M8
+  scope-definition documentation is authorized, but M8 code and all later
+  milestones (M9 through M10) still require explicit approval and are not
   authorized.
 - Documentation changes that define or refine the scope of future work are
-  authorized, including M7 scope-definition documentation. They do **not**
-  authorize code: writing code for any later milestone (M8 through M10) still
+  authorized, including M7 and M8 scope-definition documentation. They do
+  **not** authorize code: writing code for M8 or any later milestone still
   requires explicit user approval. M5 is not predictive ML; it is deterministic
   structural evidence patterning using caller-supplied grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
