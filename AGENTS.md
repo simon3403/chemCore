@@ -168,6 +168,10 @@ before making changes.
   infer missing values, or add SHAP, feature importance, model interpretation,
   risk score, severity, alarm, prediction, advice, root cause, or conclusion.
   Structural notes describe absent optional fields only.
+- Any HTTP/API adapter must live outside the independent Python core. No new
+  runtime dependency may be installed without explicit approval of the slice
+  that needs it, and any such dependency must follow the same integrity rules
+  as the core.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -193,6 +197,9 @@ before making changes.
 - Do not describe M6 as risk assessment, SHAP-style explainability, accident
   prediction, risk scoring, or a safety conclusion. M6 is deterministic
   provenance restatement from stored fields only.
+- Do not describe M7 as a web application, dashboard, or UI-first phase. M7 is
+  deterministic, headless, read-only evidence access to stored M4/M5/M6
+  outputs, selected by caller-supplied identifiers.
 
 ## Code quality
 
@@ -246,13 +253,14 @@ All tests and Ruff checks must pass before handing work back.
   M6 is complete with the M6-A (immutable provenance explanation models),
   M6-B (deterministic, citation-style provenance builders), and M6-C
   (provenance text renderer and labeled synthetic example) slices implemented.
-  All later milestones (M7 through M10) still require explicit approval and
-  are not authorized.
+  M7 scope-definition documentation is authorized, but M7 code and all later
+  milestones (M8 through M10) still require explicit approval and are not
+  authorized.
 - Documentation changes that define or refine the scope of future work are
-  authorized. They do **not** authorize code: writing code for M7 or any later
-  milestone still requires explicit user approval. M5 is not predictive ML;
-  it is deterministic structural evidence patterning using caller-supplied
-  grouping only.
+  authorized, including M7 scope-definition documentation. They do **not**
+  authorize code: writing code for M7 or any later milestone still requires
+  explicit user approval. M5 is not predictive ML; it is deterministic
+  structural evidence patterning using caller-supplied grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the authorized M4,
   M5, and M6 slices is allowed.

@@ -245,7 +245,12 @@ Implemented:
 
 Planned (not implemented):
 
-- M7: Web application and API.
+- M7 — Headless Read-only Evidence Access (planned): deterministic,
+  caller-supplied selection and structural serialization of stored
+  M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
+  authentication, write endpoints, control actions, or new computation.
+  No inference, score, threshold, alarm, severity, prediction, advice,
+  root cause, or safety conclusion. No ML, NLP, LLM, RAG, or parsing.
 - M8: AI engineering assistant.
 - M9: Desktop application.
 - M10: Industrial integrations and validation.
@@ -387,6 +392,11 @@ chemical process safety:
 - **DataCentricSE/XRL_in_chemical_process_safety** — explainable reinforcement
   learning for mitigation decisions.
 
+A GitHub search for a headless read-only evidence-access layer in chemical
+process safety did not reveal an exact counterpart; ChemCore does not claim to
+be first, and the closest architectural references remain the projects
+already listed.
+
 Many prior projects train ML models for fault detection or prediction; ChemCore
 M5 deliberately does not train a model to predict accidents.
 
@@ -438,7 +448,12 @@ before starting the next phase.
   No SHAP, feature importance, model interpretation, risk score, severity,
   alarm, prediction, root-cause claim, advice, or safety conclusion. No ML,
   NLP, LLM, RAG, parsing, or new dependencies.
-- **M7 — Web application (planned).**
+- **M7 — Headless Read-only Evidence Access (planned):** deterministic,
+  caller-supplied selection and structural serialization of stored
+  M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
+  authentication, write endpoints, control actions, or new computation.
+  No inference, score, threshold, alarm, severity, prediction, advice,
+  root cause, or safety conclusion. No ML, NLP, LLM, RAG, or parsing.
 - **M8 — AI assistant (planned).**
 - **M9 — Desktop application (planned).**
 - **M10 — Integrations and validation (planned).**
@@ -465,6 +480,22 @@ document ref, locator, excerpt, window, tag ids, criterion id, as_of,
 evidence status, matching record references, limitations, and M5 group keys
 and counts. It explains why a stored status occurred, never what will
 happen. It adds no engineering judgment, interpretation, or conclusion.
+
+### M7 design boundary
+
+M7 outputs are structural views of stored data only. Every query is
+caller-supplied and read-only. The Python core stays independent of all
+interfaces; any future HTTP adapter must live outside the core package and
+may be introduced only in an explicitly approved slice that requires it.
+FastAPI, React/TypeScript, PostgreSQL, and authentication are NOT part of
+M7-A/M7-B and are not authorized by this documentation change.
+
+### M7 dependency policy
+
+No new runtime dependency is added in this documentation step. A dependency
+such as FastAPI may only be introduced in an explicitly approved M7 slice
+that actually needs it, with an architecture review first, and must be
+declared with the same integrity rules as the core.
 
 M4, M5, and M6 are complete; all later work (M7 through M10) remains
 unimplemented and unauthorized.
