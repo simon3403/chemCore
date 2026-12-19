@@ -290,7 +290,7 @@ def test_builders_have_no_detector_or_evaluation_inputs() -> None:
 
 
 def test_public_exports_from_chemcore_provenance() -> None:
-    """The package exports M6-B builders alongside all M6-A names."""
+    """The package exports all M6 names, including the M6-C renderer."""
     assert set(provenance.__all__) == {
         "ProvenanceExplanation",
         "ProvenanceField",
@@ -298,6 +298,7 @@ def test_public_exports_from_chemcore_provenance() -> None:
         "ProvenanceValidationError",
         "build_claim_provenance",
         "build_pattern_provenance",
+        "render_provenance_text",
     }
     for name in provenance.__all__:
         assert hasattr(provenance, name)

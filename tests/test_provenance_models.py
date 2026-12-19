@@ -156,7 +156,7 @@ def test_validation_error_is_a_chemcore_error() -> None:
 
 
 def test_public_exports() -> None:
-    """The provenance package exports the M6-A and M6-B public names."""
+    """The provenance package exports all M6 public names."""
     assert set(provenance.__all__) == {
         "ProvenanceExplanation",
         "ProvenanceField",
@@ -164,6 +164,7 @@ def test_public_exports() -> None:
         "ProvenanceValidationError",
         "build_claim_provenance",
         "build_pattern_provenance",
+        "render_provenance_text",
     }
     for name in provenance.__all__:
         assert hasattr(provenance, name)

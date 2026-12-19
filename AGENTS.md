@@ -44,18 +44,20 @@ before making changes.
   example that uses only stored M4 fields and calls no detector. M5 is
   complete. Value-changing preprocessing, other file formats (for example
   Excel and Parquet), alarms, thresholds, graphical visualization, and all
-  capabilities from M6-C onward remain unimplemented. M6 is redefined as
-  Provenance Explanations: deterministic, citation-style explanations of why
-  a stored M4/M5 structural status occurred, built only from stored fields,
-  not risk assessment or SHAP-style explainability. M6-A provides immutable
-  provenance field, reference, and explanation records with structural
-  validation only. M6-B adds deterministic, citation-style builders that
-  restate stored M4/M5 fields in a fixed order, with no detector calls or
-  re-evaluation; it does not render explanations.
+  capabilities from M7 onward remain unimplemented. M6 is Provenance
+  Explanations: deterministic, citation-style explanations of why a stored
+  M4/M5 structural status occurred, built only from stored fields, not risk
+  assessment or SHAP-style explainability. M6-A provides immutable provenance
+  field, reference, and explanation records with structural validation only.
+  M6-B adds deterministic, citation-style builders that restate stored M4/M5
+  fields in a fixed order, with no detector calls or re-evaluation. M6-C adds a
+  deterministic plain-text renderer and a clearly labeled synthetic example
+  that uses only stored fields and calls no detector. M6 is complete.
 - End-to-end examples using clearly labeled synthetic data are in
   `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
-  `examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`, and
-  `examples/m5_evidence_patterns.py`. They report structural facts only.
+  `examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`,
+  `examples/m5_evidence_patterns.py`, and
+  `examples/m6_provenance_explanations.py`. They report structural facts only.
 
 ## Architecture
 
@@ -143,15 +145,20 @@ before making changes.
   deterministic plain text: the pattern id, group keys, structural counts, and
   limitations, with `none` markers for empty sections. It must not add
   interpretation, score, probability, risk, severity, alarm, prediction,
-  root cause, advice, or safety   conclusion, and must not sort, aggregate
+  root cause, advice, or safety conclusion, and must not sort, aggregate
   further, invent zeros, or change stored data. Newline flattening is display
   only.
-- `chemcore.provenance` (M6-A) may only hold structural records that restate
-  stored M4/M5 fields: `ProvenanceField`, `ProvenanceReference`, and
+- `chemcore.provenance` (M6 complete) may only hold structural records that
+  restate stored M4/M5 fields: `ProvenanceField`, `ProvenanceReference`, and
   `ProvenanceExplanation`. M6-B building of explanations from those stored
-  fields is implemented in `chemcore.provenance.build`. This subpackage must
-  not render explanations or add SHAP, feature importance, model
-  interpretation, risk score, severity, alarm, prediction, advice, root
+  fields is implemented in `chemcore.provenance.build`. M6-C rendering is
+  implemented in `chemcore.provenance.render`: `render_provenance_text` may
+  only display stored explanation fields in deterministic plain text, with
+  `none` markers for empty sections; it must not add interpretation, score,
+  severity, alarm, prediction, advice, or conclusion, and must not sort,
+  aggregate further, invent values, or change stored data. Newline flattening
+  is display only. This subpackage must not add SHAP, feature importance,
+  model interpretation, risk score, severity, alarm, prediction, advice, root
   cause, or safety conclusion. An explanation explains why a stored status
   occurred, never what will happen.
 - `chemcore.provenance.build` (M6-B) may only restate stored M4/M5 fields in a
@@ -199,7 +206,7 @@ before making changes.
 ## Dependencies
 
 - Runtime dependencies are still empty. M0, M1, M2, M3, all M4 slices, all
-  M5 slices, M6-A, and M6-B use only the Python standard library.
+  M5 slices, and all M6 slices use only the Python standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 
@@ -236,16 +243,17 @@ All tests and Ruff checks must pass before handing work back.
   M5-A (immutable evidence pattern models), M5-B (deterministic grouping and
   structural status tallies over stored M4 evidence fields), and M5-C
   (pattern text renderer and labeled synthetic example) slices implemented.
-  M6-A (immutable provenance explanation models) and M6-B (deterministic,
-  citation-style provenance builders) are authorized and implemented.
-  M6-C and all later milestones (M7 through M10) still require explicit
-  approval and are not authorized.
+  M6 is complete with the M6-A (immutable provenance explanation models),
+  M6-B (deterministic, citation-style provenance builders), and M6-C
+  (provenance text renderer and labeled synthetic example) slices implemented.
+  All later milestones (M7 through M10) still require explicit approval and
+  are not authorized.
 - Documentation changes that define or refine the scope of future work are
-  authorized, including M6 scope-definition documentation. They do **not**
-  authorize code: writing M6-C code or code for any later milestone still
-  requires explicit user approval. M5 is not predictive ML; it is deterministic
-  structural evidence patterning using caller-supplied grouping only.
+  authorized. They do **not** authorize code: writing code for M7 or any later
+  milestone still requires explicit user approval. M5 is not predictive ML;
+  it is deterministic structural evidence patterning using caller-supplied
+  grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the authorized M4,
-  M5, M6-A, and M6-B slices is allowed.
+  M5, and M6 slices is allowed.
 - Report clearly what remains unimplemented.

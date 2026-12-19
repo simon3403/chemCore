@@ -1,12 +1,12 @@
-"""Immutable provenance explanation records and builders for ChemCore (M6).
+"""Immutable provenance explanations for ChemCore (M6 complete).
 
 This subpackage provides caller-supplied provenance fields, references,
 citation-style explanation records built from stored M4/M5 field names and
-values, and deterministic builders that restate those stored fields in a fixed
-order (M6-A and M6-B). Validation is structural only. It does not render or
-report explanations, and it adds no SHAP, feature importance, model
-interpretation, score, severity, alarm, prediction, advice, root cause, or
-safety conclusion.
+values, deterministic builders that restate those fields in a fixed order, and
+a deterministic plain-text renderer (M6-A, M6-B, and M6-C). Validation is
+structural only. Explanations explain why a stored status occurred, never what
+will happen, and add no SHAP, feature importance, model interpretation, score,
+severity, alarm, prediction, advice, root cause, or safety conclusion.
 """
 
 from chemcore.provenance.build import (
@@ -19,6 +19,7 @@ from chemcore.provenance.models import (
     ProvenanceField,
     ProvenanceReference,
 )
+from chemcore.provenance.render import render_provenance_text
 
 __all__ = [
     "ProvenanceExplanation",
@@ -27,4 +28,5 @@ __all__ = [
     "ProvenanceValidationError",
     "build_claim_provenance",
     "build_pattern_provenance",
+    "render_provenance_text",
 ]

@@ -33,10 +33,11 @@ detection layer**, the **complete M4 Causal Incident Evidence Alignment**
 (M4-A claim models, M4-B causal linking, and M4-C evidence maps), the
 **complete M5 Evidence Pattern Structures** (M5-A evidence pattern models,
 M5-B deterministic grouping, and M5-C pattern text rendering plus a clearly
-labeled synthetic example), the **implemented M6-A provenance explanation
-models** (immutable provenance field, reference, and explanation records), and
-the **implemented M6-B deterministic provenance builders** over stored M4/M5
-fields only. The `chemcore.data` package provides exactly:
+labeled synthetic example), and the **complete M6 Provenance Explanations**
+(M6-A immutable provenance field, reference, and explanation records; M6-B
+deterministic citation-style builders over stored M4/M5 fields; and M6-C
+deterministic plain-text rendering plus a clearly labeled synthetic example).
+The `chemcore.data` package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -159,7 +160,7 @@ predictions, and a pattern is not a finding, a prediction, or a safety
 conclusion. No evaluation or reporting of patterns is implemented; the
 renderer only displays stored values.
 
-The `chemcore.provenance` package provides exactly (M6-A and M6-B implemented):
+The `chemcore.provenance` package provides exactly (M6 complete):
 
 - `ProvenanceField`: names of stored M4/M5 fields used in citation-style
   explanations, with no inference, new measurement, model interpretation,
@@ -177,8 +178,12 @@ The `chemcore.provenance` package provides exactly (M6-A and M6-B implemented):
 - `build_pattern_provenance`: a deterministic, citation-style restatement of
   the stored M5 pattern id, group keys, structural counts, evidence statuses,
   and limitations, in a fixed documented order. It reads only stored fields.
+- `render_provenance_text`: deterministic plain-text rendering of the stored
+  explanation id, subject id, references, and limitations, with `none`
+  markers for empty sections. It displays stored values only.
 
-No rendering, examples, or reports of explanations are implemented.
+No reports, interpretation, or safety conclusions are implemented; the
+renderers only display stored values.
 
 All other subpackages remain empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
@@ -190,9 +195,10 @@ implemented.**
 
 End-to-end examples with clearly labeled synthetic data are in
 `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
-`examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`, and
-`examples/m5_evidence_patterns.py`. The M5 example uses only stored M4 fields
-and calls no detector.
+`examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`,
+`examples/m5_evidence_patterns.py`, and
+`examples/m6_provenance_explanations.py`. The M5 and M6 examples use only
+stored M4/M5 fields and call no detector.
 
 Implemented:
 
@@ -222,28 +228,23 @@ Implemented:
   clearly labeled synthetic M5 example (M5-C implemented; M5 is complete).
   The renderer displays stored fields only and the example uses no detector.
 - The `chemcore.provenance` immutable provenance field, reference, and
-  explanation records described above (M6-A implemented); no rendering or
-  examples of explanations.
+  explanation records described above (M6-A implemented).
 - The `chemcore.provenance` deterministic, citation-style provenance builders
   over stored M4/M5 fields only (M6-B implemented); no detector calls,
-  re-evaluation, inference, rendering, or examples.
+  re-evaluation, or inference.
+- The `chemcore.provenance` deterministic plain-text renderer and the clearly
+  labeled synthetic M6 example (M6-C implemented; M6 is complete). The
+  renderer displays stored fields only and the example uses no detector.
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, headless views, detection contracts, range rules,
   detection reports, M4-A claim models, M4-B causal linking, M4-C evidence
   maps, M5-A pattern models, M5-B pattern grouping, M5-C pattern rendering,
-  M6-A provenance models, and M6-B provenance builders.
+  M6-A provenance models, M6-B provenance builders, and M6-C provenance
+  rendering.
 
 Planned (not implemented):
 
-- M6 — Provenance Explanations (M6-A and M6-B implemented; M6-C planned):
-  M6-A immutable provenance field, reference, and explanation records and
-  M6-B deterministic, citation-style builders are implemented; rendering and
-  the labeled synthetic example remain planned. Deterministic, citation-style explanations of why a stored M4/M5 structural
-  status occurred, built only from stored fields. No SHAP, feature importance,
-  model interpretation, risk score, severity, alarm, prediction, root-cause
-  claim, advice, or safety conclusion. No ML, NLP, LLM, RAG, parsing, or new
-  dependencies.
 - M7: Web application and API.
 - M8: AI engineering assistant.
 - M9: Desktop application.
@@ -273,7 +274,8 @@ Tsinghua mirror currently reports no available versions of the build and
 development dependencies.
 
 Runtime dependencies are intentionally empty; the implemented M1, M2, M3, all
-M4 slices, all M5 slices, M6-A, and M6-B use only the Python standard library.
+M4 slices, all M5 slices, and all M6 slices use only the Python standard
+library.
 
 ## Development
 
@@ -342,20 +344,26 @@ ChemCore/
 │       │   ├── grouping.py
 │       │   ├── models.py
 │       │   └── render.py
-│       ├── provenance/      # M6-A models, M6-B builders
+│       ├── provenance/      # M6 complete: models, builders, rendering
+│       │   ├── __init__.py
+│       │   ├── build.py
+│       │   ├── exceptions.py
+│       │   ├── models.py
+│       │   └── render.py
 │       ├── prediction/      # Legacy placeholder; M5 is implemented in patterns/
-│       ├── risk/            # Reserved for M6
-│       ├── explainability/  # Reserved for M6
+│       ├── risk/            # Legacy placeholder; M6 is in provenance/
+│       ├── explainability/  # Legacy placeholder; M6 is in provenance/
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Reserved for M7
-├── tests/                   # Foundation, M1-M5, M6-A, M6-B tests
+├── tests/                   # Foundation, M1-M6 tests
 ├── docs/                    # Documentation (planned)
-├── examples/                # M1, M2, M3, M4, and M5 example pipelines
+├── examples/                # M1, M2, M3, M4, M5, and M6 example pipelines
 │   ├── m1_data_pipeline.py
 │   ├── m2_monitoring_pipeline.py
 │   ├── m3_detection_pipeline.py
 │   ├── m4_evidence_alignment.py
-│   └── m5_evidence_patterns.py
+│   ├── m5_evidence_patterns.py
+│   └── m6_provenance_explanations.py
 ├── pyproject.toml
 ├── README.md
 ├── LICENSE
@@ -422,14 +430,14 @@ before starting the next phase.
   prediction, probability, risk score, threshold, alarm, severity, root-cause
   claim, advice, or scientific conclusion. No ML, NLP, LLM, RAG, parsing, or
   new dependencies.
-- **M6 — Provenance Explanations (M6-A and M6-B implemented; M6-C planned):**
-  immutable provenance field, reference, and explanation records and
-  deterministic, citation-style builders are implemented; rendering and the
-  labeled synthetic example remain planned. Deterministic, citation-style explanations of why a stored M4/M5 structural
-  status occurred, built only from stored fields. No SHAP, feature importance,
-  model interpretation, risk score, severity, alarm, prediction, root-cause
-  claim, advice, or safety conclusion. No ML, NLP, LLM, RAG, parsing, or new
-  dependencies.
+- **M6 — Provenance Explanations (complete: M6-A, M6-B, and M6-C implemented):**
+  immutable provenance field, reference, and explanation records, deterministic
+  citation-style builders, a deterministic plain-text renderer, and a labeled
+  synthetic example are implemented; M6 is complete. Explanations restate why
+  a stored M4/M5 structural status occurred, built only from stored fields.
+  No SHAP, feature importance, model interpretation, risk score, severity,
+  alarm, prediction, root-cause claim, advice, or safety conclusion. No ML,
+  NLP, LLM, RAG, parsing, or new dependencies.
 - **M7 — Web application (planned).**
 - **M8 — AI assistant (planned).**
 - **M9 — Desktop application (planned).**
@@ -458,8 +466,8 @@ evidence status, matching record references, limitations, and M5 group keys
 and counts. It explains why a stored status occurred, never what will
 happen. It adds no engineering judgment, interpretation, or conclusion.
 
-M4 and M5 are complete; M6-A and M6-B are implemented; M6-C and all later
-work (M7 through M10) remain unimplemented and unauthorized.
+M4, M5, and M6 are complete; all later work (M7 through M10) remains
+unimplemented and unauthorized.
 
 ## License
 
