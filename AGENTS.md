@@ -37,14 +37,17 @@ before making changes.
   complete. M5 is Evidence Pattern Structures: deterministic, caller-supplied
   grouping and structural counting of stored M4 evidence fields, not predictive
   ML. M5-A provides immutable pattern field, group key, pattern count, and
-  evidence pattern records with structural validation only.   M5-B adds
+  evidence pattern records with structural validation only. M5-B adds
   deterministic grouping and structural status tallies over stored M4
   evidence fields only, with no detector calls or re-evaluation. M5-C adds a
   deterministic plain-text pattern renderer and a clearly labeled synthetic
   example that uses only stored M4 fields and calls no detector. M5 is
   complete. Value-changing preprocessing, other file formats (for example
   Excel and Parquet), alarms, thresholds, graphical visualization, and all
-  capabilities from M6 onward remain unimplemented.
+  capabilities from M6 onward remain unimplemented. M6 is redefined as
+  Provenance Explanations: deterministic, citation-style explanations of why
+  a stored M4/M5 structural status occurred, built only from stored fields,
+  not risk assessment or SHAP-style explainability.
 - End-to-end examples using clearly labeled synthetic data are in
   `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
   `examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`, and
@@ -161,6 +164,9 @@ before making changes.
 - Do not describe M5 as predictive ML, accident prediction, risk scoring, or a
   safety conclusion. M5 is deterministic structural evidence patterning using
   caller-supplied grouping only.
+- Do not describe M6 as risk assessment, SHAP-style explainability, accident
+  prediction, risk scoring, or a safety conclusion. M6 is deterministic
+  provenance restatement from stored fields only.
 
 ## Code quality
 
@@ -214,10 +220,10 @@ All tests and Ruff checks must pass before handing work back.
   M6 and all later milestones (M7 through M10) still require explicit
   approval and are not authorized.
 - Documentation changes that define or refine the scope of future work are
-  authorized. They do **not** authorize code: writing code for M6 or any later
-  milestone still requires explicit user approval. M5 is not predictive ML;
-  it is deterministic structural evidence patterning using caller-supplied
-  grouping only.
+  authorized, including M6 scope-definition documentation. They do **not**
+  authorize code: writing M6 code or code for any later milestone still
+  requires explicit user approval. M5 is not predictive ML; it is deterministic
+  structural evidence patterning using caller-supplied grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the authorized M4 and
   M5 slices is allowed.

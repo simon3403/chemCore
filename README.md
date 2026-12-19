@@ -205,7 +205,11 @@ Implemented:
 
 Planned (not implemented):
 
-- M6: Risk assessment and explainability.
+- M6 — Provenance Explanations (planned): deterministic, citation-style
+  explanations of why a stored M4/M5 structural status occurred, built only
+  from stored fields. No SHAP, feature importance, model interpretation,
+  risk score, severity, alarm, prediction, root-cause claim, advice, or
+  safety conclusion. No ML, NLP, LLM, RAG, parsing, or new dependencies.
 - M7: Web application and API.
 - M8: AI engineering assistant.
 - M9: Desktop application.
@@ -304,7 +308,7 @@ ChemCore/
 │       │   ├── grouping.py
 │       │   ├── models.py
 │       │   └── render.py
-│       ├── prediction/      # Reserved for M5 evidence patterns
+│       ├── prediction/      # Legacy placeholder; M5 is implemented in patterns/
 │       ├── risk/            # Reserved for M6
 │       ├── explainability/  # Reserved for M6
 │       ├── assistant/       # Reserved for M8
@@ -383,7 +387,11 @@ before starting the next phase.
   prediction, probability, risk score, threshold, alarm, severity, root-cause
   claim, advice, or scientific conclusion. No ML, NLP, LLM, RAG, parsing, or
   new dependencies.
-- **M6 — Risk and explainability (planned).**
+- **M6 — Provenance Explanations (planned):** deterministic, citation-style
+  explanations of why a stored M4/M5 structural status occurred, built only
+  from stored fields. No SHAP, feature importance, model interpretation, risk
+  score, severity, alarm, prediction, root-cause claim, advice, or safety
+  conclusion. No ML, NLP, LLM, RAG, parsing, or new dependencies.
 - **M7 — Web application (planned).**
 - **M8 — AI assistant (planned).**
 - **M9 — Desktop application (planned).**
@@ -403,6 +411,14 @@ locator, excerpt, window, tag ids, criterion id, as_of, evidence status,
 matching record references, and limitations. Grouping keys and any counts are
 caller-supplied or purely structural. A pattern is not a finding, a
 prediction, or a safety conclusion.
+
+### M6 design boundary
+
+An explanation may only restate stored provenance — claim source id,
+document ref, locator, excerpt, window, tag ids, criterion id, as_of,
+evidence status, matching record references, limitations, and M5 group keys
+and counts. It explains why a stored status occurred, never what will
+happen. It adds no engineering judgment, interpretation, or conclusion.
 
 M4 and M5 are complete; all later work (M6 through M10) remains unimplemented
 and unauthorized.
