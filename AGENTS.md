@@ -44,12 +44,14 @@ before making changes.
   example that uses only stored M4 fields and calls no detector. M5 is
   complete. Value-changing preprocessing, other file formats (for example
   Excel and Parquet), alarms, thresholds, graphical visualization, and all
-  capabilities from M6-B onward remain unimplemented. M6 is redefined as
+  capabilities from M6-C onward remain unimplemented. M6 is redefined as
   Provenance Explanations: deterministic, citation-style explanations of why
   a stored M4/M5 structural status occurred, built only from stored fields,
   not risk assessment or SHAP-style explainability. M6-A provides immutable
   provenance field, reference, and explanation records with structural
-  validation only; it does not build or render explanations.
+  validation only. M6-B adds deterministic, citation-style builders that
+  restate stored M4/M5 fields in a fixed order, with no detector calls or
+  re-evaluation; it does not render explanations.
 - End-to-end examples using clearly labeled synthetic data are in
   `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
   `examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`, and
@@ -146,10 +148,19 @@ before making changes.
   only.
 - `chemcore.provenance` (M6-A) may only hold structural records that restate
   stored M4/M5 fields: `ProvenanceField`, `ProvenanceReference`, and
-  `ProvenanceExplanation`. It must not build or render explanations, or add
-  SHAP, feature importance, model interpretation, risk score, severity,
-  alarm, prediction, advice, root cause, or safety conclusion. An explanation
-  explains why a stored status occurred, never what will happen.
+  `ProvenanceExplanation`. M6-B building of explanations from those stored
+  fields is implemented in `chemcore.provenance.build`. This subpackage must
+  not render explanations or add SHAP, feature importance, model
+  interpretation, risk score, severity, alarm, prediction, advice, root
+  cause, or safety conclusion. An explanation explains why a stored status
+  occurred, never what will happen.
+- `chemcore.provenance.build` (M6-B) may only restate stored M4/M5 fields in a
+  deterministic order into `ProvenanceReference` values and a
+  `ProvenanceExplanation`. It must not call a detector, use
+  `evaluate_until`, re-evaluate process records, mutate supplied records,
+  infer missing values, or add SHAP, feature importance, model interpretation,
+  risk score, severity, alarm, prediction, advice, root cause, or conclusion.
+  Structural notes describe absent optional fields only.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -188,7 +199,7 @@ before making changes.
 ## Dependencies
 
 - Runtime dependencies are still empty. M0, M1, M2, M3, all M4 slices, all
-  M5 slices, and M6-A use only the Python standard library.
+  M5 slices, M6-A, and M6-B use only the Python standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 
@@ -225,16 +236,16 @@ All tests and Ruff checks must pass before handing work back.
   M5-A (immutable evidence pattern models), M5-B (deterministic grouping and
   structural status tallies over stored M4 evidence fields), and M5-C
   (pattern text renderer and labeled synthetic example) slices implemented.
-  M6-A (immutable provenance explanation models) is authorized and
-  implemented. M6-B, M6-C, and all later milestones (M7 through M10) still
-  require explicit approval and are not authorized.
+  M6-A (immutable provenance explanation models) and M6-B (deterministic,
+  citation-style provenance builders) are authorized and implemented.
+  M6-C and all later milestones (M7 through M10) still require explicit
+  approval and are not authorized.
 - Documentation changes that define or refine the scope of future work are
   authorized, including M6 scope-definition documentation. They do **not**
-  authorize code: writing M6-B code, M6-C code, or code for any later
-  milestone still requires explicit user approval. M5 is not predictive ML;
-  it is deterministic structural evidence patterning using caller-supplied
-  grouping only.
+  authorize code: writing M6-C code or code for any later milestone still
+  requires explicit user approval. M5 is not predictive ML; it is deterministic
+  structural evidence patterning using caller-supplied grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the authorized M4,
-  M5, and M6-A slices is allowed.
+  M5, M6-A, and M6-B slices is allowed.
 - Report clearly what remains unimplemented.
