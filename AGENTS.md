@@ -44,7 +44,7 @@ before making changes.
   example that uses only stored M4 fields and calls no detector. M5 is
   complete. Value-changing preprocessing, other file formats (for example
   Excel and Parquet), alarms, thresholds, graphical visualization, and all
-  capabilities from M7-C onward remain unimplemented. M6 is Provenance
+  capabilities from M8 onward remain unimplemented. M6 is Provenance
   Explanations: deterministic, citation-style explanations of why a stored
   M4/M5 structural status occurred, built only from stored fields, not risk
   assessment or SHAP-style explainability. M6-A provides immutable provenance
@@ -57,7 +57,8 @@ before making changes.
   `chemcore.access` with structural validation only; it performs no lookup.
   M7-B adds deterministic headless read-only lookups, structural serialization,
   plain-text rendering, and a clearly labeled synthetic example; it calls no
-  detector and evaluates no process record.
+  detector and evaluates no process record. M7-C adds the optional GET-only
+  read-only HTTP adapter in `chemcore_api`, outside the core.
 - End-to-end examples using clearly labeled synthetic data are in
   `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
   `examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`,
@@ -195,6 +196,11 @@ before making changes.
   as structural field/value pairs. No new runtime dependency may be
   installed without explicit approval of the slice that needs it, and any
   such dependency must follow the same integrity rules as the core.
+- `chemcore_api` (M7-C) is the optional adapter outside the core: GET-only and
+  read-only, using only `chemcore.access` outputs over caller-supplied
+  in-memory artifacts. It must not add writes, persistence, authentication,
+  inference, score, threshold, alarm, severity, prediction, advice, root
+  cause, or conclusion, and must not mutate supplied artifacts.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -244,7 +250,8 @@ before making changes.
   api` extra for M7-C. The core `dependencies = []` must remain empty and no
   dependency may be installed until the M7-C implementation slice is explicitly
   approved and reviewed. Adapter tests require the `api` extra and are skipped
-  when it is absent.
+  when it is absent. M7-C is now implemented with the approved `api` extra;
+  core dependencies remain empty.
 
 ## Commands
 
@@ -284,15 +291,16 @@ All tests and Ruff checks must pass before handing work back.
   (provenance text renderer and labeled synthetic example) slices implemented.
   M7-A (immutable read-only evidence query and result models) and M7-B
   (deterministic headless access functions and structural serialization) are
-  authorized and implemented. The M7-C architecture decision is documentation
-  only and does not authorize code. M7-C and all later milestones (M8 through
-  M10) still require explicit approval and are not authorized.
+  authorized and implemented. M7-C (optional GET-only read-only HTTP adapter)
+  is authorized and implemented; M4, M5, M6, and M7 are complete. All later
+  milestones (M8 through M10) still require explicit approval and are not
+  authorized.
 - Documentation changes that define or refine the scope of future work are
   authorized, including M7 scope-definition documentation. They do **not**
-  authorize code: writing code for M7-C or any later milestone still
+  authorize code: writing code for any later milestone (M8 through M10) still
   requires explicit user approval. M5 is not predictive ML; it is deterministic
   structural evidence patterning using caller-supplied grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the authorized M4,
-  M5, M6, M7-A, and M7-B slices is allowed.
+  M5, M6, and M7 slices is allowed.
 - Report clearly what remains unimplemented.

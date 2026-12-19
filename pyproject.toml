@@ -28,6 +28,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
+api = ["fastapi>=0.100"]
 dev = [
     "pytest>=8.0",
     "ruff>=0.6",

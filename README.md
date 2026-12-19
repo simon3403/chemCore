@@ -40,8 +40,9 @@ deterministic plain-text rendering plus a clearly labeled synthetic example),
 and the **implemented M7-A read-only query and result records** (immutable
 `EvidenceQuery` and `AccessResult` records) and the **implemented M7-B
 deterministic headless read-only lookup, structural serialization, plain-text
-rendering, and clearly labeled synthetic example**. The `chemcore.data`
-package provides exactly:
+rendering, and clearly labeled synthetic example**, and the **implemented M7-C
+optional GET-only read-only HTTP adapter outside the core, using the `api`
+extra**. The `chemcore.data` package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -210,8 +211,12 @@ The `chemcore.access` package provides exactly (M7-A and M7-B implemented):
   stored query id, target, subject id, found state, and limitations, with a
   `none` marker for empty limitations. It displays stored values only.
 
-No HTTP adapter, API adapter, UI, database, authentication, write endpoints,
-or reports are implemented; the M7 example uses only stored fields.
+The `chemcore_api` sibling package provides exactly (M7-C implemented; optional
+`api` extra): an optional GET-only, read-only HTTP adapter outside the
+independent core. Its `GET /evidence/query` route captures caller-supplied
+in-memory artifacts and returns `chemcore.access` structural field/value pairs
+only. No persistence, database, authentication, UI, dashboard, write
+endpoints, or reports are implemented; the M7 example uses only stored fields.
 
 All other subpackages remain empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
@@ -270,27 +275,21 @@ Implemented:
 - The `chemcore.access` deterministic headless read-only lookup, structural
   serialization, plain-text rendering, and the clearly labeled synthetic M7
   example (M7-B implemented); no HTTP adapter, API adapter, UI, database,
-  authentication, or write endpoints.
+  authentication, or write endpoints in the core.
+- The `chemcore_api` optional GET-only read-only HTTP adapter outside the core,
+  using the `api` extra (M7-C implemented; M7 is complete). Core dependencies
+  remain empty; the adapter adds no persistence, authentication, UI, or write
+  endpoints.
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, headless views, detection contracts, range rules,
   detection reports, M4-A claim models, M4-B causal linking, M4-C evidence
   maps, M5-A pattern models, M5-B pattern grouping, M5-C pattern rendering,
   M6-A provenance models, M6-B provenance builders, M6-C provenance rendering,
-  M7-A access models, and M7-B access service.
+  M7-A access models, M7-B access service, and M7-C API adapter.
 
 Planned (not implemented):
 
-- M7 — Headless Read-only Evidence Access (M7-A and M7-B implemented; M7-C
-  planned): M7-A immutable read-only query and result records and M7-B
-  deterministic headless access functions and structural serialization are
-  implemented; M7-C (optional read-only HTTP adapter) remains planned and
-  requires separate approval.
-  Deterministic, caller-supplied selection and structural serialization of
-  stored M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
-  authentication, write endpoints, control actions, or new computation.
-  No inference, score, threshold, alarm, severity, prediction, advice,
-  root cause, or safety conclusion. No ML, NLP, LLM, RAG, or parsing.
 - M8: AI engineering assistant.
 - M9: Desktop application.
 - M10: Industrial integrations and validation.
@@ -320,7 +319,8 @@ development dependencies.
 
 Runtime dependencies are intentionally empty; the implemented M1, M2, M3, all
 M4 slices, all M5 slices, all M6 slices, M7-A, and M7-B use only the Python
-standard library.
+standard library. FastAPI is an optional `api` extra for the M7-C adapter
+only; core `dependencies = []` remains empty.
 
 ## Development
 
@@ -406,7 +406,9 @@ ChemCore/
 │       ├── assistant/       # Reserved for M8
 │       └── api/             # Legacy placeholder; M7-C adapter is in chemcore_api/
 │   └── chemcore_api/        # M7-C adapter (outside core)
-├── tests/                   # Foundation, M1-M6, M7-A, M7-B tests
+        ├── __init__.py
+        └── app.py
+├── tests/                   # Foundation, M1-M7 tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1, M2, M3, M4, M5, M6, and M7 example pipelines
 │   ├── m1_data_pipeline.py
@@ -495,11 +497,11 @@ before starting the next phase.
   No SHAP, feature importance, model interpretation, risk score, severity,
   alarm, prediction, root-cause claim, advice, or safety conclusion. No ML,
   NLP, LLM, RAG, parsing, or new dependencies.
-- **M7 — Headless Read-only Evidence Access (M7-A and M7-B implemented; M7-C
-  planned):** M7-A immutable read-only query and result records and M7-B
-  deterministic headless access functions and structural serialization are
-  implemented; M7-C (optional read-only HTTP adapter) remains planned and
-  requires separate approval.
+- **M7 — Headless Read-only Evidence Access (complete: M7-A, M7-B, and M7-C
+  implemented):** immutable read-only query and result records, deterministic
+  headless access functions and structural serialization, and the optional
+  GET-only read-only HTTP adapter are implemented; M7 is complete. M8 through
+  M10 remain planned.
   Deterministic, caller-supplied selection and structural serialization of
   stored M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
   authentication, write endpoints, control actions, or new computation.
@@ -569,8 +571,8 @@ React/TypeScript UI, dashboards, write endpoints, control actions, ML, LLM,
 inference, scores, thresholds, alarms, severity, predictions, advice, root
 cause, and safety conclusions. No new computation.
 
-M4, M5, and M6 are complete and M7-A and M7-B are implemented; M7-C and all
-later work (M8 through M10) remain unimplemented and unauthorized.
+M4, M5, M6, and M7 are complete; all later work (M8 through M10) remains
+unimplemented and unauthorized.
 
 ## License
 
