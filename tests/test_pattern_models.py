@@ -171,13 +171,14 @@ def test_validation_error_is_a_chemcore_error() -> None:
 
 
 def test_public_exports() -> None:
-    """The patterns package exports exactly the M5-A public names."""
+    """The patterns package exports the M5-A and M5-B public names."""
     assert set(patterns.__all__) == {
         "EvidencePattern",
         "GroupKey",
         "PatternCount",
         "PatternField",
         "PatternValidationError",
+        "build_status_pattern",
     }
     for name in patterns.__all__:
         assert hasattr(patterns, name)
