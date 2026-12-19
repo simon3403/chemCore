@@ -187,10 +187,14 @@ before making changes.
   dependency, inference, score, threshold, alarm, severity, prediction,
   advice, or conclusion. It must not mutate supplied queries or artifacts,
   normalize or infer identifiers, or invent values.
-- Any HTTP/API adapter must live outside the independent Python core. No new
-  runtime dependency may be installed without explicit approval of the slice
-  that needs it, and any such dependency must follow the same integrity rules
-  as the core.
+- Any HTTP/API adapter must live in the sibling package `chemcore_api`
+  outside the independent Python core; the reserved `src/chemcore/api/`
+  placeholder is legacy and stays untouched. It must be GET-only and
+  read-only over caller-supplied in-memory artifacts, and use only
+  `chemcore.access` outputs (`resolve_query` and `serialize_access_result`)
+  as structural field/value pairs. No new runtime dependency may be
+  installed without explicit approval of the slice that needs it, and any
+  such dependency must follow the same integrity rules as the core.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -236,6 +240,11 @@ before making changes.
   library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
+- FastAPI is permitted only as an optional `[project.optional-dependencies]
+  api` extra for M7-C. The core `dependencies = []` must remain empty and no
+  dependency may be installed until the M7-C implementation slice is explicitly
+  approved and reviewed. Adapter tests require the `api` extra and are skipped
+  when it is absent.
 
 ## Commands
 
@@ -275,8 +284,9 @@ All tests and Ruff checks must pass before handing work back.
   (provenance text renderer and labeled synthetic example) slices implemented.
   M7-A (immutable read-only evidence query and result models) and M7-B
   (deterministic headless access functions and structural serialization) are
-  authorized and implemented. M7-C and all later milestones (M8 through M10)
-  still require explicit approval and are not authorized.
+  authorized and implemented. The M7-C architecture decision is documentation
+  only and does not authorize code. M7-C and all later milestones (M8 through
+  M10) still require explicit approval and are not authorized.
 - Documentation changes that define or refine the scope of future work are
   authorized, including M7 scope-definition documentation. They do **not**
   authorize code: writing code for M7-C or any later milestone still

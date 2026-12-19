@@ -284,7 +284,8 @@ Planned (not implemented):
 - M7 — Headless Read-only Evidence Access (M7-A and M7-B implemented; M7-C
   planned): M7-A immutable read-only query and result records and M7-B
   deterministic headless access functions and structural serialization are
-  implemented; M7-C (optional HTTP adapter) remains planned.
+  implemented; M7-C (optional read-only HTTP adapter) remains planned and
+  requires separate approval.
   Deterministic, caller-supplied selection and structural serialization of
   stored M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
   authentication, write endpoints, control actions, or new computation.
@@ -351,7 +352,7 @@ sessions.
 ```text
 ChemCore/
 ├── src/
-│   └── chemcore/            # Independent, interface-agnostic core package
+│   ├── chemcore/            # Independent, interface-agnostic core package
 │       ├── __init__.py
 │       ├── core/            # Package metadata and base exceptions
 │       │   ├── __init__.py
@@ -403,7 +404,8 @@ ChemCore/
 │       ├── risk/            # Legacy placeholder; M6 is in provenance/
 │       ├── explainability/  # Legacy placeholder; M6 is in provenance/
 │       ├── assistant/       # Reserved for M8
-│       └── api/             # Reserved for M7
+│       └── api/             # Legacy placeholder; M7-C adapter is in chemcore_api/
+│   └── chemcore_api/        # M7-C adapter (outside core)
 ├── tests/                   # Foundation, M1-M6, M7-A, M7-B tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1, M2, M3, M4, M5, M6, and M7 example pipelines
@@ -496,7 +498,8 @@ before starting the next phase.
 - **M7 — Headless Read-only Evidence Access (M7-A and M7-B implemented; M7-C
   planned):** M7-A immutable read-only query and result records and M7-B
   deterministic headless access functions and structural serialization are
-  implemented; M7-C (optional HTTP adapter) remains planned.
+  implemented; M7-C (optional read-only HTTP adapter) remains planned and
+  requires separate approval.
   Deterministic, caller-supplied selection and structural serialization of
   stored M4/M5/M6 outputs only. No HTTP server, UI, dashboard, database,
   authentication, write endpoints, control actions, or new computation.
@@ -544,6 +547,27 @@ No new runtime dependency is added in this documentation step. A dependency
 such as FastAPI may only be introduced in an explicitly approved M7 slice
 that actually needs it, with an architecture review first, and must be
 declared with the same integrity rules as the core.
+
+### M7-C architecture decision
+
+An optional read-only HTTP adapter may be introduced only in an explicitly
+approved M7-C slice. It lives in a new sibling package `src/chemcore_api/`,
+outside the independent `chemcore` core package; the reserved
+`src/chemcore/api/` placeholder is legacy and stays untouched.
+
+FastAPI is permitted only as an optional `[project.optional-dependencies] api`
+extra. The core `dependencies = []` must remain empty. Nothing is installed in
+this step. Adapter tests require the `api` extra and are skipped when it is
+absent.
+
+Endpoints are GET-only and read-only, over caller-supplied in-memory artifacts,
+using the existing `chemcore.access.resolve_query` and
+`serialize_access_result`. Responses are structural field/value pairs only.
+
+Explicitly out of scope: persistence, PostgreSQL, authentication,
+React/TypeScript UI, dashboards, write endpoints, control actions, ML, LLM,
+inference, scores, thresholds, alarms, severity, predictions, advice, root
+cause, and safety conclusions. No new computation.
 
 M4, M5, and M6 are complete and M7-A and M7-B are implemented; M7-C and all
 later work (M8 through M10) remain unimplemented and unauthorized.
