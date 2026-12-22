@@ -331,6 +331,7 @@ def test_public_exports() -> None:
         "CitationValidationError",
         "compose_citation",
         "refuse_out_of_scope",
+        "render_citation_text",
     }
     for name in citation.__all__:
         assert hasattr(citation, name)

@@ -44,7 +44,7 @@ before making changes.
   example that uses only stored M4 fields and calls no detector. M5 is
   complete. Value-changing preprocessing, other file formats (for example
   Excel and Parquet), alarms, thresholds, graphical visualization, and all
-  capabilities from M8-C onward remain unimplemented. M6 is Provenance
+  capabilities from M9 onward remain unimplemented. M6 is Provenance
   Explanations: deterministic, citation-style explanations of why a stored
   M4/M5 structural status occurred, built only from stored fields, not risk
   assessment or SHAP-style explainability. M6-A provides immutable provenance
@@ -62,13 +62,17 @@ before making changes.
   immutable citation target, status, request, and response records in
   `chemcore.citation` with structural validation only; it performs no lookup.
   M8-B adds deterministic citation composition and structural refusals over
-  stored artifacts in `chemcore.citation.service`.
+  stored artifacts in `chemcore.citation.service`. M8-C adds a deterministic
+  plain-text citation renderer in `chemcore.citation.render` and a clearly
+  labeled synthetic example that uses only stored fields and calls no detector.
+  M8 is complete.
 - End-to-end examples using clearly labeled synthetic data are in
   `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
   `examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`,
   `examples/m5_evidence_patterns.py`,
-  `examples/m6_provenance_explanations.py`, and
-  `examples/m7_evidence_access.py`. They report structural facts only.
+  `examples/m6_provenance_explanations.py`,
+  `examples/m7_evidence_access.py`, and
+  `examples/m8_citation_responses.py`. They report structural facts only.
 
 ## Architecture
 
@@ -205,20 +209,27 @@ before making changes.
   in-memory artifacts. It must not add writes, persistence, authentication,
   inference, score, threshold, alarm, severity, prediction, advice, root
   cause, or conclusion, and must not mutate supplied artifacts.
-- `chemcore.citation` (M8-A) may only hold caller-supplied read-only citation
-  request and response records over stored artifact identifiers and structural
-  fields: `CitationTarget`, `CitationStatus`, `CitationRequest`, and
+- `chemcore.citation` (M8 complete) may only hold caller-supplied read-only
+  citation request and response records over stored artifact identifiers and
+  structural fields: `CitationTarget`, `CitationStatus`, `CitationRequest`, and
   `CitationResponse`. M8-B composition is implemented in
-  `chemcore.citation.service`. This subpackage must not add LLM, NLP, RAG,
+  `chemcore.citation.service`, and M8-C rendering in
+  `chemcore.citation.render`. This subpackage must not add LLM, NLP, RAG,
   corpus, embeddings, generated prose, interpretation, advice, score,
-  threshold, alarm, severity, prediction, conclusion, or rendering.
+  threshold, alarm, severity, prediction, or conclusion.
 - `chemcore.citation.service` (M8-B) may only perform exact, caller-supplied
   read-only citation lookups and structural refusals in a fixed order. It
   must not add LLM, RAG, corpus, embeddings, generated prose, interpretation,
   advice, score, threshold, alarm, severity, prediction, or conclusion, or any
-  rendering, detector call, re-evaluation, or new computation. It must not
-  mutate supplied requests or artifacts, normalize or infer identifiers, or
-  invent values.
+  detector call, re-evaluation, or new computation. It must not mutate
+  supplied requests or artifacts, normalize or infer identifiers, or invent
+  values.
+- `chemcore.citation.render` (M8-C) may only display stored citation response
+  fields in deterministic plain text: the request id, target, subject id,
+  status, references, and limitations, with `none` markers for empty sections.
+  It must not add interpretation, generated prose, score, severity, alarm,
+  prediction, advice, or conclusion, and must not sort, aggregate further,
+  invent values, or change stored data. Newline flattening is display only.
 - Target **Python 3.13** and support **Windows 11**.
 
 ## Scientific integrity (mandatory)
@@ -263,8 +274,8 @@ before making changes.
 ## Dependencies
 
 - Runtime dependencies are still empty. M0, M1, M2, M3, all M4 slices, all
-  M5 slices, all M6 slices, M7-A, M7-B, M8-A, and M8-B use only the Python
-  standard library.
+  M5 slices, all M6 slices, M7-A, M7-B, M8-A, M8-B, and M8-C use only the
+  Python standard library.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 - FastAPI is permitted only as an optional `[project.optional-dependencies]
@@ -319,15 +330,16 @@ All tests and Ruff checks must pass before handing work back.
   is authorized and implemented; M4, M5, M6, and M7 are complete. M8-A
   (immutable bounded citation request and response models) and M8-B
   (deterministic citation composition and structural refusals) are authorized
-  and implemented. M8-C and all later milestones (M9 through M10) still
-  require explicit approval and are not authorized.
+  and implemented. M8-C (deterministic citation text renderer and labeled
+  synthetic example) is authorized and implemented; M4 through M8 are complete.
+  M9 and M10 still require explicit approval and are not authorized.
 - Documentation changes that define or refine the scope of future work are
   authorized, including M7 and M8 scope-definition documentation. They do
-  **not** authorize code: writing code for M8-C or any later milestone
+  **not** authorize code: writing code for M9 or any later milestone
   still requires explicit user approval. M5 is not predictive ML; it is
   deterministic structural evidence patterning using caller-supplied grouping
   only.
 - Implement only the phase currently requested; leave reserved subpackages
-  empty until their phase is authorized. No code beyond the authorized M4,
-  M5, M6, M7, M8-A, and M8-B slices is allowed.
+  empty until their phase is authorized. No code beyond the authorized M4
+  through M8 slices is allowed.
 - Report clearly what remains unimplemented.

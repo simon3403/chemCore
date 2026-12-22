@@ -42,10 +42,12 @@ and the **implemented M7-A read-only query and result records** (immutable
 deterministic headless read-only lookup, structural serialization, plain-text
 rendering, and clearly labeled synthetic example**, and the **implemented M7-C
 optional GET-only read-only HTTP adapter outside the core, using the `api`
-extra**, and the **implemented M8-A immutable citation target, status,
-request, and response records**, and the **implemented M8-B deterministic
-citation composition and structural refusals over stored artifacts only**. The
-`chemcore.data` package provides exactly:
+extra**, the **implemented M8-A immutable citation target, status, request,
+and response records**, the **implemented M8-B deterministic citation
+composition and structural refusals over stored artifacts only**, and the
+**implemented M8-C deterministic citation text renderer and clearly labeled
+synthetic example (M8 is complete)**. The `chemcore.data` package provides
+exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -221,7 +223,7 @@ in-memory artifacts and returns `chemcore.access` structural field/value pairs
 only. No persistence, database, authentication, UI, dashboard, write
 endpoints, or reports are implemented; the M7 example uses only stored fields.
 
-The `chemcore.citation` package provides exactly (M8-A and M8-B implemented):
+The `chemcore.citation` package provides exactly (M8 complete):
 
 - `CitationTarget`: `EVIDENCE_MAP`, `EVIDENCE_PATTERN`,
   `PROVENANCE_EXPLANATION`, `EVIDENCE_QUERY`, and `ACCESS_RESULT` — names of
@@ -243,8 +245,13 @@ The `chemcore.citation` package provides exactly (M8-A and M8-B implemented):
   duplicates are rejected structurally and no artifact is mutated.
 - `refuse_out_of_scope`: an explicit structural refusal with empty references
   and no lookup or judgment.
+- `render_citation_text`: a deterministic plain-text display of the stored
+  request id, target, subject id, status, references, and limitations, with
+  `none` markers for empty sections. It displays stored values only.
 
-No rendering, examples, or reports are implemented.
+M8 is complete. The M8-C renderer displays stored citation response fields
+only, and the labeled synthetic M8 example uses stored M4/M5/M6/M7 artifacts
+and calls no detector.
 
 All other subpackages remain empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
@@ -258,10 +265,12 @@ End-to-end examples with clearly labeled synthetic data are in
 `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
 `examples/m3_detection_pipeline.py`, `examples/m4_evidence_alignment.py`,
 `examples/m5_evidence_patterns.py`,
-`examples/m6_provenance_explanations.py`, and
-`examples/m7_evidence_access.py`. The M5 and M6 examples use only stored
+`examples/m6_provenance_explanations.py`,
+`examples/m7_evidence_access.py`, and
+`examples/m8_citation_responses.py`. The M5 and M6 examples use only stored
 M4/M5 fields and call no detector; the M7 example resolves read-only queries
-over stored artifacts only.
+over stored artifacts only; the M8 example composes bounded citations over
+stored artifacts and prints their stored fields only.
 
 Implemented:
 
@@ -311,8 +320,12 @@ Implemented:
 - The `chemcore.citation` immutable citation target, status, request, and
   response records described above (M8-A implemented).
 - The `chemcore.citation` deterministic citation composition and structural
-  refusals over stored artifacts only (M8-B implemented); no rendering,
-  examples, generated prose, or new computation.
+  refusals over stored artifacts only (M8-B implemented); no generated prose
+  or new computation.
+- The `chemcore.citation` deterministic plain-text citation response renderer
+  and the clearly labeled synthetic M8 example (M8-C implemented; M8 is
+  complete). The renderer displays stored response fields only and the example
+  calls no detector and evaluates no process record.
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, headless views, detection contracts, range rules,
@@ -320,20 +333,10 @@ Implemented:
   maps, M5-A pattern models, M5-B pattern grouping, M5-C pattern rendering,
   M6-A provenance models, M6-B provenance builders, M6-C provenance rendering,
   M7-A access models, M7-B access service, M7-C API adapter, M8-A citation
-  models, and M8-B citation composition.
+  models, M8-B citation composition, and M8-C citation rendering.
 
 Planned (not implemented):
 
-- M8 — Bounded Evidence Citation Responses (M8-A and M8-B implemented; M8-C
-  planned): M8-A immutable citation target/status/request/response models and
-  M8-B deterministic citation composition and structural refusals are
-  implemented; rendering and the labeled synthetic example remain planned.
-  Immutable, caller-supplied citation requests and deterministic
-  responses that point only to stored M4/M5/M6/M7 artifacts by exact
-  identifier, with an explicit structural refusal when no stored evidence
-  matches. No generated prose, document corpus, LLM, NLP, RAG, embeddings,
-  vector store, operating advice, root-cause claim, risk score, severity,
-  alarm, prediction, or safety conclusion. No new dependency.
 - M9: Desktop application.
 - M10: Industrial integrations and validation.
 
@@ -361,9 +364,9 @@ Tsinghua mirror currently reports no available versions of the build and
 development dependencies.
 
 Runtime dependencies are intentionally empty; the implemented M1, M2, M3, all
-M4 slices, all M5 slices, all M6 slices, M7-A, and M7-B use only the Python
-standard library. FastAPI is an optional `api` extra for the M7-C adapter
-only; core `dependencies = []` remains empty.
+M4 slices, all M5 slices, all M6 slices, M7-A, M7-B, and all M8 slices use only
+the Python standard library. FastAPI is an optional `api` extra for the M7-C
+adapter only; core `dependencies = []` remains empty.
 
 ## Development
 
@@ -443,10 +446,11 @@ ChemCore/
 │       │   ├── exceptions.py
 │       │   ├── models.py
 │       │   └── service.py
-│       ├── citation/        # M8-A citation request and response models
+│       ├── citation/        # M8 complete: models, composition, rendering
 │       │   ├── __init__.py
 │       │   ├── exceptions.py
 │       │   ├── models.py
+│       │   ├── render.py
 │       │   └── service.py
 │       ├── prediction/      # Legacy placeholder; M5 is implemented in patterns/
 │       ├── risk/            # Legacy placeholder; M6 is in provenance/
@@ -456,16 +460,17 @@ ChemCore/
 │   └── chemcore_api/        # M7-C adapter (outside core)
 │       ├── __init__.py
 │       └── app.py
-├── tests/                   # Foundation, M1-M7, M8-A, M8-B tests
+├── tests/                   # Foundation, M1-M7, M8-A, M8-B, M8-C tests
 ├── docs/                    # Documentation (planned)
-├── examples/                # M1, M2, M3, M4, M5, M6, and M7 example pipelines
+├── examples/                # M1, M2, M3, M4, M5, M6, M7, and M8 examples
 │   ├── m1_data_pipeline.py
 │   ├── m2_monitoring_pipeline.py
 │   ├── m3_detection_pipeline.py
 │   ├── m4_evidence_alignment.py
 │   ├── m5_evidence_patterns.py
 │   ├── m6_provenance_explanations.py
-│   └── m7_evidence_access.py
+│   ├── m7_evidence_access.py
+│   └── m8_citation_responses.py
 ├── pyproject.toml
 ├── README.md
 ├── LICENSE
@@ -555,18 +560,19 @@ before starting the next phase.
 - **M7 — Headless Read-only Evidence Access (complete: M7-A, M7-B, and M7-C
   implemented):** immutable read-only query and result records, deterministic
   headless access functions and structural serialization, and the optional
-  GET-only read-only HTTP adapter are implemented; M7 is complete. M8 through
+  GET-only read-only HTTP adapter are implemented; M7 is complete. M9 and
   M10 remain planned.
   Deterministic, caller-supplied selection and structural serialization of
   stored M4/M5/M6 outputs only. No UI, dashboard, database,
   authentication, write endpoints, control actions, or new computation.
   No inference, score, threshold, alarm, severity, prediction, advice,
   root cause, or safety conclusion. No ML, NLP, LLM, RAG, or parsing.
-- **M8 — Bounded Evidence Citation Responses (M8-A and M8-B implemented; M8-C
-  planned):** M8-A immutable citation target/status/request/response models
-  and M8-B deterministic citation composition and structural refusals are
-  implemented; rendering and the labeled synthetic example remain planned.
-  Immutable, caller-supplied citation requests and deterministic
+- **M8 — Bounded Evidence Citation Responses (complete: M8-A, M8-B, and
+  M8-C implemented):** M8-A immutable citation target/status/request/response
+  models, M8-B deterministic citation composition and structural refusals,
+  M8-C deterministic plain-text citation rendering, and a labeled
+  synthetic example are implemented; M8 is complete. M9 and M10 remain
+  planned. Immutable, caller-supplied citation requests and deterministic
   responses that point only to stored M4/M5/M6/M7 artifacts by exact
   identifier, with an explicit structural refusal when no stored evidence
   matches. No generated prose, document corpus, LLM, NLP, RAG, embeddings,
@@ -642,8 +648,8 @@ structural fields; it never answers an engineering question, interprets
 evidence, or suggests an action. Caller-supplied requests are read-only and
 add no computation.
 
-M4, M5, M6, and M7 are complete and M8-A and M8-B are implemented; M8-C and
-all later work (M9 through M10) remain unimplemented and unauthorized.
+M4, M5, M6, M7, and M8 are complete; all later work (M9 through M10) remains
+unimplemented and unauthorized.
 
 ## License
 
