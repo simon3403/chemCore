@@ -171,12 +171,16 @@ def test_invalid_limitations_tuple_rejected() -> None:
 
 
 def test_public_exports() -> None:
-    """The sibling package exports exactly the M10-A public names."""
+    """The sibling package exports exactly the M10-A and M10-B public names."""
     assert set(chemcore_integrations.__all__) == {
         "AccessMode",
         "ConnectorContract",
+        "DataKind",
+        "DataProvenance",
         "IntegrationValidationError",
         "NodeMapping",
+        "ReviewState",
+        "ValidationProtocolRecord",
     }
     for name in chemcore_integrations.__all__:
         assert hasattr(chemcore_integrations, name)
@@ -236,6 +240,7 @@ def test_package_imports_no_network_protocol_qt_or_fastapi_module() -> None:
     assert roots <= {
         "__future__",
         "dataclasses",
+        "datetime",
         "enum",
         "chemcore",
         "chemcore_integrations",
