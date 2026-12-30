@@ -253,6 +253,29 @@ M8 is complete. The M8-C renderer displays stored citation response fields
 only, and the labeled synthetic M8 example uses stored M4/M5/M6/M7 artifacts
 and calls no detector.
 
+M9-A is implemented as a Qt-free, headless, read-only viewer service in the
+`chemcore_desktop` sibling package outside the core, over stored
+M4/M5/M6/M7/M8 artifacts using existing renderers only. It adds no UI and no
+dependency. The `chemcore_desktop` package provides exactly:
+
+- `ViewerTarget`: `EVIDENCE_MAP`, `EVIDENCE_PATTERN`,
+  `PROVENANCE_EXPLANATION`, `ACCESS_RESULT`, and `CITATION_RESPONSE` — names
+  of stored artifact types a caller may display, with no inference or safety
+  label.
+- `ViewerSelection` and `ViewerPanel`: immutable, validated structural
+  records; panel `lines` are existing renderer output split on newlines for
+  display only.
+- `build_viewer_panel`: deterministic selection of only the artifact tuple
+  named by the selection, by exact identifier, with the matching existing
+  renderer text split into lines; duplicate ids are rejected structurally. No
+  lookup service, builder, detector, re-evaluation, or Qt interaction.
+- `render_viewer_text`: deterministic plain-text display of the stored
+  selection id, target, subject id, found state, lines, and limitations, with
+  `none` markers for empty sections. It displays stored values only.
+
+Core dependencies remain empty and no `desktop` extra was added; the optional
+PySide6 view (M9-B) remains planned and requires separate approval.
+
 All other subpackages remain empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
 thresholds, operating limits, alarm states, anomaly scores, abnormal/normal
@@ -326,6 +349,11 @@ Implemented:
   and the clearly labeled synthetic M8 example (M8-C implemented; M8 is
   complete). The renderer displays stored response fields only and the example
   calls no detector and evaluates no process record.
+- The `chemcore_desktop` M9-A Qt-free, headless, read-only viewer service
+  outside the core: immutable viewer target, selection, and panel records,
+  exact-identifier selection over stored M4/M5/M6/M7/M8 artifacts using
+  existing renderers only, and a deterministic plain-text panel renderer
+  (M9-A implemented). No UI, no dependency, and no new computation.
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, headless views, detection contracts, range rules,
@@ -333,13 +361,15 @@ Implemented:
   maps, M5-A pattern models, M5-B pattern grouping, M5-C pattern rendering,
   M6-A provenance models, M6-B provenance builders, M6-C provenance rendering,
   M7-A access models, M7-B access service, M7-C API adapter, M8-A citation
-  models, M8-B citation composition, and M8-C citation rendering.
+  models, M8-B citation composition, M8-C citation rendering, and M9-A viewer
+  service.
 
 Planned (not implemented):
 
-- M9 — Read-only Evidence Viewer (planned): a headless Qt-free service
-  layer plus an optional PySide6 view over stored M4/M5/M6/M7/M8
-  artifacts, outside the independent core. Displays stored fields only;
+- M9 — Read-only Evidence Viewer: M9-A (headless Qt-free service layer over
+  stored M4/M5/M6/M7/M8 artifacts, outside the independent core, using
+  existing renderers only) is implemented; the optional PySide6 view (M9-B)
+  remains planned and requires separate approval. Displays stored fields only;
   no new computation, interpretation, engineering judgment, or advice.
   No persistence, database, authentication, web UI, control actions,
   alarms, thresholds, scores, severity, predictions, or safety
@@ -372,7 +402,9 @@ development dependencies.
 Runtime dependencies are intentionally empty; the implemented M1, M2, M3, all
 M4 slices, all M5 slices, all M6 slices, M7-A, M7-B, and all M8 slices use only
 the Python standard library. FastAPI is an optional `api` extra for the M7-C
-adapter only; core `dependencies = []` remains empty.
+adapter only; core `dependencies = []` remains empty. The M9-A viewer service
+uses only the standard library and existing `chemcore` modules; no `desktop`
+extra was added.
 
 ## Development
 
@@ -463,11 +495,15 @@ ChemCore/
 │       ├── explainability/  # Legacy placeholder; M6 is in provenance/
 │       ├── assistant/       # Legacy placeholder; M8 uses bounded citation responses
 │       └── api/             # Legacy placeholder; M7-C adapter is in chemcore_api/
-│   ├── chemcore_desktop/  # M9 viewer (outside core, planned)
+│   ├── chemcore_desktop/    # M9-A viewer service (outside core)
+│   │   ├── __init__.py
+│   │   ├── exceptions.py
+│   │   ├── models.py
+│   │   └── service.py
 │   └── chemcore_api/        # M7-C adapter (outside core)
 │       ├── __init__.py
 │       └── app.py
-├── tests/                   # Foundation, M1-M7, M8-A, M8-B, M8-C tests
+├── tests/                   # Foundation, M1-M7, M8-A, M8-B, M8-C, M9-A tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1, M2, M3, M4, M5, M6, M7, and M8 examples
 │   ├── m1_data_pipeline.py
@@ -590,13 +626,14 @@ before starting the next phase.
   matches. No generated prose, document corpus, LLM, NLP, RAG, embeddings,
   vector store, operating advice, root-cause claim, risk score, severity,
   alarm, prediction, or safety conclusion. No new dependency.
-- **M9 — Read-only Evidence Viewer (planned):** a headless Qt-free service
-  layer plus an optional PySide6 view over stored M4/M5/M6/M7/M8 artifacts,
-  outside the independent core. Displays stored fields only; no new
-  computation, interpretation, engineering judgment, or advice. No
-  persistence, database, authentication, web UI, control actions, alarms,
-  thresholds, scores, severity, predictions, or safety conclusions. No ML,
-  NLP, LLM, RAG, or parsing.
+- **M9 — Read-only Evidence Viewer (M9-A implemented; M9-B planned):** M9-A
+  provides a headless Qt-free service layer over stored M4/M5/M6/M7/M8
+  artifacts, outside the independent core, using existing renderers only; the
+  optional PySide6 view (M9-B) remains planned and requires separate approval.
+  Displays stored fields only; no new computation, interpretation,
+  engineering judgment, or advice. No persistence, database, authentication,
+  web UI, control actions, alarms, thresholds, scores, severity, predictions,
+  or safety conclusions. No ML, NLP, LLM, RAG, or parsing.
 - **M10 — Integrations and validation (planned).**
 
 ### M4 design boundary
@@ -638,6 +675,27 @@ such as FastAPI may only be introduced in an explicitly approved M7 slice
 that actually needs it, with an architecture review first, and must be
 declared with the same integrity rules as the core.
 
+### M7-C architecture decision
+
+An optional read-only HTTP adapter may be introduced only in an explicitly
+approved M7-C slice. It lives in a new sibling package `src/chemcore_api/`,
+outside the independent `chemcore` core package; the reserved
+`src/chemcore/api/` placeholder is legacy and stays untouched.
+
+FastAPI is permitted only as an optional `[project.optional-dependencies] api`
+extra. The core `dependencies = []` must remain empty. Nothing is installed in
+this step. Adapter tests require the `api` extra and are skipped when it is
+absent.
+
+Endpoints are GET-only and read-only, over caller-supplied in-memory artifacts,
+using the existing `chemcore.access.resolve_query` and
+`serialize_access_result`. Responses are structural field/value pairs only.
+
+Explicitly out of scope: persistence, PostgreSQL, authentication,
+React/TypeScript UI, dashboards, write endpoints, control actions, ML, LLM,
+inference, scores, thresholds, alarms, severity, predictions, advice, root
+cause, and safety conclusions. No new computation.
+
 ### M9 architecture decision
 
 M9 is redefined from a desktop application to a **Read-only Evidence Viewer**.
@@ -666,27 +724,6 @@ actions, setpoints, alarms, thresholds, scores, severity, predictions, advice,
 root cause, interpretation, and safety conclusions. No ML, NLP, LLM, RAG, or
 parsing.
 
-### M7-C architecture decision
-
-An optional read-only HTTP adapter may be introduced only in an explicitly
-approved M7-C slice. It lives in a new sibling package `src/chemcore_api/`,
-outside the independent `chemcore` core package; the reserved
-`src/chemcore/api/` placeholder is legacy and stays untouched.
-
-FastAPI is permitted only as an optional `[project.optional-dependencies] api`
-extra. The core `dependencies = []` must remain empty. Nothing is installed in
-this step. Adapter tests require the `api` extra and are skipped when it is
-absent.
-
-Endpoints are GET-only and read-only, over caller-supplied in-memory artifacts,
-using the existing `chemcore.access.resolve_query` and
-`serialize_access_result`. Responses are structural field/value pairs only.
-
-Explicitly out of scope: persistence, PostgreSQL, authentication,
-React/TypeScript UI, dashboards, write endpoints, control actions, ML, LLM,
-inference, scores, thresholds, alarms, severity, predictions, advice, root
-cause, and safety conclusions. No new computation.
-
 ### M8 design boundary
 
 A citation response may only restate stored artifact identifiers and
@@ -694,14 +731,14 @@ structural fields; it never answers an engineering question, interprets
 evidence, or suggests an action. Caller-supplied requests are read-only and
 add no computation.
 
-M4, M5, M6, M7, and M8 are complete; all later work (M9 through M10) remains
-unimplemented and unauthorized.
-
 ### M9 design boundary
 
 Every displayed value must be a stored field from an existing artifact or
 renderer; the viewer explains nothing, infers nothing, and never answers what
 will happen. It is a read-only window, not an HMI.
+
+M4, M5, M6, M7, and M8 are complete; M9-A is implemented, and M9-B and M10
+remain unimplemented and unauthorized.
 
 ## License
 

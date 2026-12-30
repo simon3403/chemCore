@@ -44,7 +44,7 @@ before making changes.
   example that uses only stored M4 fields and calls no detector. M5 is
   complete. Value-changing preprocessing, other file formats (for example
   Excel and Parquet), alarms, thresholds, graphical visualization, and all
-  capabilities from M9 onward remain unimplemented. M6 is Provenance
+  capabilities from M9-B onward remain unimplemented. M6 is Provenance
   Explanations: deterministic, citation-style explanations of why a stored
   M4/M5 structural status occurred, built only from stored fields, not risk
   assessment or SHAP-style explainability. M6-A provides immutable provenance
@@ -215,6 +215,12 @@ before making changes.
   database, authentication, control actions, interpretation, score,
   threshold, alarm, severity, prediction, advice, or conclusion. Qt widgets
   are a view over that service only and add no computation.
+- `chemcore_desktop.service` (M9-A) may only select stored M4/M5/M6/M7/M8
+  artifacts by exact identifier and split existing renderer text into lines.
+  It must add no Qt import, UI, dependency, detector, builder, re-evaluation,
+  inference, score, threshold, alarm, severity, prediction, advice, or
+  conclusion, and must not mutate supplied selections or artifacts. It is a
+  read-only window over stored fields, not an HMI.
 - `chemcore.citation` (M8 complete) may only hold caller-supplied read-only
   citation request and response records over stored artifact identifiers and
   structural fields: `CitationTarget`, `CitationStatus`, `CitationRequest`, and
@@ -346,16 +352,18 @@ All tests and Ruff checks must pass before handing work back.
   (deterministic citation composition and structural refusals) are authorized
   and implemented. M8-C (deterministic citation text renderer and labeled
   synthetic example) is authorized and implemented; M4 through M8 are complete.
-  M9 scope-definition documentation is authorized; M9 code and M10 remain
-  unauthorized and still require explicit approval.
+  M9-A (Qt-free, headless, read-only viewer service) is authorized and
+  implemented; M9-B (optional PySide6 view) and M10 still require explicit
+  approval.
 - Documentation changes that define or refine the scope of future work are
   authorized, including M7, M8, and M9 scope-definition documentation. They do
-  **not** authorize code: writing code for M9 or any later milestone
+  **not** authorize code: writing code for M9-B or any later milestone
   still requires explicit user approval. M9 is redefined as a Read-only
-  Evidence Viewer; M10 remains unimplemented and unauthorized. M5 is not
-  predictive ML; it is deterministic structural evidence patterning using
-  caller-supplied grouping only.
+  Evidence Viewer; M9-A is implemented, and M9-B (optional PySide6 view) and
+  M10 remain unimplemented and unauthorized. M5 is not predictive ML; it is
+  deterministic structural evidence patterning using caller-supplied grouping
+  only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the authorized M4
-  through M8 slices is allowed.
+  through M8 and M9-A slices is allowed.
 - Report clearly what remains unimplemented.
