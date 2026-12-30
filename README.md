@@ -337,7 +337,13 @@ Implemented:
 
 Planned (not implemented):
 
-- M9: Desktop application.
+- M9 — Read-only Evidence Viewer (planned): a headless Qt-free service
+  layer plus an optional PySide6 view over stored M4/M5/M6/M7/M8
+  artifacts, outside the independent core. Displays stored fields only;
+  no new computation, interpretation, engineering judgment, or advice.
+  No persistence, database, authentication, web UI, control actions,
+  alarms, thresholds, scores, severity, predictions, or safety
+  conclusions. No ML, NLP, LLM, RAG, or parsing.
 - M10: Industrial integrations and validation.
 
 Synthetic data, if introduced later, will be clearly labelled and will never
@@ -457,6 +463,7 @@ ChemCore/
 │       ├── explainability/  # Legacy placeholder; M6 is in provenance/
 │       ├── assistant/       # Legacy placeholder; M8 uses bounded citation responses
 │       └── api/             # Legacy placeholder; M7-C adapter is in chemcore_api/
+│   ├── chemcore_desktop/  # M9 viewer (outside core, planned)
 │   └── chemcore_api/        # M7-C adapter (outside core)
 │       ├── __init__.py
 │       └── app.py
@@ -508,6 +515,11 @@ citation-only responses over its own stored artifacts, not a chatbot.
 
 Many prior projects train ML models for fault detection or prediction; ChemCore
 M5 deliberately does not train a model to predict accidents.
+
+PySide6 desktop viewers and "GUI as a view over headless services" are
+established patterns; a prior-art check did not reveal an exact counterpart for
+a read-only chemical-process-safety evidence-dossier viewer. ChemCore makes no
+first, novel, or unique claim here.
 
 ChemCore is not the first, novel, or unique project here. Its distinction is a
 **transparent, caller-controlled, causal evidence-mapping core**: it maps
@@ -578,7 +590,13 @@ before starting the next phase.
   matches. No generated prose, document corpus, LLM, NLP, RAG, embeddings,
   vector store, operating advice, root-cause claim, risk score, severity,
   alarm, prediction, or safety conclusion. No new dependency.
-- **M9 — Desktop application (planned).**
+- **M9 — Read-only Evidence Viewer (planned):** a headless Qt-free service
+  layer plus an optional PySide6 view over stored M4/M5/M6/M7/M8 artifacts,
+  outside the independent core. Displays stored fields only; no new
+  computation, interpretation, engineering judgment, or advice. No
+  persistence, database, authentication, web UI, control actions, alarms,
+  thresholds, scores, severity, predictions, or safety conclusions. No ML,
+  NLP, LLM, RAG, or parsing.
 - **M10 — Integrations and validation (planned).**
 
 ### M4 design boundary
@@ -620,6 +638,34 @@ such as FastAPI may only be introduced in an explicitly approved M7 slice
 that actually needs it, with an architecture review first, and must be
 declared with the same integrity rules as the core.
 
+### M9 architecture decision
+
+M9 is redefined from a desktop application to a **Read-only Evidence Viewer**.
+The viewer lives in a new sibling package `src/chemcore_desktop/`, outside the
+independent `chemcore` core package, following the `chemcore_api` precedent; no
+core subpackage is modified.
+
+The sibling package has a Qt-free, headless service layer that only selects and
+presents stored M4/M5/M6/M7/M8 artifacts using existing renderers and
+`chemcore.access` / `chemcore.citation` outputs. Qt widgets are a view over that
+service only and add no computation. The Qt-free service layer is testable
+without a display.
+
+PySide6 is permitted only as an optional `[project.optional-dependencies]
+desktop` extra. The core `dependencies = []` must remain empty. Nothing is
+installed or declared in this documentation step; `pyproject.toml` stays
+unchanged. Viewer tests require the `desktop` extra and are skipped when it is
+absent. No dependency is installed by this documentation change; an M9
+implementation slice still requires explicit approval and review before any
+dependency is installed.
+
+Explicitly out of scope: persistence, PostgreSQL, authentication,
+React/TypeScript web UI, dashboard-first development, live plant or historian
+connectors (M10), write endpoints, file exports in the first slice, control
+actions, setpoints, alarms, thresholds, scores, severity, predictions, advice,
+root cause, interpretation, and safety conclusions. No ML, NLP, LLM, RAG, or
+parsing.
+
 ### M7-C architecture decision
 
 An optional read-only HTTP adapter may be introduced only in an explicitly
@@ -650,6 +696,12 @@ add no computation.
 
 M4, M5, M6, M7, and M8 are complete; all later work (M9 through M10) remains
 unimplemented and unauthorized.
+
+### M9 design boundary
+
+Every displayed value must be a stored field from an existing artifact or
+renderer; the viewer explains nothing, infers nothing, and never answers what
+will happen. It is a read-only window, not an HMI.
 
 ## License
 

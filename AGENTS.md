@@ -209,6 +209,12 @@ before making changes.
   in-memory artifacts. It must not add writes, persistence, authentication,
   inference, score, threshold, alarm, severity, prediction, advice, root
   cause, or conclusion, and must not mutate supplied artifacts.
+- Any desktop viewer must live in the sibling package `chemcore_desktop`
+  outside the core, be read-only and view-only, and use a Qt-free service
+  layer. It displays stored fields only and must add no writes, persistence,
+  database, authentication, control actions, interpretation, score,
+  threshold, alarm, severity, prediction, advice, or conclusion. Qt widgets
+  are a view over that service only and add no computation.
 - `chemcore.citation` (M8 complete) may only hold caller-supplied read-only
   citation request and response records over stored artifact identifiers and
   structural fields: `CitationTarget`, `CitationStatus`, `CitationRequest`, and
@@ -284,6 +290,14 @@ before making changes.
   approved and reviewed. Adapter tests require the `api` extra and are skipped
   when it is absent. M7-C is now implemented with the approved `api` extra;
   core dependencies remain empty.
+- PySide6 is permitted only as an optional `[project.optional-dependencies]
+  desktop` extra for M9; the `desktop` extra is permitted for M9 only. The
+  core `dependencies = []` must remain empty and no dependency may be
+  installed until an M9 implementation slice is explicitly approved and
+  reviewed. Viewer tests require the `desktop` extra and are skipped when it
+  is absent; the Qt-free service layer is testable without a display. No
+  dependency is installed or declared by this documentation change;
+  `pyproject.toml` stays unchanged.
 - No LLM, NLP, RAG, embedding, vector store, or document corpus may be
   introduced without explicit approval of the slice that needs it. The core
   `dependencies = []` must remain empty.
@@ -332,13 +346,15 @@ All tests and Ruff checks must pass before handing work back.
   (deterministic citation composition and structural refusals) are authorized
   and implemented. M8-C (deterministic citation text renderer and labeled
   synthetic example) is authorized and implemented; M4 through M8 are complete.
-  M9 and M10 still require explicit approval and are not authorized.
+  M9 scope-definition documentation is authorized; M9 code and M10 remain
+  unauthorized and still require explicit approval.
 - Documentation changes that define or refine the scope of future work are
-  authorized, including M7 and M8 scope-definition documentation. They do
+  authorized, including M7, M8, and M9 scope-definition documentation. They do
   **not** authorize code: writing code for M9 or any later milestone
-  still requires explicit user approval. M5 is not predictive ML; it is
-  deterministic structural evidence patterning using caller-supplied grouping
-  only.
+  still requires explicit user approval. M9 is redefined as a Read-only
+  Evidence Viewer; M10 remains unimplemented and unauthorized. M5 is not
+  predictive ML; it is deterministic structural evidence patterning using
+  caller-supplied grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the authorized M4
   through M8 slices is allowed.
