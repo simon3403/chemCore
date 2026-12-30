@@ -44,7 +44,7 @@ before making changes.
   example that uses only stored M4 fields and calls no detector. M5 is
   complete. Value-changing preprocessing, other file formats (for example
   Excel and Parquet), alarms, thresholds, graphical visualization, and all
-  capabilities from M10 onward remain unimplemented. M6 is Provenance
+  M10 capabilities (the final milestone) remain unimplemented. M6 is Provenance
   Explanations: deterministic, citation-style explanations of why a stored
   M4/M5 structural status occurred, built only from stored fields, not risk
   assessment or SHAP-style explainability. M6-A provides immutable provenance
@@ -228,6 +228,18 @@ before making changes.
   severity, prediction, advice, or conclusion; no buttons, menus, dialogs,
   timers, file dialogs, network calls, settings, event loop, or visible
   window; and must not mutate supplied panels or stored artifacts.
+- Any industrial connector must live in a new sibling package
+  `src/chemcore_integrations/`, outside the independent `chemcore` core and
+  following the `chemcore_api` and `chemcore_desktop` precedents; no core
+  subpackage may be modified for it. It must be read-only at both code and
+  network/firewall level: no write service, method call, setpoint, command,
+  control action, or write endpoint. It may only convert caller-supplied samples
+  into existing M1 `ProcessValue` records (timezone-aware timestamps,
+  `QualityFlag` mapping, and caller-supplied tag and unit mapping) and hand them
+  to the existing deterministic M2-M8 chain. It must add no new computation,
+  detector, writes, persistence, database, authentication, control actions,
+  interpretation, score, threshold, alarm, severity, prediction, advice, root
+  cause, or conclusion. It is not an HMI. M10 is the final milestone.
 - `chemcore.citation` (M8 complete) may only hold caller-supplied read-only
   citation request and response records over stored artifact identifiers and
   structural fields: `CitationTarget`, `CitationStatus`, `CitationRequest`, and
@@ -280,6 +292,13 @@ before making changes.
 - Do not describe M8 as an LLM assistant, chatbot, RAG system, or
   operating-advice tool. M8 is deterministic citation-only responses over
   stored artifacts.
+- Any M10 validation using real industrial data must use caller-supplied data
+  with provenance; document assumptions, limitations, and uncertainty; preserve
+  causal `as_of` discipline with no temporal leakage; and require qualified
+  engineering review before any claim of engineering validity. Synthetic data
+  must be clearly labelled and never presented as real industrial data. No
+  fabricated results, no invented thresholds, and no claim of a certified
+  safety system, accident prevention, or autonomous control.
 
 ## Code quality
 
@@ -311,6 +330,13 @@ before making changes.
   is absent; the Qt-free service layer is testable without a display. No
   dependency is installed or declared by this documentation change;
   `pyproject.toml` stays unchanged.
+- A connector library may be permitted only as an optional
+  `[project.optional-dependencies] integrations` extra, in an explicitly
+  approved and reviewed M10 slice. The `api` and `desktop` extras and the core
+  `dependencies = []` stay unchanged; core tests stay headless and connector
+  tests require that extra and are skipped when it is absent. No dependency is
+  installed or declared by this documentation change; `pyproject.toml` stays
+  unchanged until that slice is explicitly approved and reviewed.
 - No LLM, NLP, RAG, embedding, vector store, or document corpus may be
   introduced without explicit approval of the slice that needs it. The core
   `dependencies = []` must remain empty.
@@ -364,12 +390,13 @@ All tests and Ruff checks must pass before handing work back.
   M4 through M9 are complete. M10 still requires explicit approval and is not
   authorized.
 - Documentation changes that define or refine the scope of future work are
-  authorized, including M7, M8, and M9 scope-definition documentation. They do
-  **not** authorize code: writing code for M10 or any later milestone
-  still requires explicit user approval. M9 is redefined as a Read-only
-  Evidence Viewer; M9-A and M9-B are implemented, M9 is complete, and M10
-  remains unimplemented and unauthorized. M5 is not predictive ML; it is
-  deterministic structural evidence patterning using caller-supplied grouping
+  authorized, including M7, M8, M9, and M10 scope-definition documentation.
+  M10 is the final roadmap milestone and is redefined as Bounded Industrial
+  Integration and Validation Protocol. They do **not** authorize code: writing
+  code for M10 still requires explicit user approval. M9 is redefined as a
+  Read-only Evidence Viewer; M9-A and M9-B are implemented, M9 is complete,
+  and M10 remains unimplemented and unauthorized. M5 is not predictive ML; it
+  is deterministic structural evidence patterning using caller-supplied grouping
   only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the authorized M4

@@ -378,7 +378,13 @@ Implemented:
 
 Planned (not implemented):
 
-- M10: Industrial integrations and validation.
+- M10 — Bounded Industrial Integration and Validation Protocol (planned):
+  an optional read-only connector outside the core plus an explicit,
+  caller-supplied engineering validation protocol. No write path, control
+  action, setpoint, persistence, database, authentication, web UI, ML,
+  LLM, threshold, score, alarm, severity, prediction, advice, root cause,
+  or safety conclusion. No claim of a certified safety system or accident
+  prevention. No new dependency in this documentation step.
 
 Synthetic data, if introduced later, will be clearly labelled and will never
 be presented as real industrial data. Machine learning components will be kept
@@ -505,6 +511,7 @@ ChemCore/
 │   │   ├── models.py
 │   │   ├── service.py
 │   │   └── view.py         # M9-B optional PySide6 read-only view
+│   ├── chemcore_integrations/  # M10 connector (outside core, planned)
 │   └── chemcore_api/        # M7-C adapter (outside core)
 │       ├── __init__.py
 │       └── app.py
@@ -561,6 +568,13 @@ PySide6 desktop viewers and "GUI as a view over headless services" are
 established patterns; a prior-art check did not reveal an exact counterpart for
 a read-only chemical-process-safety evidence-dossier viewer. ChemCore makes no
 first, novel, or unique claim here.
+
+Read-only OPC UA adapters and provenance/evidence journals are established, for
+example RainerGewalt/trailsource, lusipad/Axiom OPC UA Shadow Adapter,
+KNambiarDJsc/Open-MHS, and ros2_medkit_opcua. A prior-art check did not reveal
+an exact counterpart tying them to ChemCore's M4-M8 causal evidence chain with
+an explicit engineering validation protocol. ChemCore makes no first, novel,
+or unique claim here.
 
 ChemCore is not the first, novel, or unique project here. Its distinction is a
 **transparent, caller-controlled, causal evidence-mapping core**: it maps
@@ -640,7 +654,13 @@ before starting the next phase.
   engineering judgment, or advice. No persistence, database, authentication,
   web UI, control actions, alarms, thresholds, scores, severity, predictions,
   or safety conclusions. No ML, NLP, LLM, RAG, or parsing.
-- **M10 — Integrations and validation (planned).**
+- **M10 — Bounded Industrial Integration and Validation Protocol (planned):**
+  an optional read-only connector outside the core plus an explicit,
+  caller-supplied engineering validation protocol. No write path, control
+  action, setpoint, persistence, database, authentication, web UI, ML,
+  LLM, threshold, score, alarm, severity, prediction, advice, root cause,
+  or safety conclusion. No claim of a certified safety system or accident
+  prevention. No new dependency in this documentation step.
 
 ### M4 design boundary
 
@@ -742,6 +762,59 @@ add no computation.
 Every displayed value must be a stored field from an existing artifact or
 renderer; the viewer explains nothing, infers nothing, and never answers what
 will happen. It is a read-only window, not an HMI.
+
+### M10 architecture decision
+
+M10 is redefined from "Industrial integrations and validation" to **Bounded
+Industrial Integration and Validation Protocol**. It is the final roadmap
+milestone. Any connector lives in a new sibling package
+`src/chemcore_integrations/`, outside the independent `chemcore` core, following
+the `chemcore_api` and `chemcore_desktop` precedents; no core subpackage is
+modified.
+
+Connectors are read-only, enforced at both code and network/firewall level: no
+write service, no method call, no setpoint, no command, no control action, and
+no write endpoint. They convert caller-supplied samples into existing M1
+`ProcessValue` records (timezone-aware timestamps, `QualityFlag` mapping, and
+caller-supplied tag and unit mapping) and hand them to the existing
+deterministic M2-M8 chain. They add no new computation, detector, threshold,
+score, alarm, severity, prediction, advice, root cause, or safety conclusion.
+
+PySide6 and FastAPI extras stay as they are. A connector library may be
+permitted only as an optional `[project.optional-dependencies] integrations`
+extra, in an explicitly approved and reviewed M10 slice. The core
+`dependencies = []` must remain empty. Nothing is installed or declared in this
+documentation step; `pyproject.toml` stays unchanged. Connector tests require
+that extra and are skipped when it is absent; core tests stay headless.
+
+The validation protocol requires caller-supplied real data with provenance,
+documented assumptions, limitations, and uncertainty, causal `as_of` discipline
+with no temporal leakage, and qualified engineering review before any claim of
+engineering validity. Synthetic data is clearly labelled and never presented as
+real industrial data. No fabricated results, no invented thresholds, and no
+claim of a certified safety system, accident prevention, or autonomous control.
+
+Explicitly out of scope: PostgreSQL, persistence, authentication,
+React/TypeScript UI, dashboards, file exports in the first slice, ML, NLP, LLM,
+RAG, parsing, and any replacement of certified safety systems, emergency
+shutdown systems, or qualified engineering judgment. This documentation change
+does not authorize M10 code.
+
+### M10 design boundary
+
+A connector may only read and map caller-supplied samples into stored M1
+records; it never interprets evidence, answers an engineering question, or
+suggests an action. It is not an HMI.
+
+### M10 validation protocol
+
+Any real industrial data is caller-supplied with provenance; assumptions,
+limitations, and uncertainty are documented; causal `as_of` discipline and no
+temporal leakage are preserved; and qualified engineering review is required
+before any claim of engineering validity. Synthetic data is clearly labelled
+and never presented as real industrial data. No fabricated results, no invented
+thresholds, and no claim of a certified safety system, accident prevention, or
+autonomous control.
 
 M4, M5, M6, M7, M8, and M9 are complete (M9-A and M9-B implemented); M10
 remains unimplemented and unauthorized.
