@@ -46,8 +46,10 @@ extra**, the **implemented M8-A immutable citation target, status, request,
 and response records**, the **implemented M8-B deterministic citation
 composition and structural refusals over stored artifacts only**, and the
 **implemented M8-C deterministic citation text renderer and clearly labeled
-synthetic example (M8 is complete)**. The `chemcore.data` package provides
-exactly:
+synthetic example (M8 is complete)**, and the **complete M9 Read-only
+Evidence Viewer** (M9-A Qt-free, headless viewer service and M9-B optional
+PySide6 read-only view widget over the M9-A Qt-free service, using the
+`desktop` extra only). The `chemcore.data` package provides exactly:
 
 - Models: immutable `ProcessValue` and `QualityFlag`, with structural field
   validation (timezone-aware timestamps, finite values, non-empty tag ids,
@@ -273,16 +275,22 @@ dependency. The `chemcore_desktop` package provides exactly:
   selection id, target, subject id, found state, lines, and limitations, with
   `none` markers for empty sections. It displays stored values only.
 
-Core dependencies remain empty and no `desktop` extra was added; the optional
-PySide6 view (M9-B) remains planned and requires separate approval.
+M9-B is implemented as an optional PySide6 read-only view widget in
+`chemcore_desktop.view` over the M9-A Qt-free service, using the `desktop` extra
+only. It displays only `render_viewer_text(panel)` from the existing M9-A
+renderer, adds no computation, and is a view-only widget over stored fields,
+not an HMI. M9 is complete.
+
+Core `dependencies = []` remains empty and PySide6 is only the optional
+`desktop` extra for M9-B; the `api` and `dev` extras are unchanged.
 
 All other subpackages remain empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
 thresholds, operating limits, alarm states, anomaly scores, abnormal/normal
 status labels, statistics, trends, interpolation, gap filling, resampling,
 smoothing, unit conversion, deduplication, Excel/Parquet or other file readers,
-machine learning, graphical visualization, or user interfaces are
-implemented.**
+machine learning, graphical visualization, or user interfaces other than the
+optional read-only M9-B view are implemented.**
 
 End-to-end examples with clearly labeled synthetic data are in
 `examples/m1_data_pipeline.py`, `examples/m2_monitoring_pipeline.py`,
@@ -354,6 +362,10 @@ Implemented:
   exact-identifier selection over stored M4/M5/M6/M7/M8 artifacts using
   existing renderers only, and a deterministic plain-text panel renderer
   (M9-A implemented). No UI, no dependency, and no new computation.
+- The `chemcore_desktop` M9-B optional PySide6 read-only view widget over the
+  M9-A Qt-free service, using the `desktop` extra only (M9-B implemented;
+  M9 is complete). It displays only `render_viewer_text(panel)` and adds no
+  computation, interpretation, or safety conclusion.
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, headless views, detection contracts, range rules,
@@ -361,19 +373,11 @@ Implemented:
   maps, M5-A pattern models, M5-B pattern grouping, M5-C pattern rendering,
   M6-A provenance models, M6-B provenance builders, M6-C provenance rendering,
   M7-A access models, M7-B access service, M7-C API adapter, M8-A citation
-  models, M8-B citation composition, M8-C citation rendering, and M9-A viewer
-  service.
+  models, M8-B citation composition, M8-C citation rendering, M9-A viewer
+  service, and M9-B optional PySide6 view.
 
 Planned (not implemented):
 
-- M9 — Read-only Evidence Viewer: M9-A (headless Qt-free service layer over
-  stored M4/M5/M6/M7/M8 artifacts, outside the independent core, using
-  existing renderers only) is implemented; the optional PySide6 view (M9-B)
-  remains planned and requires separate approval. Displays stored fields only;
-  no new computation, interpretation, engineering judgment, or advice.
-  No persistence, database, authentication, web UI, control actions,
-  alarms, thresholds, scores, severity, predictions, or safety
-  conclusions. No ML, NLP, LLM, RAG, or parsing.
 - M10: Industrial integrations and validation.
 
 Synthetic data, if introduced later, will be clearly labelled and will never
@@ -403,8 +407,8 @@ Runtime dependencies are intentionally empty; the implemented M1, M2, M3, all
 M4 slices, all M5 slices, all M6 slices, M7-A, M7-B, and all M8 slices use only
 the Python standard library. FastAPI is an optional `api` extra for the M7-C
 adapter only; core `dependencies = []` remains empty. The M9-A viewer service
-uses only the standard library and existing `chemcore` modules; no `desktop`
-extra was added.
+uses only the standard library and existing `chemcore` modules; PySide6 is only
+the optional `desktop` extra for the M9-B read-only view (M9 is complete).
 
 ## Development
 
@@ -495,15 +499,16 @@ ChemCore/
 │       ├── explainability/  # Legacy placeholder; M6 is in provenance/
 │       ├── assistant/       # Legacy placeholder; M8 uses bounded citation responses
 │       └── api/             # Legacy placeholder; M7-C adapter is in chemcore_api/
-│   ├── chemcore_desktop/    # M9-A viewer service (outside core)
+│   ├── chemcore_desktop/    # M9 complete: viewer service + optional Qt view
 │   │   ├── __init__.py
 │   │   ├── exceptions.py
 │   │   ├── models.py
-│   │   └── service.py
+│   │   ├── service.py
+│   │   └── view.py         # M9-B optional PySide6 read-only view
 │   └── chemcore_api/        # M7-C adapter (outside core)
 │       ├── __init__.py
 │       └── app.py
-├── tests/                   # Foundation, M1-M7, M8-A, M8-B, M8-C, M9-A tests
+├── tests/                   # Foundation, M1-M7, M8-A, M8-B, M8-C, M9-A, M9-B tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1, M2, M3, M4, M5, M6, M7, and M8 examples
 │   ├── m1_data_pipeline.py
@@ -608,8 +613,8 @@ before starting the next phase.
 - **M7 — Headless Read-only Evidence Access (complete: M7-A, M7-B, and M7-C
   implemented):** immutable read-only query and result records, deterministic
   headless access functions and structural serialization, and the optional
-  GET-only read-only HTTP adapter are implemented; M7 is complete. M9 and
-  M10 remain planned.
+  GET-only read-only HTTP adapter are implemented; M7 is complete. M9 is
+  complete; M10 remains planned.
   Deterministic, caller-supplied selection and structural serialization of
   stored M4/M5/M6 outputs only. No UI, dashboard, database,
   authentication, write endpoints, control actions, or new computation.
@@ -619,17 +624,18 @@ before starting the next phase.
   M8-C implemented):** M8-A immutable citation target/status/request/response
   models, M8-B deterministic citation composition and structural refusals,
   M8-C deterministic plain-text citation rendering, and a labeled
-  synthetic example are implemented; M8 is complete. M9 and M10 remain
-  planned. Immutable, caller-supplied citation requests and deterministic
+  synthetic example are implemented; M8 is complete. M9 is complete; M10
+  remains planned. Immutable, caller-supplied citation requests and deterministic
   responses that point only to stored M4/M5/M6/M7 artifacts by exact
   identifier, with an explicit structural refusal when no stored evidence
   matches. No generated prose, document corpus, LLM, NLP, RAG, embeddings,
   vector store, operating advice, root-cause claim, risk score, severity,
   alarm, prediction, or safety conclusion. No new dependency.
-- **M9 — Read-only Evidence Viewer (M9-A implemented; M9-B planned):** M9-A
+- **M9 — Read-only Evidence Viewer (complete: M9-A and M9-B implemented):** M9-A
   provides a headless Qt-free service layer over stored M4/M5/M6/M7/M8
-  artifacts, outside the independent core, using existing renderers only; the
-  optional PySide6 view (M9-B) remains planned and requires separate approval.
+  artifacts, outside the independent core, using existing renderers only; M9-B
+  adds an optional PySide6 read-only view widget over that service, using the
+  `desktop` extra only. M10 remains planned.
   Displays stored fields only; no new computation, interpretation,
   engineering judgment, or advice. No persistence, database, authentication,
   web UI, control actions, alarms, thresholds, scores, severity, predictions,
@@ -737,8 +743,8 @@ Every displayed value must be a stored field from an existing artifact or
 renderer; the viewer explains nothing, infers nothing, and never answers what
 will happen. It is a read-only window, not an HMI.
 
-M4, M5, M6, M7, and M8 are complete; M9-A is implemented, and M9-B and M10
-remain unimplemented and unauthorized.
+M4, M5, M6, M7, M8, and M9 are complete (M9-A and M9-B implemented); M10
+remains unimplemented and unauthorized.
 
 ## License
 

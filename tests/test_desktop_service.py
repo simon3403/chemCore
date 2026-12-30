@@ -5,7 +5,6 @@ check structural display facts only; no finding, prediction, or safety
 conclusion is asserted.
 """
 
-import sys
 from dataclasses import FrozenInstanceError
 from pathlib import Path
 from typing import Any
@@ -448,12 +447,14 @@ def test_public_exports() -> None:
 
 
 def test_package_has_no_qt_import() -> None:
-    """The M9-A package imports no Qt or PySide6 module."""
+    """The M9-A Qt-free modules import no Qt or PySide6 module."""
     package = Path(chemcore_desktop.__file__).resolve().parent
     sources = sorted(package.glob("*.py"))
+    qt_free_sources = [path for path in sources if path.name != "view.py"]
 
-    assert len(sources) == 4
-    for path in sources:
+    assert len(sources) == 5
+    assert len(qt_free_sources) == 4
+    for path in qt_free_sources:
         text = path.read_text(encoding="utf-8")
         assert "PySide6" not in text
         for line in text.splitlines():
@@ -461,4 +462,3 @@ def test_package_has_no_qt_import() -> None:
                 assert "pyside" not in line.lower()
                 assert "pyqt" not in line.lower()
                 assert "qt" not in line.lower()
-    assert not any(name.startswith(("PySide6", "PyQt")) for name in sys.modules)
