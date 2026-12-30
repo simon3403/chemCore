@@ -418,10 +418,12 @@ Planned (not implemented):
   records (`DataKind`, `ReviewState`, `DataProvenance`, and
   `ValidationProtocolRecord`), all in `chemcore_integrations` outside the
   core with structural validation only. M10-B describes a protocol; no
-  validation is performed and no claim of engineering validity is made. Any
-  optional read-only connector (M10-C) remains planned and requires separate
-  approval, architecture review, and the `integrations` extra. No write
-  path, control action, setpoint, persistence, database, authentication, web
+  validation is performed and no claim of engineering validity is made. The
+  M10-C architecture decision is recorded (see below), but M10-C code, the
+  `integrations` extra, and engineering validation are unimplemented and
+  still require explicit approval. Any optional read-only connector (M10-C)
+  remains planned and requires architecture review. No write path, control
+  action, setpoint, persistence, database, authentication, web
   UI, ML, LLM, threshold, score, alarm, severity, prediction, advice, root
   cause, or safety conclusion. No claim of a certified safety system or
   accident prevention. Core `dependencies = []` remains empty and no
@@ -622,7 +624,9 @@ example RainerGewalt/trailsource, lusipad/Axiom OPC UA Shadow Adapter,
 KNambiarDJsc/Open-MHS, and ros2_medkit_opcua. A prior-art check did not reveal
 an exact counterpart tying them to ChemCore's M4-M8 causal evidence chain with
 an explicit engineering validation protocol. ChemCore makes no first, novel,
-or unique claim here.
+or unique claim here. The candidate `asyncua` library is LGPL-3.0-or-later
+while ChemCore is MIT, so the optional-extra isolation must be preserved in any
+future packaging.
 
 ChemCore is not the first, novel, or unique project here. Its distinction is a
 **transparent, caller-controlled, causal evidence-mapping core**: it maps
@@ -711,9 +715,11 @@ before starting the next phase.
   core with structural validation only. M10-B describes caller-supplied
   provenance, assumptions, limitations, a causal `as_of` instant, and
   qualified-review state; no validation is performed and no claim of
-  engineering validity is made. Any optional read-only connector (M10-C)
-  remains planned and requires separate approval, architecture review, and
-  the `integrations` extra. No write path, control action, setpoint,
+  engineering validity is made. The M10-C architecture decision is recorded
+  (see below), but M10-C code, the `integrations` extra, and engineering
+  validation are unimplemented and still require explicit approval. Any
+  optional read-only connector (M10-C) remains planned and requires
+  architecture review. No write path, control action, setpoint,
   persistence, database, authentication, web UI, ML, LLM, threshold, score,
   alarm, severity, prediction, advice, root cause, or safety conclusion. No
   claim of a certified safety system or accident prevention. Core
@@ -877,6 +883,54 @@ M4, M5, M6, M7, M8, and M9 are complete (M9-A and M9-B implemented); M10-A
 contract models and M10-B validation protocol records are implemented outside
 the core. M10-C (any optional read-only connector), the `integrations` extra,
 and engineering validation remain unimplemented and unauthorized.
+
+### M10-C architecture decision
+
+M10-C is the **final roadmap slice**: an optional read-only connector. This
+section records a decision only; it does not authorize M10-C code. Any
+connector code lives in the existing sibling package
+`src/chemcore_integrations/`, outside the independent `chemcore` core; no core
+subpackage is modified.
+
+The connector is **read-only**, enforced at both code and network/firewall
+level: only the OPC UA Read service, with no write service, no method call, no
+`uawrite`/`uacall` tooling, no setpoint, no command, no control action, and no
+write endpoint.
+
+The candidate library is `asyncua` (a pure-Python OPC UA client/server,
+LGPL-3.0-or-later), to be confirmed at implementation time. It may be declared
+ONLY as an optional `[project.optional-dependencies] integrations` extra in an
+explicitly approved M10-C implementation slice. The core `dependencies = []`
+must remain empty; the `api`, `desktop`, and `dev` extras stay unchanged.
+Nothing is installed or declared in this documentation step; `pyproject.toml`
+stays unchanged.
+
+`ConnectorContract` and `NodeMapping` supply the caller-given protocol, node
+id, tag id, and unit. Samples map only into existing M1 `ProcessValue` records
+with timezone-aware timestamps and a caller-supplied `QualityFlag` mapping. No
+quality inference, unit conversion beyond the caller-supplied unit, new
+computation, detector, threshold, score, alarm, severity, prediction, advice,
+root cause, or safety conclusion.
+
+Connector tests require the `integrations` extra and use `pytest.importorskip`
+so they skip when it is absent; core tests stay headless. Tests run only
+against a clearly labelled local simulator with synthetic data. No real
+industrial endpoint, certificate, credential, secret, or plant data belongs
+in the repository or tests; synthetic data is never presented as real.
+
+Connecting to a simulator is NOT engineering validation. The M10 validation
+protocol is unchanged: caller-supplied real data with provenance, documented
+assumptions, limitations, and uncertainty, causal `as_of` discipline with no
+temporal leakage, and qualified engineering review before any claim of
+engineering validity. A connector test must not set
+`ReviewState.QUALIFIED_REVIEW_RECORDED`. No claim of a certified safety system,
+accident prevention, or autonomous control.
+
+Explicitly out of scope: PostgreSQL, persistence, authentication,
+React/TypeScript UI, dashboards, file exports in this slice, ML, NLP, LLM, RAG,
+parsing, and any replacement of certified safety systems, emergency shutdown
+systems, or qualified engineering judgment. This documentation change does NOT
+authorize M10-C code.
 
 ## License
 

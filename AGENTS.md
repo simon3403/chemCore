@@ -258,6 +258,30 @@ before making changes.
   prediction, advice, root cause, or safety conclusion. Structural failures
   raise `IntegrationValidationError` only. Synthetic data must never be
   presented as real industrial data.
+- Any M10-C connector code must live in `chemcore_integrations`, outside the
+  independent `chemcore` core; no core subpackage may be modified. It must be
+  read-only at both code and network/firewall level, using only the OPC UA
+  Read service: no write service, method call, `uawrite`/`uacall` tooling,
+  setpoint, command, control action, or write endpoint. `ConnectorContract`
+  and `NodeMapping` supply caller-given protocol, node id, tag id, and unit;
+  samples may map only into existing M1 `ProcessValue` records with
+  timezone-aware timestamps, a caller-supplied `QualityFlag` mapping, and the
+  caller-supplied tag and unit mapping. It must add no writes, persistence,
+  database, authentication, control actions, quality inference, unit
+  conversion beyond the caller-supplied unit, new computation, detector,
+  interpretation, score, threshold, alarm, severity, prediction, advice, root
+  cause, or conclusion.
+- No real industrial endpoint, certificate, credential, secret, or plant data
+  may appear in the repository or tests. Any connector test must use a clearly
+  labelled local simulator with synthetic data only, require the
+  `integrations` extra with `pytest.importorskip` so it skips when absent, and
+  leave core tests headless. A connector test must not set
+  `ReviewState.QUALIFIED_REVIEW_RECORDED`; connecting to a simulator is not
+  engineering validation. The M10 validation protocol is unchanged:
+  caller-supplied real data with provenance, documented assumptions,
+  limitations, and uncertainty, causal `as_of` discipline with no temporal
+  leakage, and qualified engineering review before any claim of engineering
+  validity.
 - `chemcore.citation` (M8 complete) may only hold caller-supplied read-only
   citation request and response records over stored artifact identifiers and
   structural fields: `CitationTarget`, `CitationStatus`, `CitationRequest`, and
@@ -410,19 +434,22 @@ All tests and Ruff checks must pass before handing work back.
   M4 through M9 are complete. M10-A (immutable, caller-supplied read-only
   integration contract and node-mapping records in `chemcore_integrations`)
   and M10-B (immutable, caller-supplied validation protocol records in
-  `chemcore_integrations.validation`) are authorized and implemented; M10-C
-  (any optional connector slice) and the `integrations` extra still require
-  explicit approval and architecture review.
+  `chemcore_integrations.validation`) are authorized and implemented. M10-C
+  (any optional connector slice) is the final slice: its architecture-decision
+  documentation is authorized, but M10-C code, the `integrations` extra, and
+  any dependency installation still require explicit approval and
+  architecture review.
 - Documentation changes that define or refine the scope of future work are
   authorized, including M7, M8, M9, and M10 scope-definition documentation.
   M10 is the final roadmap milestone and is redefined as Bounded Industrial
   Integration and Validation Protocol. M10-A and M10-B are now authorized and
-  implemented; writing code for M10-C or any later slice still requires
-  explicit user approval. M9 is redefined as a Read-only Evidence Viewer; M9-A
-  and M9-B are implemented, M9 is complete, and M10-C, any connector, the
-  `integrations` extra, and engineering validation remain unimplemented and
-  unauthorized. M5 is not predictive ML; it is deterministic structural
-  evidence patterning using caller-supplied grouping only.
+  implemented; the M10-C architecture decision is recorded, and writing any
+  M10-C code still requires explicit user approval. M9 is redefined as a
+  Read-only Evidence Viewer; M9-A and M9-B are implemented, M9 is complete,
+  and M10-C, any connector, the `integrations` extra, and engineering
+  validation remain unimplemented and unauthorized. M5 is not predictive ML;
+  it is deterministic structural evidence patterning using caller-supplied
+  grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the authorized M4
   through M9 slices, M10-A, and M10-B is allowed.
