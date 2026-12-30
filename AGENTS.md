@@ -240,6 +240,14 @@ before making changes.
   detector, writes, persistence, database, authentication, control actions,
   interpretation, score, threshold, alarm, severity, prediction, advice, root
   cause, or conclusion. It is not an HMI. M10 is the final milestone.
+- `chemcore_integrations.models` (M10-A) may only hold caller-supplied,
+  immutable, read-only `AccessMode`, `ConnectorContract`, and `NodeMapping`
+  records with structural validation. It must add no connector, network client,
+  protocol library, credentials, secrets, real data, sample ingestion,
+  rendering, validation claim, engineering or safety conclusion, dependency,
+  computation, interpretation, score, threshold, alarm, severity, prediction,
+  advice, or conclusion. Structural failures raise `IntegrationValidationError`
+  only and are never a safety finding or engineering validation result.
 - `chemcore.citation` (M8 complete) may only hold caller-supplied read-only
   citation request and response records over stored artifact identifiers and
   structural fields: `CitationTarget`, `CitationStatus`, `CitationRequest`, and
@@ -313,7 +321,8 @@ before making changes.
 
 - Runtime dependencies are still empty. M0, M1, M2, M3, all M4 slices, all
   M5 slices, all M6 slices, M7-A, M7-B, M8-A, M8-B, and M8-C use only the
-  Python standard library.
+  Python standard library. M10-A also uses only the Python standard library;
+  no `integrations` extra was added and `pyproject.toml` stays unchanged.
 - `pytest` and `ruff` are development dependencies only.
 - Do not install machine learning or deep learning libraries yet.
 - FastAPI is permitted only as an optional `[project.optional-dependencies]
@@ -387,18 +396,20 @@ All tests and Ruff checks must pass before handing work back.
   synthetic example) is authorized and implemented; M4 through M8 are complete.
   M9-A (Qt-free, headless, read-only viewer service) is authorized and
   implemented; M9-B (optional PySide6 view) is authorized and implemented;
-  M4 through M9 are complete. M10 still requires explicit approval and is not
-  authorized.
+  M4 through M9 are complete. M10-A (immutable, caller-supplied read-only
+  integration contract and node-mapping records in `chemcore_integrations`)
+  is authorized and implemented; M10-B, any optional connector slice, and the
+  `integrations` extra still require explicit approval.
 - Documentation changes that define or refine the scope of future work are
   authorized, including M7, M8, M9, and M10 scope-definition documentation.
   M10 is the final roadmap milestone and is redefined as Bounded Industrial
-  Integration and Validation Protocol. They do **not** authorize code: writing
-  code for M10 still requires explicit user approval. M9 is redefined as a
-  Read-only Evidence Viewer; M9-A and M9-B are implemented, M9 is complete,
-  and M10 remains unimplemented and unauthorized. M5 is not predictive ML; it
-  is deterministic structural evidence patterning using caller-supplied grouping
-  only.
+  Integration and Validation Protocol. M10-A is now authorized and implemented;
+  writing code for M10-B or any later slice still requires explicit user
+  approval. M9 is redefined as a Read-only Evidence Viewer; M9-A and M9-B are
+  implemented, M9 is complete, and the remaining M10 slices remain
+  unimplemented and unauthorized. M5 is not predictive ML; it is deterministic
+  structural evidence patterning using caller-supplied grouping only.
 - Implement only the phase currently requested; leave reserved subpackages
   empty until their phase is authorized. No code beyond the authorized M4
-  through M9 slices is allowed.
+  through M9 slices and M10-A is allowed.
 - Report clearly what remains unimplemented.

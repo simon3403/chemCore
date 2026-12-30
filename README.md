@@ -281,8 +281,17 @@ only. It displays only `render_viewer_text(panel)` from the existing M9-A
 renderer, adds no computation, and is a view-only widget over stored fields,
 not an HMI. M9 is complete.
 
+M10-A is implemented in the `chemcore_integrations` sibling package outside
+the core: immutable, caller-supplied, read-only `AccessMode`,
+`ConnectorContract`, and `NodeMapping` records with structural validation
+only. This is a contract and node-mapping description, not a connector,
+network client, protocol library, credential, or permission to connect. It
+performs no read, conversion, computation, or engineering validation, and
+adds no dependency.
+
 Core `dependencies = []` remains empty and PySide6 is only the optional
-`desktop` extra for M9-B; the `api` and `dev` extras are unchanged.
+`desktop` extra for M9-B; the `api` and `dev` extras are unchanged, and no
+`integrations` extra was added.
 
 All other subpackages remain empty, reserved placeholders. **No scientific
 calculations, learned detector models, predictions, risk estimates, safety
@@ -366,6 +375,10 @@ Implemented:
   M9-A Qt-free service, using the `desktop` extra only (M9-B implemented;
   M9 is complete). It displays only `render_viewer_text(panel)` and adds no
   computation, interpretation, or safety conclusion.
+- The `chemcore_integrations` M10-A immutable, caller-supplied, read-only
+  `AccessMode`, `ConnectorContract`, and `NodeMapping` records outside the
+  core, with structural validation only (M10-A implemented). No connector,
+  network client, credentials, dependency, or engineering validation claim.
 - Tests for the foundation, structural process data, CSV and JSON Lines
   ingestion, dataset operations, dataset validation, preprocessing, monitoring
   state, fixed windows, headless views, detection contracts, range rules,
@@ -374,17 +387,21 @@ Implemented:
   M6-A provenance models, M6-B provenance builders, M6-C provenance rendering,
   M7-A access models, M7-B access service, M7-C API adapter, M8-A citation
   models, M8-B citation composition, M8-C citation rendering, M9-A viewer
-  service, and M9-B optional PySide6 view.
+  service, M9-B optional PySide6 view, and M10-A integration contract models.
 
 Planned (not implemented):
 
-- M10 — Bounded Industrial Integration and Validation Protocol (planned):
-  an optional read-only connector outside the core plus an explicit,
-  caller-supplied engineering validation protocol. No write path, control
-  action, setpoint, persistence, database, authentication, web UI, ML,
-  LLM, threshold, score, alarm, severity, prediction, advice, root cause,
-  or safety conclusion. No claim of a certified safety system or accident
-  prevention. No new dependency in this documentation step.
+- M10 — Bounded Industrial Integration and Validation Protocol (M10-A
+  implemented; remaining slices planned): M10-A provides immutable,
+  caller-supplied, read-only `AccessMode`, `ConnectorContract`, and
+  `NodeMapping` records in `chemcore_integrations` outside the core, with
+  structural validation only. Validation protocol records and any optional
+  read-only connector remain planned and require separate approval. No write
+  path, control action, setpoint, persistence, database, authentication, web
+  UI, ML, LLM, threshold, score, alarm, severity, prediction, advice, root
+  cause, or safety conclusion. No claim of a certified safety system or
+  accident prevention. Core `dependencies = []` remains empty and no
+  `integrations` extra was added.
 
 Synthetic data, if introduced later, will be clearly labelled and will never
 be presented as real industrial data. Machine learning components will be kept
@@ -415,6 +432,8 @@ the Python standard library. FastAPI is an optional `api` extra for the M7-C
 adapter only; core `dependencies = []` remains empty. The M9-A viewer service
 uses only the standard library and existing `chemcore` modules; PySide6 is only
 the optional `desktop` extra for the M9-B read-only view (M9 is complete).
+M10-A uses only the standard library and the shared `ChemCoreError` base; core
+`dependencies = []` remains empty and no `integrations` extra was added.
 
 ## Development
 
@@ -511,11 +530,14 @@ ChemCore/
 │   │   ├── models.py
 │   │   ├── service.py
 │   │   └── view.py         # M9-B optional PySide6 read-only view
-│   ├── chemcore_integrations/  # M10 connector (outside core, planned)
+│   ├── chemcore_integrations/  # M10-A contract models (outside core)
+│   │   ├── __init__.py
+│   │   ├── exceptions.py
+│   │   └── models.py
 │   └── chemcore_api/        # M7-C adapter (outside core)
 │       ├── __init__.py
 │       └── app.py
-├── tests/                   # Foundation, M1-M7, M8-A, M8-B, M8-C, M9-A, M9-B tests
+├── tests/                   # Foundation, M1-M7, M8-A, M8-B, M8-C, M9-A, M9-B, M10-A tests
 ├── docs/                    # Documentation (planned)
 ├── examples/                # M1, M2, M3, M4, M5, M6, M7, and M8 examples
 │   ├── m1_data_pipeline.py
@@ -654,13 +676,17 @@ before starting the next phase.
   engineering judgment, or advice. No persistence, database, authentication,
   web UI, control actions, alarms, thresholds, scores, severity, predictions,
   or safety conclusions. No ML, NLP, LLM, RAG, or parsing.
-- **M10 — Bounded Industrial Integration and Validation Protocol (planned):**
-  an optional read-only connector outside the core plus an explicit,
-  caller-supplied engineering validation protocol. No write path, control
-  action, setpoint, persistence, database, authentication, web UI, ML,
-  LLM, threshold, score, alarm, severity, prediction, advice, root cause,
-  or safety conclusion. No claim of a certified safety system or accident
-  prevention. No new dependency in this documentation step.
+- **M10 — Bounded Industrial Integration and Validation Protocol (M10-A
+  implemented; remaining slices planned):** M10-A provides immutable,
+  caller-supplied, read-only `AccessMode`, `ConnectorContract`, and
+  `NodeMapping` records in `chemcore_integrations` outside the core, with
+  structural validation only. Validation protocol records and any optional
+  read-only connector remain planned and require separate approval. No write
+  path, control action, setpoint, persistence, database, authentication, web
+  UI, ML, LLM, threshold, score, alarm, severity, prediction, advice, root
+  cause, or safety conclusion. No claim of a certified safety system or
+  accident prevention. Core `dependencies = []` remains empty and no
+  `integrations` extra was added.
 
 ### M4 design boundary
 
@@ -816,8 +842,9 @@ and never presented as real industrial data. No fabricated results, no invented
 thresholds, and no claim of a certified safety system, accident prevention, or
 autonomous control.
 
-M4, M5, M6, M7, M8, and M9 are complete (M9-A and M9-B implemented); M10
-remains unimplemented and unauthorized.
+M4, M5, M6, M7, M8, and M9 are complete (M9-A and M9-B implemented); M10-A
+contract models are implemented outside the core, and the remaining M10 slices
+remain unimplemented and unauthorized.
 
 ## License
 
